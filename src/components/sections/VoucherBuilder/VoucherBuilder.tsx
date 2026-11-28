@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import CheckoutOptIn from '@/components/sections/NewsletterForm/CheckoutOptIn';
 import Button from '@/components/ui/Button/Button';
@@ -18,18 +18,46 @@ import {
   VOUCHER_NAME_MAX,
   VOUCHER_OPTIONS,
   isEmail,
+  isVoucherKey,
   voucherAmount,
   voucherSendMaxDate,
   voucherTotal,
   type VoucherFormat,
   type VoucherKey,
 } from '@/lib/vouchers';
-import { VOUCHER_THEMES, voucherThemeStyle, type VoucherTheme } from '@/lib/voucherThemes';
+import { VOUCHER_THEMES, isVoucherTheme, voucherThemeStyle, type VoucherTheme } from '@/lib/voucherThemes';
 
 import styles from './VoucherBuilder.module.scss';
 import VoucherPreview from './VoucherPreview';
 
 const FORMATS: VoucherFormat[] = ['digital', 'physical'];
+
+// The form is saved here on the way to Stripe and filled back in when Stripe's back button returns with ?checkout=cancelled
+const DRAFT_KEY = 'voucher-draft';
+const CANCELLED_PARAM = 'checkout';
+const draftKey = () => `${DRAFT_KEY}:${window.location.pathname}`;
+
+interface VoucherDraft {
+  voucherKey: VoucherKey;
+  format: VoucherFormat;
+  theme: VoucherTheme;
+  to: string;
+  from: string;
+  message: string;
+  recipientEmail: string;
+  sendDate: string;
+  sendMyself: boolean;
+  newsletterOptIn: boolean;
+}
+
+function readDraft(): Partial<VoucherDraft> | null {
+  try {
+    const raw = sessionStorage.getItem(draftKey());
+    return raw ? (JSON.parse(raw) as Partial<VoucherDraft>) : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Gift voucher form beside a live preview of the voucher it makes. */
 interface VoucherBuilderProps {
@@ -57,6 +85,40 @@ export default function VoucherBuilder({ locale, initial }: VoucherBuilderProps)
   const toRef = useRef<HTMLInputElement>(null);
   const fromRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Back from Stripe: put back what the buyer had filled in, then tidy the URL
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get(CANCELLED_PARAM) !== 'cancelled') return;
+    url.searchParams.delete(CANCELLED_PARAM);
+    window.history.replaceState(window.history.state, '', url);
+
+    const draft = readDraft();
+    if (!draft) return;
+    const text = (value: unknown) => (typeof value === 'string' ? value : '');
+    if (isVoucherKey(draft.voucherKey)) setVoucherKey(draft.voucherKey);
+    if (draft.format && FORMATS.includes(draft.format)) setFormat(draft.format);
+    if (isVoucherTheme(draft.theme)) setTheme(draft.theme);
+    setTo(text(draft.to));
+    setFrom(text(draft.from));
+    setMessage(text(draft.message));
+    setRecipientEmail(text(draft.recipientEmail));
+    setSendDate(text(draft.sendDate));
+    setSendMyself(draft.sendMyself === true);
+    setNewsletterOptIn(draft.newsletterOptIn === true);
+    formRef.current?.scrollIntoView({ block: 'start' });
+  }, []);
+
+  // The browser's own back button can restore this page from its cache mid-submit — make the button usable again
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setSubmitting(false);
+    };
+    window.addEventListener('pageshow', onPageShow);
+    return () => window.removeEventListener('pageshow', onPageShow);
+  }, []);
+
   const isDigital = format === 'digital';
   // We email the voucher unless the buyer will pass it on themselves
   const weSend = isDigital && !sendMyself;
@@ -80,6 +142,15 @@ export default function VoucherBuilder({ locale, initial }: VoucherBuilderProps)
 
     setSubmitting(true);
     trackPixel('InitiateCheckout', { content_ids: [voucherKey], content_type: 'product', value: total, currency: 'EUR', num_items: 1 });
+    const draft: VoucherDraft = { voucherKey, format, theme, to, from, message, recipientEmail, sendDate, sendMyself, newsletterOptIn };
+    try {
+      sessionStorage.setItem(draftKey(), JSON.stringify(draft));
+    } catch {
+      // Storage blocked (private mode etc.) — checkout still works, the form just won't be refilled
+    }
+    // Stripe's back button returns to the page the form sits on (vouchers, Christmas, Valentine's…)
+    const returnUrl = new URL(window.location.href);
+    returnUrl.searchParams.set(CANCELLED_PARAM, 'cancelled');
     try {
       const res = await fetch('/api/checkout/voucher', {
         method: 'POST',
@@ -94,7 +165,7 @@ export default function VoucherBuilder({ locale, initial }: VoucherBuilderProps)
           ...(weSend ? { recipientEmail: recipientEmail.trim(), sendDate } : { sendMyself: isDigital }),
           locale,
           newsletter: newsletterOptIn,
-          cancelPath: `/${locale}/vouchers`,
+          cancelPath: `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`,
         }),
       });
       const data = await res.json();
@@ -109,7 +180,7 @@ export default function VoucherBuilder({ locale, initial }: VoucherBuilderProps)
 
   return (
     <div className={styles.layout}>
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate>
         <fieldset className={styles.group}>
           <legend className={styles.legend}>{t('form.amount')}</legend>
           <div className={styles.amounts}>

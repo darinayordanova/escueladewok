@@ -12,7 +12,8 @@
     "about": "About",
     "contact": "Contact",
     "mainNavigation": "Main navigation",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "faq": "FAQ"
   },
   "howItWorks": {
     "label": "How it works",
@@ -270,6 +271,21 @@
       "sending": "Sending…",
       "success": "Message sent! We'll get back to you soon.",
       "error": "Something went wrong. Please try again."
+    },
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Say hello,",
+      "accent": "the wok is hot."
+    },
+    "reach": {
+      "email": "Write to us",
+      "phone": "Call us",
+      "instagram": "Send us a DM"
+    },
+    "visit": {
+      "eyebrow": "Find us",
+      "mapTitle": "Map: Wok Lab at Calle del Conde Duque 10, Madrid",
+      "open": "Open in Google Maps"
     }
   },
   "footer": {
@@ -827,5 +843,63 @@
     "acceptAll": "Accept all",
     "save": "Save preferences",
     "close": "Close"
+  },
+  "faqPage": {
+    "pageTitle": "Frequently asked questions",
+    "pageDescription": "Everything about our cooking classes and gift vouchers, in one place.",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "Try “allergies”, “kids” or “voucher”",
+    "clear": "Clear search",
+    "all": "All",
+    "topics": "Topics",
+    "categories": {
+      "classes": "The class",
+      "vouchers": "Gift vouchers"
+    },
+    "results": "{count, plural, =0 {No questions found} one {# question} other {# questions}}",
+    "emptyTitle": "Nothing matches “{query}”",
+    "emptyText": "Try another word, or ask us directly.",
+    "emptyCta": "Contact us",
+    "moreTitle": "Still curious?",
+    "moreText": "Write to us and we’ll get back to you.",
+    "vouchers": {
+      "redeem": {
+        "q": "How is a gift voucher used?",
+        "a": "They choose a class and a date on woklab.es and enter the voucher code at checkout."
+      },
+      "valid": {
+        "q": "How long is a gift voucher valid?",
+        "a": "12 months from the day you buy it."
+      },
+      "difference": {
+        "q": "What if the class costs more than the voucher?",
+        "a": "They pay the difference at checkout. A class is €89 a person."
+      },
+      "preview": {
+        "q": "Can I see the voucher before I pay?",
+        "a": "Yes. On the gift vouchers page, the preview changes as you type the names and your message."
+      },
+      "otherDay": {
+        "q": "Can the voucher arrive on another day?",
+        "a": "Yes. Pick any day in the next 30 days and it arrives at 9:00 (Madrid time). Or tick that you’ll give it yourself, and we email the PDF to you."
+      },
+      "printed": {
+        "q": "Can I get a printed voucher?",
+        "a": "Yes. Choose “Printed card” and we post it within Spain. Printing and postage cost €5 on top of the voucher."
+      }
+    },
+    "eyebrow": "Frequently asked questions",
+    "title": "Questions,",
+    "accent": "answered.",
+    "lead": "Everything about our cooking classes in Madrid and our gift vouchers. Type a word and the answers come to you.",
+    "popular": "Popular",
+    "suggestions": [
+      "allergies",
+      "kids",
+      "gift vouchers",
+      "price"
+    ],
+    "photoAlt": "A Wok Lab chef flames a wok at the cooking station",
+    "emailLabel": "Email us"
   }
 }

@@ -56,8 +56,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
 
   if (props.href !== undefined) {
     const { href, ...linkProps } = props as AsLink;
-    // In-page anchors skip the locale-aware Link, which would prefix the locale
-    if (href.startsWith('#')) {
+    // In-page anchors and outside links skip the locale-aware Link, which would prefix the locale
+    if (href.startsWith('#') || /^(https?:|mailto:|tel:)/.test(href)) {
       return (
         <a href={href} className={classes} {...(linkProps as ComponentPropsWithoutRef<'a'>)}>
           {children}

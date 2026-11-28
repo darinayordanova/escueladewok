@@ -12,7 +12,8 @@
     "about": "Nosotros",
     "contact": "Contacto",
     "mainNavigation": "Navegación principal",
-    "breadcrumb": "Ruta de navegación"
+    "breadcrumb": "Ruta de navegación",
+    "faq": "Preguntas frecuentes"
   },
   "howItWorks": {
     "label": "Cómo funciona",
@@ -270,6 +271,21 @@
       "sending": "Enviando…",
       "success": "¡Mensaje enviado! Te responderemos pronto.",
       "error": "Algo salió mal. Por favor, inténtalo de nuevo."
+    },
+    "hero": {
+      "eyebrow": "Contacto",
+      "title": "Di hola,",
+      "accent": "el wok ya quema."
+    },
+    "reach": {
+      "email": "Escríbenos",
+      "phone": "Llámanos",
+      "instagram": "Mándanos un DM"
+    },
+    "visit": {
+      "eyebrow": "Encuéntranos",
+      "mapTitle": "Mapa: Wok Lab en la calle del Conde Duque 10, Madrid",
+      "open": "Abrir en Google Maps"
     }
   },
   "footer": {
@@ -523,7 +539,6 @@
       "ingredients": "Todos los ingredientes, utensilios y un delantal",
       "cooking": "Dos horas y media en el wok, con un chef principal y un ayudante",
       "dinner": "Al finalizar la clase de cocina asiática, nos sentaremos a disfrutar de nuestras propias creaciones culinarias, con una copa de vino o una cerveza incluida",
-     
       "note": "Hasta 6 personas por clase. A partir de 16 años pueden venir solos; los menores, con un adulto.",
       "photoAlt": "Verduras salteándose en un wok al fuego"
     },
@@ -828,5 +843,63 @@
     "acceptAll": "Aceptar todas",
     "save": "Guardar preferencias",
     "close": "Cerrar"
+  },
+  "faqPage": {
+    "pageTitle": "Preguntas frecuentes",
+    "pageDescription": "Todo sobre nuestras clases de cocina y vales regalo, en un solo lugar.",
+    "searchLabel": "Buscar en las preguntas",
+    "searchPlaceholder": "Prueba “alergias”, “niños” o “vale”",
+    "clear": "Borrar búsqueda",
+    "all": "Todas",
+    "topics": "Temas",
+    "categories": {
+      "classes": "La clase",
+      "vouchers": "Vales regalo"
+    },
+    "results": "{count, plural, =0 {Ninguna pregunta} one {# pregunta} other {# preguntas}}",
+    "emptyTitle": "Nada coincide con “{query}”",
+    "emptyText": "Prueba con otra palabra o pregúntanos directamente.",
+    "emptyCta": "Contáctanos",
+    "moreTitle": "¿Te queda alguna duda?",
+    "moreText": "Escríbenos y te respondemos.",
+    "vouchers": {
+      "redeem": {
+        "q": "¿Cómo se usa un vale regalo?",
+        "a": "Eligen una clase y una fecha en woklab.es e introducen el código del vale al pagar."
+      },
+      "valid": {
+        "q": "¿Cuánto tiempo es válido un vale regalo?",
+        "a": "12 meses desde el día de la compra."
+      },
+      "difference": {
+        "q": "¿Y si la clase cuesta más que el vale?",
+        "a": "Pagan la diferencia al reservar. Una clase cuesta 89 € por persona."
+      },
+      "preview": {
+        "q": "¿Puedo ver el vale antes de pagar?",
+        "a": "Sí. En la página de vales regalo, la vista previa cambia mientras escribes los nombres y tu mensaje."
+      },
+      "otherDay": {
+        "q": "¿Puede llegar el vale otro día?",
+        "a": "Sí. Elige cualquier día de los próximos 30 y llega a las 9:00 (hora de Madrid). O marca que se lo darás tú y te enviamos el PDF a ti."
+      },
+      "printed": {
+        "q": "¿Puedo pedir un vale impreso?",
+        "a": "Sí. Elige «Tarjeta impresa» y la enviamos por correo dentro de España. La impresión y el envío cuestan 5 € además del vale."
+      }
+    },
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Preguntas y",
+    "accent": "respuestas.",
+    "lead": "Todo sobre nuestras clases de cocina en Madrid y nuestros vales regalo. Escribe una palabra y la respuesta aparece.",
+    "popular": "Lo más buscado",
+    "suggestions": [
+      "alergias",
+      "niños",
+      "vales regalo",
+      "precio"
+    ],
+    "photoAlt": "Un chef de Wok Lab flamea un wok en la cocina",
+    "emailLabel": "Escríbenos"
   }
 }

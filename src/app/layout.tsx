@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Montserrat } from 'next/font/google';
 import type { ReactNode } from 'react';
 
-import 'leaflet/dist/leaflet.css';
 
 import '@/styles/globals.scss';
 
