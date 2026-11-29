@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import { Star } from '@/components/sections/ChristmasLanding/art';
 import ExampleVoucher from '@/components/sections/ChristmasLanding/ExampleVoucher';
 import Button from '@/components/ui/Button/Button';
+import { localizePath } from '@/i18n/localizedPaths';
 import { formatPrice } from '@/lib/format';
 import { christmasDates, VOUCHER_OPTIONS } from '@/lib/vouchers';
 
@@ -35,7 +36,7 @@ export default async function ChristmasPromo({ locale }: { locale: string }) {
         <div>
           <h2 className={styles.title}>{t('title')}</h2>
           <p className={styles.sub}>{t(dates.afterChristmas ? 'subReyes' : 'sub', { price: formatPrice(lowest, 'EUR', locale) })}</p>
-          <Button href="/christmas" color="white">{t('cta')}</Button>
+          <Button href={localizePath('/christmas', locale)} color="white">{t('cta')}</Button>
         </div>
       </div>
     </section>

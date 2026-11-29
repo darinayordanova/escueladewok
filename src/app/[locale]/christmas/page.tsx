@@ -8,7 +8,7 @@ import { buildPageMetadata, SITE_URL } from '@/lib/seo';
 import { isVoucherKey, sendDateFromLink } from '@/lib/vouchers';
 import type { Course, Locale } from '@/types';
 
-// Christmas gift vouchers — linked from the homepage in season and shared in ads (/es/navidad redirects here)
+// Christmas gift vouchers — linked from the homepage in season and shared in ads (served at /es/navidad in Spanish: see src/i18n/localizedPaths.ts)
 
 interface ChristmasPageProps {
   params: Promise<{ locale: string }>;
@@ -24,7 +24,9 @@ export async function generateMetadata({ params }: ChristmasPageProps): Promise<
     path: '/christmas',
     title: t('meta.title'),
     description: t('meta.description'),
-    image: `${SITE_URL}/images/instructor.webp`,
+    // Share card per language (1200 × 630): headline, gift cards and logo
+    image: `${SITE_URL}/images/og/christmas-${locale === 'es' ? 'es' : 'en'}.jpg`,
+    imageAlt: t('meta.imageAlt'),
   });
 }
 

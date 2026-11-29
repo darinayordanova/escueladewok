@@ -469,7 +469,8 @@
   "christmas": {
     "meta": {
       "title": "Vales regalo de Navidad para clases de cocina en Madrid",
-      "description": "Regala una clase de cocina asiática en Madrid esta Navidad. Vales desde 25 €, por email la mañana de Navidad o en tarjeta impresa por correo."
+      "description": "Regala una clase de cocina asiática en Madrid esta Navidad. Vales desde 25 €, por email la mañana de Navidad o en tarjeta impresa por correo.",
+      "imageAlt": "Regala una experiencia: tarjetas regalo de Wok Lab para una clase de cocina asiática en Madrid"
     },
     "choose": "Elegir un vale",
     "hero": {

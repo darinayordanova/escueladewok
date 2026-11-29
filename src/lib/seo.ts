@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+import { localizePath } from '@/i18n/localizedPaths';
+
 /**
  * Shared SEO helpers.
  * NEXT_PUBLIC_SITE_URL must be set in your environment (e.g. https://www.woklab.es).
@@ -32,18 +34,18 @@ export const OG_LOCALE: Record<string, string> = {
  */
 export function buildAlternates(locale: string, path: string) {
   return {
-    canonical: `/${locale}${path}`,
+    canonical: localePath(locale, path),
     languages: {
-      en: `/en${path}`,
-      es: `/es${path}`,
-      'x-default': `/en${path}`,
+      en: localePath('en', path),
+      es: localePath('es', path),
+      'x-default': localePath('en', path),
     } as Record<string, string>,
   };
 }
 
-/** Build a relative OG/canonical-style path for a locale, e.g. '/en/courses'. */
+/** Build a relative OG/canonical-style path for a locale, e.g. '/en/courses' or '/es/navidad'. */
 export function localePath(locale: string, path: string) {
-  return `/${locale}${path}`;
+  return `/${locale}${localizePath(path, locale)}`;
 }
 
 export interface BreadcrumbEntry {

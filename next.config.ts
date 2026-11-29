@@ -32,15 +32,26 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/:locale(en|es)/navidad', destination: '/:locale/christmas', permanent: false },
+      // /es/navidad is the Spanish Christmas page (served by the rewrite below); English keeps /christmas
+      { source: '/es/christmas', destination: '/es/navidad', permanent: true },
+      { source: '/en/navidad', destination: '/en/christmas', permanent: false },
       { source: '/:locale(en|es)/san-valentin', destination: '/:locale/valentines', permanent: false },
       // Instagram bio link for the Christmas gift cards
       {
         source: '/regalo',
-        destination: '/es/christmas?utm_source=instagram&utm_medium=bio&utm_campaign=xmas-giftcards',
+        destination: '/es/navidad?utm_source=instagram&utm_medium=bio&utm_campaign=xmas-giftcards',
         statusCode: 302,
       },
     ];
+  },
+  async rewrites() {
+    return {
+      // Localised slugs (src/i18n/localizedPaths.ts): the address stays, the route renders it.
+      // beforeFiles runs after the next-intl middleware, which leaves /es/… paths as they are.
+      beforeFiles: [{ source: '/es/navidad', destination: '/es/christmas' }],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async headers() {
     return [

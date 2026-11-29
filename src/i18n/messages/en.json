@@ -469,7 +469,8 @@
   "christmas": {
     "meta": {
       "title": "Christmas gift vouchers for cooking classes in Madrid",
-      "description": "Give an Asian cooking class in Madrid this Christmas. Vouchers from €25, emailed on Christmas morning or posted as a printed card."
+      "description": "Give an Asian cooking class in Madrid this Christmas. Vouchers from €25, emailed on Christmas morning or posted as a printed card.",
+      "imageAlt": "Give an experience, not a thing: Wok Lab gift cards for an Asian cooking class in Madrid"
     },
     "choose": "Choose a voucher",
     "hero": {

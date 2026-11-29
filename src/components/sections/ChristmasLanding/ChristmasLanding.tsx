@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button/Button';
 import { ArrowRight, Check } from '@/components/ui/icons';
 import Lottie from '@/components/ui/Lottie/Lottie';
 import Reveal from '@/components/ui/Reveal/Reveal';
+import { localizePath } from '@/i18n/localizedPaths';
 import { formatPrice } from '@/lib/format';
 import { urlFor } from '@/lib/sanity/image';
 import { christmasDates, PHYSICAL_FEE, VOUCHER_OPTIONS, type VoucherKey } from '@/lib/vouchers';
@@ -123,7 +124,7 @@ export default async function ChristmasLanding({ courses, locale, initial }: Chr
           amount: option.amount,
           theme: CARD_THEMES[option.key],
           copy: { name: t(`cards.${option.key}.name`), detail: t(`cards.${option.key}.detail`) },
-          href: `/christmas?amount=${option.key}#${BUILDER_ID}`,
+          href: localizePath(`/christmas?amount=${option.key}#${BUILDER_ID}`, locale),
           label: t('scene.cardLabel', { name: t(`cards.${option.key}.name`), price: price(option.amount) }),
         }))}
       />

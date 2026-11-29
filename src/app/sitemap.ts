@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { sanityClient } from '@/lib/sanity/client';
 import { courseSlugParams } from '@/lib/sanity/queries';
-import { SITE_URL } from '@/lib/seo';
+import { localePath, SITE_URL } from '@/lib/seo';
 
 const LOCALES = ['en', 'es'] as const;
 
@@ -22,7 +22,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: MetadataR
 
 /** Each URL lists its English and Spanish versions, so search engines pair them (hreflang). */
 const alternates = (path: string) => ({
-  languages: Object.fromEntries(LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}${path}`])),
+  languages: Object.fromEntries(LOCALES.map((locale) => [locale, `${SITE_URL}${localePath(locale, path)}`])),
 });
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -30,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_PAGES.flatMap(({ path, priority, changeFrequency }) =>
     LOCALES.map((locale) => ({
-      url: `${SITE_URL}/${locale}${path}`,
+      url: `${SITE_URL}${localePath(locale, path)}`,
       priority,
       changeFrequency,
       lastModified: new Date(),
