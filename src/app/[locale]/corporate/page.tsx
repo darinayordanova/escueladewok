@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: CorporatePageProps): Promise<
   return buildPageMetadata({
     locale,
     path: '/corporate',
-    title: t('pageTitle'),
-    description: t('pageDescription'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
   });
 }
 

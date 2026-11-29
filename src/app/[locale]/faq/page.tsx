@@ -17,7 +17,7 @@ interface FaqPageProps {
 export async function generateMetadata({ params }: FaqPageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'faqPage' });
-  return buildPageMetadata({ locale, path: '/faq', title: t('pageTitle'), description: t('pageDescription') });
+  return buildPageMetadata({ locale, path: '/faq', title: t('metaTitle'), description: t('metaDescription') });
 }
 
 export default async function FaqPage({ params, searchParams }: FaqPageProps) {

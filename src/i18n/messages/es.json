@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Clases de cocina asiática en Madrid",
-    "description": "Descubre el arte de la cocina china. Clases prácticas y divertidas para todos los niveles."
+    "description": "Clases prácticas de cocina china y asiática en el centro de Madrid. Grupos de hasta 6 personas, en español e inglés, con cena y bebida incluidas."
   },
   "navigation": {
     "home": "Inicio",
@@ -65,7 +65,9 @@
     "noCourses": "No hay próximos cursos por el momento. ¡Vuelve pronto!",
     "groupSize": "Hasta {count} personas",
     "viewCourse": "Ver curso",
-    "joinWaitlist": "Lista de espera"
+    "joinWaitlist": "Lista de espera",
+    "metaTitle": "Clases y talleres de cocina asiática en Madrid",
+    "metaDescription": "Descubre nuestras clases prácticas de cocina asiática en Madrid. Cocina en el wok con un chef en grupos de hasta 6 y después cena con vino o cerveza."
   },
   "corporateEnquiry": {
     "heading": "Solicitar información",
@@ -93,7 +95,9 @@
     "noCourses": "No hay eventos corporativos disponibles en este momento. Contáctanos para organizar una experiencia a medida.",
     "privateEvent": "Evento privado para grupos",
     "priceOnRequest": "Precio a consultar",
-    "requestQuote": "Pedir presupuesto"
+    "requestQuote": "Pedir presupuesto",
+    "metaTitle": "Team building con clases de cocina en Madrid",
+    "metaDescription": "Clases privadas de cocina asiática para empresas en Madrid: una experiencia de team building con chef, cena y bebidas para tu equipo. Pide presupuesto."
   },
   "courseDetail": {
     "about": "Sobre este curso",
@@ -215,7 +219,8 @@
       "title": "Preguntas y",
       "accent": "respuestas."
     },
-    "perPersonLabel": "por persona"
+    "perPersonLabel": "por persona",
+    "metaTitle": "{title}: clase de cocina en Madrid"
   },
   "voucherSuccess": {
     "title": "¡Tarjeta regalo comprada!",
@@ -251,7 +256,9 @@
     "giftVoucher": "Regala una clase"
   },
   "about": {
-    "team": "Conoce al equipo"
+    "team": "Conoce al equipo",
+    "metaTitle": "Sobre Wok Lab: escuela de cocina asiática en Madrid",
+    "metaDescription": "Conoce al equipo de Wok Lab, una pequeña escuela de cocina asiática en el centro de Madrid donde grupos de hasta 6 cocinan en el wok y cenan juntos."
   },
   "contact": {
     "pageTitle": "Contacto",
@@ -286,7 +293,9 @@
       "eyebrow": "Encuéntranos",
       "mapTitle": "Mapa: Wok Lab en la calle del Conde Duque 10, Madrid",
       "open": "Abrir en Google Maps"
-    }
+    },
+    "metaTitle": "Contacto: escuela de cocina asiática en Madrid",
+    "metaDescription": "¿Dudas sobre una clase, un evento privado o un vale regalo? Escríbenos, llámanos o visítanos en la calle del Conde Duque 10, en el centro de Madrid."
   },
   "footer": {
     "tagline": "Clases prácticas de cocina asiática para amantes de la gastronomía.",
@@ -310,7 +319,9 @@
       "vietnamese": "Vietnamita"
     },
     "legendAvailable": "Disponible",
-    "legendSelected": "Seleccionado"
+    "legendSelected": "Seleccionado",
+    "metaTitle": "Calendario de clases de cocina en Madrid",
+    "metaDescription": "Consulta por fecha todas las próximas clases de cocina asiática de Wok Lab en Madrid, mira cuántas plazas quedan y reserva la tuya online."
   },
   "filters": {
     "searchPlaceholder": "Busca por curso o cocina",
@@ -414,7 +425,9 @@
       "valentines": {
         "name": "San Valentín"
       }
-    }
+    },
+    "metaTitle": "Tarjetas regalo de clases de cocina en Madrid",
+    "metaDescription": "Regala una clase de cocina asiática en Madrid. Tarjetas regalo desde 25 €, válidas 12 meses, por email el día que elijas o impresas y por correo."
   },
   "notFound": {
     "title": "Este plato no está en la carta.",
@@ -903,6 +916,8 @@
       "precio"
     ],
     "photoAlt": "Un chef de Wok Lab flamea un wok en la cocina",
-    "emailLabel": "Escríbenos"
+    "emailLabel": "Escríbenos",
+    "metaTitle": "Clases de cocina y vales regalo: preguntas frecuentes",
+    "metaDescription": "Resolvemos tus dudas sobre nuestras clases de cocina en Madrid: qué incluyen, tamaño del grupo, alergias, edad mínima y cómo funcionan los vales regalo."
   }
 }

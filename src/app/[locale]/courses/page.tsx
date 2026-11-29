@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: CoursesPageProps): Promise<Me
   return buildPageMetadata({
     locale,
     path: '/courses',
-    title: t('pageTitle'),
-    description: t('pageDescription'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
   });
 }
 

@@ -22,7 +22,7 @@ import { portableTextToString } from '@/lib/portableTextToString';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { confirmedBookingsForCourseQuery, courseBySlugQuery } from '@/lib/sanity/queries';
-import { buildPageMetadata, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, STUDIO_ADDRESS } from '@/lib/seo';
+import { buildPageMetadata, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, STUDIO_ADDRESS, toMetaDescription } from '@/lib/seo';
 import type { BookingCountMap, Course, Locale } from '@/types';
 
 import styles from './page.module.scss';
@@ -38,12 +38,18 @@ interface CourseDetailPageProps {
 export async function generateMetadata({ params }: CourseDetailPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   const l = locale as Locale;
-  const course = await sanityClient.fetch<Course>(courseBySlugQuery, { slug });
+  const [course, t] = await Promise.all([
+    sanityClient.fetch<Course>(courseBySlugQuery, { slug }),
+    getTranslations({ locale, namespace: 'courseDetail' }),
+  ]);
   if (!course) return {};
 
-  const title = course.seo?.metaTitle?.[l] || course.title[l];
+  // Without an SEO title set in Sanity, the class name gets "cooking class in Madrid" for search
+  const title = course.seo?.metaTitle?.[l] || t('metaTitle', { title: course.title[l] });
   const descBlocks = course.description?.[l];
-  const description = course.seo?.metaDescription?.[l] || (descBlocks ? portableTextToString(descBlocks) : undefined);
+  const description = toMetaDescription(
+    course.seo?.metaDescription?.[l] || (descBlocks ? portableTextToString(descBlocks) : undefined),
+  );
   const ogImage = course.image
     ? urlFor(course.image).width(1200).height(630).url()
     : DEFAULT_OG_IMAGE;

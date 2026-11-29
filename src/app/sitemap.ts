@@ -12,10 +12,18 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: MetadataR
   { path: '/courses',    priority: 0.9, changeFrequency: 'daily'   },
   { path: '/calendar',   priority: 0.8, changeFrequency: 'daily'   },
   { path: '/corporate',  priority: 0.8, changeFrequency: 'weekly'  },
+  { path: '/vouchers',   priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/christmas',  priority: 0.7, changeFrequency: 'weekly'  },
+  { path: '/valentines', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/about',      priority: 0.7, changeFrequency: 'monthly' },
   { path: '/faq',        priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact',    priority: 0.6, changeFrequency: 'monthly' },
 ];
+
+/** Each URL lists its English and Spanish versions, so search engines pair them (hreflang). */
+const alternates = (path: string) => ({
+  languages: Object.fromEntries(LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}${path}`])),
+});
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await sanityClient.fetch<{ slug: string }[]>(courseSlugParams);
@@ -26,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority,
       changeFrequency,
       lastModified: new Date(),
+      alternates: alternates(path),
     })),
   );
 
@@ -35,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
       changeFrequency: 'weekly' as const,
       lastModified: new Date(),
+      alternates: alternates(`/courses/${slug}`),
     })),
   );
 

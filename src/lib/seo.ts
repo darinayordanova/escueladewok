@@ -90,6 +90,19 @@ export const SOCIAL_LINKS = [
   'https://www.facebook.com/profile.php?id=61573209041792',
 ];
 
+/**
+ * Shortens text to a meta description search results show in full (~155 characters),
+ * cutting at a word boundary and ending with an ellipsis.
+ */
+export function toMetaDescription(text: string | undefined, max = 155): string | undefined {
+  const clean = text?.replace(/\s+/g, ' ').trim();
+  if (!clean) return undefined;
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:–—-]+$/, '')}…`;
+}
+
 interface PageMetadataOptions {
   /** Current locale, e.g. 'en' or 'es'. */
   locale: string;

@@ -30,14 +30,12 @@ interface ContactPageProps {
 export async function generateMetadata({ params }: ContactPageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'contact' });
-  const page = await sanityClient.fetch<ContactPage>(contactPageQuery);
-  const l = locale as Locale;
 
   return buildPageMetadata({
     locale,
     path: '/contact',
-    title: page?.title?.[l] ?? t('pageTitle'),
-    description: page?.subtitle?.[l] ?? t('pageDescription'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
   });
 }
 
