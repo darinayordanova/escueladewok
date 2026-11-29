@@ -9,6 +9,7 @@ import { Close } from '@/components/ui/icons';
 import Stepper from '@/components/ui/Stepper/Stepper';
 import { cartKey, useCart } from '@/context/CartContext';
 import { Link } from '@/i18n/navigation';
+import { trackEvent } from '@/lib/analytics/events';
 import { trackPixel } from '@/lib/analytics/metaPixel';
 import type { CartItem } from '@/types';
 
@@ -44,6 +45,7 @@ export default function CartDrawer() {
       currency: items[0].currency,
       num_items: items.reduce((n, item) => n + item.quantity, 0),
     });
+    trackEvent('checkout_start', { type: 'cart', amount: totalPrice });
     setCheckoutError(null);
     try {
       const locale = document.documentElement.lang || 'en';

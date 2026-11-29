@@ -818,10 +818,13 @@
   "cookies": {
     "bannerLabel": "Aviso de cookies",
     "text": "Nuestra web utiliza cookies esenciales para garantizar su correcto funcionamiento y cookies de seguimiento para entender cómo interactúas con ella. El seguimiento solo se activará con tu consentimiento expreso.",
+    "textShort": "Usamos cookies esenciales y, solo si aceptas, de seguimiento.",
     "links": "<terms>Términos y condiciones</terms> · <privacy>Política de privacidad</privacy>",
     "accept": "Aceptar",
     "reject": "Rechazar",
     "manage": "Gestionar preferencias",
+    "manageShort": "Preferencias",
+    "privacyShort": "Política de privacidad",
     "prefsTitle": "Uso de cookies",
     "prefsIntro": "Usamos cookies para que esta web funcione y para mejorar tu experiencia. Puedes elegir qué categorías permitir a continuación y cambiar tu elección en cualquier momento. Para más detalles, consulta nuestra <privacy>Política de privacidad</privacy>.",
     "alwaysEnabled": "Siempre activas",

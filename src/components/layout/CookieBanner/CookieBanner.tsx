@@ -52,15 +52,26 @@ export default function CookieBanner() {
     <>
       {consent === null && !prefsOpen && (
         <section className={styles.banner} aria-label={t('bannerLabel')}>
-          <p className={styles.text}>{t('text')}</p>
-          <p className={styles.links}>
+          {/* Phones get the short text, with Preferences as a text link beside the policy link */}
+          <p className={styles.text}>
+            <span className={styles.full}>{t('text')}</span>
+            <span className={styles.short}>{t('textShort')}</span>
+          </p>
+          <p className={`${styles.links} ${styles.full}`}>
             {t.rich('links', { terms, privacy })}
           </p>
+          <p className={`${styles.links} ${styles.short}`}>
+            <button type="button" className={styles.link} onClick={() => setPrefsOpen(true)}>
+              {t('manageShort')}
+            </button>
+            {' · '}
+            {privacy(t('privacyShort'))}
+          </p>
           <div className={styles.actions}>
-            <Button fullWidth onClick={() => saveConsent(ALL_ACCEPTED)}>
+            <Button fullWidth onClick={() => saveConsent(ALL_ACCEPTED)} className={styles.choice}>
               {t('accept')}
             </Button>
-            <Button fullWidth onClick={() => saveConsent(ALL_REJECTED)}>
+            <Button fullWidth onClick={() => saveConsent(ALL_REJECTED)} className={styles.choice}>
               {t('reject')}
             </Button>
             <Button variant="outline" fullWidth onClick={() => setPrefsOpen(true)} className={styles.manage}>

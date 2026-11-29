@@ -10,6 +10,7 @@ import DatePicker from '@/components/ui/DatePicker/DatePicker';
 import { ChevronRight } from '@/components/ui/icons';
 import Input from '@/components/ui/Input/Input';
 import Textarea from '@/components/ui/Textarea/Textarea';
+import { trackEvent } from '@/lib/analytics/events';
 import { trackPixel } from '@/lib/analytics/metaPixel';
 import { formatPrice } from '@/lib/format';
 import {
@@ -142,6 +143,7 @@ export default function VoucherBuilder({ locale, initial }: VoucherBuilderProps)
 
     setSubmitting(true);
     trackPixel('InitiateCheckout', { content_ids: [voucherKey], content_type: 'product', value: total, currency: 'EUR', num_items: 1 });
+    trackEvent('checkout_start', { type: 'voucher', amount: total });
     const draft: VoucherDraft = { voucherKey, format, theme, to, from, message, recipientEmail, sendDate, sendMyself, newsletterOptIn };
     try {
       sessionStorage.setItem(draftKey(), JSON.stringify(draft));
@@ -191,7 +193,10 @@ export default function VoucherBuilder({ locale, initial }: VoucherBuilderProps)
                   name="amount"
                   value={option.key}
                   checked={voucherKey === option.key}
-                  onChange={() => setVoucherKey(option.key)}
+                  onChange={() => {
+                    setVoucherKey(option.key);
+                    trackEvent('voucher_select', { amount: option.amount, source: 'builder' });
+                  }}
                   className={styles.radio}
                 />
                 <span className={styles.tileAmount}>{price(option.amount)}</span>
@@ -211,7 +216,10 @@ export default function VoucherBuilder({ locale, initial }: VoucherBuilderProps)
                   name="format"
                   value={value}
                   checked={format === value}
-                  onChange={() => setFormat(value)}
+                  onChange={() => {
+                    setFormat(value);
+                    trackEvent('voucher_format', { format: value });
+                  }}
                   className={styles.radio}
                 />
                 <span className={styles.formatTitle}>
@@ -346,7 +354,10 @@ export default function VoucherBuilder({ locale, initial }: VoucherBuilderProps)
                     name="theme"
                     value={value}
                     checked={theme === value}
-                    onChange={() => setTheme(value)}
+                    onChange={() => {
+                      setTheme(value);
+                      trackEvent('voucher_theme', { theme: value });
+                    }}
                     aria-label={t(`themes.${value}.name`)}
                     className={styles.radio}
                   />

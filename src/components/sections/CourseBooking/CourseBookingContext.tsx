@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { useCart } from '@/context/CartContext';
+import { trackEvent } from '@/lib/analytics/events';
 import { trackPixel } from '@/lib/analytics/metaPixel';
 import { isBookingOpen, slotSpots, todayISO } from '@/lib/courses/timeslots';
 import type { BookingCountMap, DateEntry, Locale } from '@/types';
@@ -204,6 +205,7 @@ export function CourseBookingProvider({
       value: course.price * guests,
       currency: course.currency,
     });
+    trackEvent('add_to_cart', { course: course.courseSlug, guests });
     addItem(buildCartItem(), guests);
     openCart();
   }
@@ -218,6 +220,7 @@ export function CourseBookingProvider({
       currency: course.currency,
       num_items: guests,
     });
+    trackEvent('checkout_start', { type: 'course', amount: course.price * guests });
     try {
       const res = await fetch('/api/checkout', {
         method: 'POST',

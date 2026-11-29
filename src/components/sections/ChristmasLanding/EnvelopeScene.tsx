@@ -40,14 +40,15 @@ const FAN_SCALE = 0.85;
 const ENV_RATIO = 186 / 300;
 const FLAP_RATIO = 104 / 186;
 
-// Scroll progress for each card: rising out of the envelope, then settling into the row
-const riseWindow = (i: number) => [0.26 + 0.025 * i, 0.48 + 0.025 * i] as const;
-const settleWindow = (i: number) => [0.56 + 0.03 * i, 0.86] as const;
+// Scroll progress for each card's one continuous move: out of the envelope, through the fan,
+// into the row. A single move (not rise, stop, settle) keeps the cards from stalling at the fan.
+const MOVE_END = 0.86;
+const moveWindow = (i: number) => [0.26 + 0.025 * i, MOVE_END] as const;
 /**
  * When every card moves in front of the envelope — all at once, so no card ever jumps over
- * another. Every card has risen clear of the pocket by then (the last finishes at 0.555).
+ * another. Every card passes its fanned pose, clear of the pocket, by then (the last at ~0.58).
  */
-const IN_FRONT_AT = settleWindow(0)[0];
+const IN_FRONT_AT = 0.59;
 
 // The night sky: left %, top %, size px, twinkle delay s
 const STARS = [
@@ -58,9 +59,15 @@ const STARS = [
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const segment = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
-const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-const easeOutBack = (x: number) => 1 + 2.3 * Math.pow(x - 1, 3) + 1.3 * Math.pow(x - 1, 2);
+/**
+ * A smooth curve from a (t 0) through b (t 0.5) to c (t 1): a quadratic Bézier whose control
+ * point puts b on the curve, so the move never slows to a stop at b.
+ */
+const through = (a: number, b: number, c: number, t: number) => {
+  const control = 2 * b - (a + c) / 2;
+  return (1 - t) * (1 - t) * a + 2 * (1 - t) * t * control + t * t * c;
+};
 
 /** Pinned scroll scene: a red envelope opens and the four voucher cards come out of it. */
 export default function EnvelopeScene({ cards, scrollPrompt, eyebrow, title, sub, hint }: EnvelopeSceneProps) {
@@ -112,8 +119,7 @@ export default function EnvelopeScene({ cards, scrollPrompt, eyebrow, title, sub
 
       const startScale = Math.min(1, (m.envW * 0.34) / m.cardW);
       cardEls.forEach((card, i) => {
-        const rise = easeOutBack(segment(p, ...riseWindow(i)));
-        const settle = easeInOut(segment(p, ...settleWindow(i)));
+        const t = easeInOut(segment(p, ...moveWindow(i)));
         // Inside, each card's top sits just below the pocket's V (art.tsx: 106 of 186), so none
         // shows through the opening before it rises
         const y0 = m.envTop + m.envH * (110 / 186) + (m.cardH * startScale) / 2;
@@ -131,10 +137,10 @@ export default function EnvelopeScene({ cards, scrollPrompt, eyebrow, title, sub
           xEnd = ((i % 2) - 0.5) * (m.cardW + m.gap);
           yEnd = m.height * 0.62 + ((i >> 1) - 0.5) * (m.cardH + m.gap);
         }
-        const x = lerp(lerp(0, FAN_X[i] * m.envW, rise), xEnd, settle);
-        const y = lerp(lerp(y0, y1, rise), yEnd, settle);
-        const rotate = lerp(lerp(0, FAN_R[i], rise), FINAL_R[i], settle);
-        const scale = lerp(lerp(startScale, FAN_SCALE, rise), 1, settle);
+        const x = through(0, FAN_X[i] * m.envW, xEnd, t);
+        const y = through(y0, y1, yEnd, t);
+        const rotate = through(0, FAN_R[i], FINAL_R[i], t);
+        const scale = through(startScale, FAN_SCALE, 1, t);
         card.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${rotate}deg) scale(${scale})`;
         // Same order throughout (each card above the one before), behind the pocket (z 20)
         // until all of them move in front together
@@ -202,7 +208,9 @@ export default function EnvelopeScene({ cards, scrollPrompt, eyebrow, title, sub
           <div className={styles.flap} data-part="flap" data-side="outside"><EnvelopeFlap className={styles.fill} /></div>
 
           {cards.map((card) => (
-            <Link key={card.voucherKey} href={card.href} className={styles.card} data-part="card" aria-label={card.label}>
+            <Link key={card.voucherKey} href={card.href} className={styles.card} data-part="card" aria-label={card.label}
+              data-track="voucher_select" data-track-amount={card.amount} data-track-source="envelope"
+            >
               <PriceCard voucherKey={card.voucherKey} amount={card.amount} theme={card.theme} copy={card.copy} />
             </Link>
           ))}
