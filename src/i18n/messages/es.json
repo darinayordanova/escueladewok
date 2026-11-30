@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Clases de cocina asiática en Madrid",
-    "description": "Descubre el arte de la cocina china. Clases prácticas y divertidas para todos los niveles."
+    "description": "Clases prácticas de cocina china y asiática en el centro de Madrid. Grupos de hasta 6 personas, en español e inglés, con cena y bebida incluidas."
   },
   "navigation": {
     "home": "Inicio",
@@ -12,7 +12,8 @@
     "about": "Nosotros",
     "contact": "Contacto",
     "mainNavigation": "Navegación principal",
-    "breadcrumb": "Ruta de navegación"
+    "breadcrumb": "Ruta de navegación",
+    "faq": "Preguntas frecuentes"
   },
   "howItWorks": {
     "label": "Cómo funciona",
@@ -64,7 +65,9 @@
     "noCourses": "No hay próximos cursos por el momento. ¡Vuelve pronto!",
     "groupSize": "Hasta {count} personas",
     "viewCourse": "Ver curso",
-    "joinWaitlist": "Lista de espera"
+    "joinWaitlist": "Lista de espera",
+    "metaTitle": "Clases y talleres de cocina asiática en Madrid",
+    "metaDescription": "Descubre nuestras clases prácticas de cocina asiática en Madrid. Cocina en el wok con un chef en grupos de hasta 6 y después cena con vino o cerveza."
   },
   "corporateEnquiry": {
     "heading": "Solicitar información",
@@ -92,7 +95,9 @@
     "noCourses": "No hay eventos corporativos disponibles en este momento. Contáctanos para organizar una experiencia a medida.",
     "privateEvent": "Evento privado para grupos",
     "priceOnRequest": "Precio a consultar",
-    "requestQuote": "Pedir presupuesto"
+    "requestQuote": "Pedir presupuesto",
+    "metaTitle": "Team building con clases de cocina en Madrid",
+    "metaDescription": "Clases privadas de cocina asiática para empresas en Madrid: una experiencia de team building con chef, cena y bebidas para tu equipo. Pide presupuesto."
   },
   "courseDetail": {
     "about": "Sobre este curso",
@@ -214,7 +219,8 @@
       "title": "Preguntas y",
       "accent": "respuestas."
     },
-    "perPersonLabel": "por persona"
+    "perPersonLabel": "por persona",
+    "metaTitle": "{title}: clase de cocina en Madrid"
   },
   "voucherSuccess": {
     "title": "¡Tarjeta regalo comprada!",
@@ -250,7 +256,9 @@
     "giftVoucher": "Regala una clase"
   },
   "about": {
-    "team": "Conoce al equipo"
+    "team": "Conoce al equipo",
+    "metaTitle": "Sobre Wok Lab: escuela de cocina asiática en Madrid",
+    "metaDescription": "Conoce al equipo de Wok Lab, una pequeña escuela de cocina asiática en el centro de Madrid donde grupos de hasta 6 cocinan en el wok y cenan juntos."
   },
   "contact": {
     "pageTitle": "Contacto",
@@ -270,7 +278,24 @@
       "sending": "Enviando…",
       "success": "¡Mensaje enviado! Te responderemos pronto.",
       "error": "Algo salió mal. Por favor, inténtalo de nuevo."
-    }
+    },
+    "hero": {
+      "eyebrow": "Contacto",
+      "title": "Di hola,",
+      "accent": "el wok ya quema."
+    },
+    "reach": {
+      "email": "Escríbenos",
+      "phone": "Llámanos",
+      "instagram": "Mándanos un DM"
+    },
+    "visit": {
+      "eyebrow": "Encuéntranos",
+      "mapTitle": "Mapa: Wok Lab en la calle del Conde Duque 10, Madrid",
+      "open": "Abrir en Google Maps"
+    },
+    "metaTitle": "Contacto: escuela de cocina asiática en Madrid",
+    "metaDescription": "¿Dudas sobre una clase, un evento privado o un vale regalo? Escríbenos, llámanos o visítanos en la calle del Conde Duque 10, en el centro de Madrid."
   },
   "footer": {
     "tagline": "Clases prácticas de cocina asiática para amantes de la gastronomía.",
@@ -294,7 +319,9 @@
       "vietnamese": "Vietnamita"
     },
     "legendAvailable": "Disponible",
-    "legendSelected": "Seleccionado"
+    "legendSelected": "Seleccionado",
+    "metaTitle": "Calendario de clases de cocina en Madrid",
+    "metaDescription": "Consulta por fecha todas las próximas clases de cocina asiática de Wok Lab en Madrid, mira cuántas plazas quedan y reserva la tuya online."
   },
   "filters": {
     "searchPlaceholder": "Busca por curso o cocina",
@@ -398,7 +425,9 @@
       "valentines": {
         "name": "San Valentín"
       }
-    }
+    },
+    "metaTitle": "Tarjetas regalo de clases de cocina en Madrid",
+    "metaDescription": "Regala una clase de cocina asiática en Madrid. Tarjetas regalo desde 25 €, válidas 12 meses, por email el día que elijas o impresas y por correo."
   },
   "notFound": {
     "title": "Este plato no está en la carta.",
@@ -440,7 +469,8 @@
   "christmas": {
     "meta": {
       "title": "Vales regalo de Navidad para clases de cocina en Madrid",
-      "description": "Regala una clase de cocina asiática en Madrid esta Navidad. Vales desde 25 €, por email la mañana de Navidad o en tarjeta impresa por correo."
+      "description": "Regala una clase de cocina asiática en Madrid esta Navidad. Vales desde 25 €, por email la mañana de Navidad o en tarjeta impresa por correo.",
+      "imageAlt": "Regala una experiencia: tarjetas regalo de Wok Lab para una clase de cocina asiática en Madrid"
     },
     "choose": "Elegir un vale",
     "hero": {
@@ -802,10 +832,13 @@
   "cookies": {
     "bannerLabel": "Aviso de cookies",
     "text": "Nuestra web utiliza cookies esenciales para garantizar su correcto funcionamiento y cookies de seguimiento para entender cómo interactúas con ella. El seguimiento solo se activará con tu consentimiento expreso.",
+    "textShort": "Usamos cookies esenciales y, solo si aceptas, de seguimiento.",
     "links": "<terms>Términos y condiciones</terms> · <privacy>Política de privacidad</privacy>",
     "accept": "Aceptar",
     "reject": "Rechazar",
     "manage": "Gestionar preferencias",
+    "manageShort": "Preferencias",
+    "privacyShort": "Política de privacidad",
     "prefsTitle": "Uso de cookies",
     "prefsIntro": "Usamos cookies para que esta web funcione y para mejorar tu experiencia. Puedes elegir qué categorías permitir a continuación y cambiar tu elección en cualquier momento. Para más detalles, consulta nuestra <privacy>Política de privacidad</privacy>.",
     "alwaysEnabled": "Siempre activas",
@@ -1077,5 +1110,64 @@
       "eyebrow": "Eventos de empresa",
       "accent": "respuestas."
     }
+  "faqPage": {
+    "pageTitle": "Preguntas frecuentes",
+    "pageDescription": "Todo sobre nuestras clases de cocina y vales regalo, en un solo lugar.",
+    "searchLabel": "Buscar en las preguntas",
+    "searchPlaceholder": "Prueba “alergias”, “niños” o “vale”",
+    "clear": "Borrar búsqueda",
+    "all": "Todas",
+    "topics": "Temas",
+    "categories": {
+      "classes": "La clase",
+      "vouchers": "Vales regalo"
+    },
+    "results": "{count, plural, =0 {Ninguna pregunta} one {# pregunta} other {# preguntas}}",
+    "emptyTitle": "Nada coincide con “{query}”",
+    "emptyText": "Prueba con otra palabra o pregúntanos directamente.",
+    "emptyCta": "Contáctanos",
+    "moreTitle": "¿Te queda alguna duda?",
+    "moreText": "Escríbenos y te respondemos.",
+    "vouchers": {
+      "redeem": {
+        "q": "¿Cómo se usa un vale regalo?",
+        "a": "Eligen una clase y una fecha en woklab.es e introducen el código del vale al pagar."
+      },
+      "valid": {
+        "q": "¿Cuánto tiempo es válido un vale regalo?",
+        "a": "12 meses desde el día de la compra."
+      },
+      "difference": {
+        "q": "¿Y si la clase cuesta más que el vale?",
+        "a": "Pagan la diferencia al reservar. Una clase cuesta 89 € por persona."
+      },
+      "preview": {
+        "q": "¿Puedo ver el vale antes de pagar?",
+        "a": "Sí. En la página de vales regalo, la vista previa cambia mientras escribes los nombres y tu mensaje."
+      },
+      "otherDay": {
+        "q": "¿Puede llegar el vale otro día?",
+        "a": "Sí. Elige cualquier día de los próximos 30 y llega a las 9:00 (hora de Madrid). O marca que se lo darás tú y te enviamos el PDF a ti."
+      },
+      "printed": {
+        "q": "¿Puedo pedir un vale impreso?",
+        "a": "Sí. Elige «Tarjeta impresa» y la enviamos por correo dentro de España. La impresión y el envío cuestan 5 € además del vale."
+      }
+    },
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Preguntas y",
+    "accent": "respuestas.",
+    "lead": "Todo sobre nuestras clases de cocina en Madrid y nuestros vales regalo. Escribe una palabra y la respuesta aparece.",
+    "popular": "Lo más buscado",
+    "suggestions": [
+      "alergias",
+      "niños",
+      "vales regalo",
+      "precio"
+    ],
+    "photoAlt": "Un chef de Wok Lab flamea un wok en la cocina",
+    "emailLabel": "Escríbenos",
+    "metaTitle": "Clases de cocina y vales regalo: preguntas frecuentes",
+    "metaDescription": "Resolvemos tus dudas sobre nuestras clases de cocina en Madrid: qué incluyen, tamaño del grupo, alergias, edad mínima y cómo funcionan los vales regalo."
   }
 }

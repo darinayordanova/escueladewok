@@ -43,7 +43,8 @@ const PRODUCT_NAMES: Record<VoucherKey, string> = {
 };
 
 function clean(value: unknown, max: number) {
-  return typeof value === 'string' ? value.trim().slice(0, max) : '';
+  // Cut by code point, not UTF-16 unit, so an emoji at the limit isn't split into a broken half
+  return typeof value === 'string' ? Array.from(value.trim()).slice(0, max).join('') : '';
 }
 
 /** Shown above Stripe's Pay button: which email is the buyer's, and where the voucher goes. */

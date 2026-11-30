@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button/Button';
 import { ArrowRight, Check } from '@/components/ui/icons';
 import Lottie from '@/components/ui/Lottie/Lottie';
 import Reveal from '@/components/ui/Reveal/Reveal';
+import { localizePath } from '@/i18n/localizedPaths';
 import { formatPrice } from '@/lib/format';
 import { urlFor } from '@/lib/sanity/image';
 import { christmasDates, PHYSICAL_FEE, VOUCHER_OPTIONS, type VoucherKey } from '@/lib/vouchers';
@@ -81,10 +82,10 @@ export default async function ChristmasLanding({ courses, locale, initial }: Chr
             </h1>
             <p className={styles.heroSub}>{t.rich('hero.sub', { price: price(lowest), br: () => <br /> })}</p>
             <div className={styles.heroActions}>
-              <Button href={`#${BUILDER_ID}`} color="white" size="md">
+              <Button href={`#${BUILDER_ID}`} color="white" size="md" data-track="christmas_cta" data-track-label="hero_choose">
                 {t('choose')} <ArrowRight size={18} />
               </Button>
-              <Button href="#how" variant="outline" size="md" className={styles.lineButton}>{t('hero.how')}</Button>
+              <Button href="#how" variant="outline" size="md" className={styles.lineButton} data-track="christmas_cta" data-track-label="hero_how">{t('hero.how')}</Button>
             </div>
             <ul className={styles.pills}>
               <li>{t('hero.pillPrice', { price: price(lowest) })}</li>
@@ -123,7 +124,7 @@ export default async function ChristmasLanding({ courses, locale, initial }: Chr
           amount: option.amount,
           theme: CARD_THEMES[option.key],
           copy: { name: t(`cards.${option.key}.name`), detail: t(`cards.${option.key}.detail`) },
-          href: `/christmas?amount=${option.key}#${BUILDER_ID}`,
+          href: localizePath(`/christmas?amount=${option.key}#${BUILDER_ID}`, locale),
           label: t('scene.cardLabel', { name: t(`cards.${option.key}.name`), price: price(option.amount) }),
         }))}
       />
@@ -254,7 +255,7 @@ export default async function ChristmasLanding({ courses, locale, initial }: Chr
             <h2 className={styles.teamTitle}>{t('team.title')}</h2>
             <p className={styles.teamText}>{t('team.text')}</p>
           </div>
-          <Button href={TEAM_CLASS_HREF} color="white">{t('team.cta')}</Button>
+          <Button href={TEAM_CLASS_HREF} color="white" data-track="christmas_cta" data-track-label="team_talk">{t('team.cta')}</Button>
         </div>
       </section>
 
@@ -277,8 +278,8 @@ export default async function ChristmasLanding({ courses, locale, initial }: Chr
           <h2 className={styles.closeTitle}>{t('close.title')}</h2>
           <p className={styles.closeText}>{t('close.text')}</p>
           <div className={styles.closeActions}>
-            <Button href={`#${BUILDER_ID}`} color="white" size="lg">{t('close.buy')}</Button>
-            <Button href="/courses" variant="outline" size="lg" className={styles.lineButton}>{t('close.courses')}</Button>
+            <Button href={`#${BUILDER_ID}`} color="white" size="lg" data-track="christmas_cta" data-track-label="close_buy">{t('close.buy')}</Button>
+            <Button href="/courses" variant="outline" size="lg" className={styles.lineButton} data-track="christmas_cta" data-track-label="close_courses">{t('close.courses')}</Button>
           </div>
         </div>
       </section>

@@ -85,7 +85,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  gap: $spacing-12;
+  gap: $spacing-10;
   width: 100%;
 
   @include respond-to('lg') {
@@ -168,9 +168,13 @@
 
 .tree {
   position: relative;
-  width: min(78vw, 340px);
+  width: min(56vw, 230px);
   aspect-ratio: 600 / 773;
   margin-inline: auto;
+
+  @include respond-to('md') {
+    width: 300px;
+  }
 
   @include respond-to('lg') {
     width: min(100%, 400px);
@@ -832,3 +836,46 @@ $step-pace: 350ms;
   }
 }
 
+// ─── Phones and tablets: one column, centred ──────────────────────────────────
+// Below lg every section stacks, so its copy, buttons and pills sit on the centre line.
+
+@media (max-width: #{$breakpoint-lg - 1px}) {
+  .heroCopy,
+  .heading,
+  .includes,
+  .panelCopy,
+  .teamInner {
+    text-align: center;
+  }
+
+  .heroSub,
+  .heading,
+  .teamText {
+    margin-inline: auto;
+  }
+
+  .heroActions,
+  .pills,
+  .teamInner {
+    justify-content: center;
+  }
+
+  .heroActions {
+    margin-block: $spacing-8;
+  }
+
+  .tag {
+    align-self: center;
+  }
+
+  // The ticks stay a left-aligned list, as a block in the middle
+  .includesList {
+    width: fit-content;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .teamInner > div {
+    width: 100%;
+  }
+}

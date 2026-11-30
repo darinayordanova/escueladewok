@@ -34,11 +34,27 @@ Font.register({
     { src: fontFile('Montserrat-SemiBold.ttf'), fontWeight: 600 },
   ],
 });
+// Fallbacks, tried glyph by glyph when the brand font lacks a character:
+// Lora — a serif close to Fraunces that covers Cyrillic (Fraunces has none)
+Font.register({
+  family: 'Lora',
+  fonts: [
+    { src: fontFile('Lora-SemiBold.ttf'), fontWeight: 600 },
+    { src: fontFile('Lora-SemiBoldItalic.ttf'), fontWeight: 600, fontStyle: 'italic' },
+  ],
+});
+// Noto Sans — Greek, Vietnamese and other extended Latin/Cyrillic; Symbols 2 — ♥ ★ ✓ ✿ and friends
+// (one file each, also registered as italic so the italic message can fall back to it)
+for (const [family, file] of [['NotoSans', 'NotoSans-Regular.ttf'], ['NotoSymbols', 'NotoSansSymbols2-Regular.ttf']]) {
+  Font.register({ family, fonts: [{ src: fontFile(file) }, { src: fontFile(file), fontStyle: 'italic' }] });
+}
+// Colour emoji are drawn as Twemoji images (no PDF font can carry them)
+Font.registerEmojiSource({ format: 'png', url: 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/' });
 // Keep words whole — the default hyphenation splits them mid-word
 Font.registerHyphenationCallback((word) => [word]);
 
-const FONT_HEADING = 'Fraunces';
-const FONT_TEXT = 'Montserrat';
+const FONT_HEADING = ['Fraunces', 'Lora', 'NotoSans', 'NotoSymbols'];
+const FONT_TEXT = ['Montserrat', 'NotoSans', 'NotoSymbols'];
 // Fixed-width so the code is easy to read back and type
 const FONT_CODE = 'Courier-Bold';
 

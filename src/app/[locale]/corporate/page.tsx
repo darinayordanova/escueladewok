@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: CorporatePageProps): Promise<
   return buildPageMetadata({
     locale,
     path: '/corporate',
-    title: t('meta.title'),
-    description: t('meta.description'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
   });
 }
 

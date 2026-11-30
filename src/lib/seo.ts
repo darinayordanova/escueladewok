@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+import { localizePath } from '@/i18n/localizedPaths';
+
 /**
  * Shared SEO helpers.
  * NEXT_PUBLIC_SITE_URL must be set in your environment (e.g. https://www.woklab.es).
@@ -32,18 +34,18 @@ export const OG_LOCALE: Record<string, string> = {
  */
 export function buildAlternates(locale: string, path: string) {
   return {
-    canonical: `/${locale}${path}`,
+    canonical: localePath(locale, path),
     languages: {
-      en: `/en${path}`,
-      es: `/es${path}`,
-      'x-default': `/en${path}`,
+      en: localePath('en', path),
+      es: localePath('es', path),
+      'x-default': localePath('en', path),
     } as Record<string, string>,
   };
 }
 
-/** Build a relative OG/canonical-style path for a locale, e.g. '/en/courses'. */
+/** Build a relative OG/canonical-style path for a locale, e.g. '/en/courses' or '/es/navidad'. */
 export function localePath(locale: string, path: string) {
-  return `/${locale}${path}`;
+  return `/${locale}${localizePath(path, locale)}`;
 }
 
 export interface BreadcrumbEntry {
@@ -89,6 +91,19 @@ export const SOCIAL_LINKS = [
   'https://www.instagram.com/woklab.es',
   'https://www.facebook.com/profile.php?id=61573209041792',
 ];
+
+/**
+ * Shortens text to a meta description search results show in full (~155 characters),
+ * cutting at a word boundary and ending with an ellipsis.
+ */
+export function toMetaDescription(text: string | undefined, max = 155): string | undefined {
+  const clean = text?.replace(/\s+/g, ' ').trim();
+  if (!clean) return undefined;
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:–—-]+$/, '')}…`;
+}
 
 interface PageMetadataOptions {
   /** Current locale, e.g. 'en' or 'es'. */

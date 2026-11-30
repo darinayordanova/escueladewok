@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: CalendarPageProps): Promise<M
   return buildPageMetadata({
     locale,
     path: '/calendar',
-    title: t('pageTitle'),
-    description: t('pageDescription'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
   });
 }
 

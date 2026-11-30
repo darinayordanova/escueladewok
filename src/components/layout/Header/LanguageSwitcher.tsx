@@ -2,6 +2,7 @@
 
 import { useLocale } from 'next-intl';
 
+import { localizePath, routePath } from '@/i18n/localizedPaths';
 import { Link, usePathname } from '@/i18n/navigation';
 
 import styles from './Header.module.scss';
@@ -13,14 +14,15 @@ const LOCALES = [
 
 export default function LanguageSwitcher() {
   const locale = useLocale();
-  const pathname = usePathname();
+  // The same page in the other language, with its own slug where it has one (/christmas ↔ /navidad)
+  const route = routePath(usePathname(), locale);
 
   return (
     <div className={styles.languageSwitcher} aria-label="Language switcher">
       {LOCALES.map(({ code, label }) => (
         <Link
           key={code}
-          href={pathname}
+          href={localizePath(route, code)}
           locale={code}
           className={[styles.langButton, locale === code ? styles.langButtonActive : '']
             .filter(Boolean)

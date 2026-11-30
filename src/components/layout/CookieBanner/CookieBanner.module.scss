@@ -6,9 +6,9 @@
   position: fixed;
   left: $spacing-3;
   right: $spacing-3;
-  bottom: calc(#{$spacing-3} + env(safe-area-inset-bottom, 0px));
+  bottom: calc(#{$spacing-2} + env(safe-area-inset-bottom, 0px));
   z-index: $z-overlay;
-  padding: $spacing-5;
+  padding: $spacing-3 $spacing-4;
   border: 1px solid $color-border-subtle;
   border-radius: $radius-xl;
   background-color: $color-background;
@@ -19,6 +19,7 @@
     right: $spacing-6;
     bottom: $spacing-6;
     width: 440px;
+    padding: $spacing-5;
   }
 
   @include motion {
@@ -34,19 +35,43 @@
 }
 
 .text {
-  margin: 0 0 $spacing-2;
+  margin: 0 0 $spacing-1;
   font-size: $font-size-sm;
   line-height: $line-height-base;
   color: $color-text;
 }
 
 .links {
-  margin: 0 0 $spacing-4;
+  margin: 0 0 $spacing-3;
   font-size: $font-size-xs;
   color: $color-text-light;
+
+  @include respond-to('md') {
+    margin-bottom: $spacing-4;
+  }
+}
+
+// Phones show the short text and links; md+ the full ones
+.short {
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+.full {
+  display: none;
+
+  @include respond-to('md') {
+    display: revert;
+  }
 }
 
 .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -63,9 +88,28 @@
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: $spacing-3;
+  gap: $spacing-2;
+
+  @include respond-to('md') {
+    gap: $spacing-3;
+  }
 }
 
-.manage {
+// Accept and Reject: a slimmer pair on phones, the same size as each other everywhere
+// (.banner raises these over the Button's own size and display)
+.banner .choice {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    padding-block: $spacing-2;
+    font-size: $font-size-sm;
+  }
+}
+
+// On phones, Preferences is the text link above instead
+.banner .manage {
+  display: none;
   grid-column: 1 / -1;
+
+  @include respond-to('md') {
+    display: inline-flex;
+  }
 }

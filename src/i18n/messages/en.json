@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Asian cooking classes in Madrid",
-    "description": "Discover the art of Chinese cooking. Fun, hands-on classes for all levels."
+    "title": "Asian Cooking Classes in Madrid",
+    "description": "Hands-on Chinese and Asian cooking classes in central Madrid. Small groups of up to 6, taught in English and Spanish, with dinner and a drink included."
   },
   "navigation": {
     "home": "Home",
@@ -12,7 +12,8 @@
     "about": "About",
     "contact": "Contact",
     "mainNavigation": "Main navigation",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "faq": "FAQ"
   },
   "howItWorks": {
     "label": "How it works",
@@ -64,7 +65,9 @@
     "noCourses": "No upcoming courses at the moment. Check back soon!",
     "groupSize": "Up to {count} people",
     "viewCourse": "View course",
-    "joinWaitlist": "Join waitlist"
+    "joinWaitlist": "Join waitlist",
+    "metaTitle": "Asian Cooking Classes & Workshops in Madrid",
+    "metaDescription": "Browse our hands-on Asian cooking classes in Madrid. Cook at the wok with a chef in a group of up to 6, then sit down to dinner with wine or beer."
   },
   "corporateEnquiry": {
     "heading": "Request information",
@@ -92,7 +95,9 @@
     "noCourses": "No corporate events available at the moment. Get in touch to arrange a bespoke experience.",
     "privateEvent": "Private group event",
     "priceOnRequest": "Price on request",
-    "requestQuote": "Request a quote"
+    "requestQuote": "Request a quote",
+    "metaTitle": "Team Building Cooking Classes in Madrid",
+    "metaDescription": "Private Asian cooking classes for companies in Madrid: a team-building experience with a chef, dinner and drinks for your team or group. Ask for a quote."
   },
   "courseDetail": {
     "about": "About this course",
@@ -214,7 +219,8 @@
       "title": "Questions,",
       "accent": "answered."
     },
-    "perPersonLabel": "per person"
+    "perPersonLabel": "per person",
+    "metaTitle": "{title}: Cooking Class in Madrid"
   },
   "voucherSuccess": {
     "title": "Gift voucher purchased!",
@@ -250,7 +256,9 @@
     "giftVoucher": "Give a class as a gift"
   },
   "about": {
-    "team": "Meet the team"
+    "team": "Meet the team",
+    "metaTitle": "About Wok Lab, Asian Cooking School in Madrid",
+    "metaDescription": "Meet the team behind Wok Lab, a small Asian cooking school in central Madrid where groups of up to 6 cook at the wok and then sit down to dinner."
   },
   "contact": {
     "pageTitle": "Contact Us",
@@ -270,7 +278,24 @@
       "sending": "Sending…",
       "success": "Message sent! We'll get back to you soon.",
       "error": "Something went wrong. Please try again."
-    }
+    },
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Say hello,",
+      "accent": "the wok is hot."
+    },
+    "reach": {
+      "email": "Write to us",
+      "phone": "Call us",
+      "instagram": "Send us a DM"
+    },
+    "visit": {
+      "eyebrow": "Find us",
+      "mapTitle": "Map: Wok Lab at Calle del Conde Duque 10, Madrid",
+      "open": "Open in Google Maps"
+    },
+    "metaTitle": "Contact Wok Lab, Cooking School in Madrid",
+    "metaDescription": "Questions about a class, a private event or a gift voucher? Write, call or message us, or visit us at Calle del Conde Duque 10 in central Madrid."
   },
   "footer": {
     "tagline": "Hands-on Asian cooking classes for curious food lovers.",
@@ -294,7 +319,9 @@
       "vietnamese": "Vietnamese"
     },
     "legendAvailable": "Available",
-    "legendSelected": "Selected"
+    "legendSelected": "Selected",
+    "metaTitle": "Cooking Class Calendar in Madrid",
+    "metaDescription": "See every upcoming Asian cooking class at Wok Lab in Madrid by date, check how many spots are left and book your place online."
   },
   "filters": {
     "searchPlaceholder": "Search by course or cuisine",
@@ -398,7 +425,9 @@
       "valentines": {
         "name": "Valentine's"
       }
-    }
+    },
+    "metaTitle": "Cooking Class Gift Vouchers in Madrid",
+    "metaDescription": "Give an Asian cooking class in Madrid. Gift vouchers from €25, valid for 12 months, emailed on the day you choose or posted as a printed card."
   },
   "notFound": {
     "title": "This dish isn't on the menu.",
@@ -440,7 +469,8 @@
   "christmas": {
     "meta": {
       "title": "Christmas gift vouchers for cooking classes in Madrid",
-      "description": "Give an Asian cooking class in Madrid this Christmas. Vouchers from €25, emailed on Christmas morning or posted as a printed card."
+      "description": "Give an Asian cooking class in Madrid this Christmas. Vouchers from €25, emailed on Christmas morning or posted as a printed card.",
+      "imageAlt": "Give an experience, not a thing: Wok Lab gift cards for an Asian cooking class in Madrid"
     },
     "choose": "Choose a voucher",
     "hero": {
@@ -802,10 +832,13 @@
   "cookies": {
     "bannerLabel": "Cookie notice",
     "text": "Our website uses essential cookies to ensure its proper operation and tracking cookies to understand how you interact with it. Tracking will be enabled only upon your explicit consent.",
+    "textShort": "We use essential cookies, and tracking cookies only if you agree.",
     "links": "<terms>Terms and conditions</terms> · <privacy>Privacy policy</privacy>",
     "accept": "Accept",
     "reject": "Reject",
     "manage": "Manage preferences",
+    "manageShort": "Preferences",
+    "privacyShort": "Privacy policy",
     "prefsTitle": "Cookie usage",
     "prefsIntro": "We use cookies to make this website work and to improve your experience. You can choose which categories to allow below and change your choice at any time. For more details, read our <privacy>Privacy Policy</privacy>.",
     "alwaysEnabled": "Always enabled",
@@ -1077,5 +1110,64 @@
       "eyebrow": "Team events",
       "accent": "answered."
     }
+  "faqPage": {
+    "pageTitle": "Frequently asked questions",
+    "pageDescription": "Everything about our cooking classes and gift vouchers, in one place.",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "Try “allergies”, “kids” or “voucher”",
+    "clear": "Clear search",
+    "all": "All",
+    "topics": "Topics",
+    "categories": {
+      "classes": "The class",
+      "vouchers": "Gift vouchers"
+    },
+    "results": "{count, plural, =0 {No questions found} one {# question} other {# questions}}",
+    "emptyTitle": "Nothing matches “{query}”",
+    "emptyText": "Try another word, or ask us directly.",
+    "emptyCta": "Contact us",
+    "moreTitle": "Still curious?",
+    "moreText": "Write to us and we’ll get back to you.",
+    "vouchers": {
+      "redeem": {
+        "q": "How is a gift voucher used?",
+        "a": "They choose a class and a date on woklab.es and enter the voucher code at checkout."
+      },
+      "valid": {
+        "q": "How long is a gift voucher valid?",
+        "a": "12 months from the day you buy it."
+      },
+      "difference": {
+        "q": "What if the class costs more than the voucher?",
+        "a": "They pay the difference at checkout. A class is €89 a person."
+      },
+      "preview": {
+        "q": "Can I see the voucher before I pay?",
+        "a": "Yes. On the gift vouchers page, the preview changes as you type the names and your message."
+      },
+      "otherDay": {
+        "q": "Can the voucher arrive on another day?",
+        "a": "Yes. Pick any day in the next 30 days and it arrives at 9:00 (Madrid time). Or tick that you’ll give it yourself, and we email the PDF to you."
+      },
+      "printed": {
+        "q": "Can I get a printed voucher?",
+        "a": "Yes. Choose “Printed card” and we post it within Spain. Printing and postage cost €5 on top of the voucher."
+      }
+    },
+    "eyebrow": "Frequently asked questions",
+    "title": "Questions,",
+    "accent": "answered.",
+    "lead": "Everything about our cooking classes in Madrid and our gift vouchers. Type a word and the answers come to you.",
+    "popular": "Popular",
+    "suggestions": [
+      "allergies",
+      "kids",
+      "gift vouchers",
+      "price"
+    ],
+    "photoAlt": "A Wok Lab chef flames a wok at the cooking station",
+    "emailLabel": "Email us",
+    "metaTitle": "Cooking Classes & Gift Vouchers: FAQ",
+    "metaDescription": "Answers about our cooking classes in Madrid: what is included, group size, allergies and dietary needs, age limits, and how gift vouchers work."
   }
 }

@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: VouchersPageProps): Promise<M
   return buildPageMetadata({
     locale,
     path: '/vouchers',
-    title: t('pageTitle'),
-    description: t('pageDescription'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
   });
 }
 

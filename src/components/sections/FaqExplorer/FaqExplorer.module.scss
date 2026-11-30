@@ -1,0 +1,530 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// The accordion itself comes from CourseFAQ.module.scss; this lays out the page around it.
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+
+.hero {
+  @include container;
+  display: grid;
+  gap: $spacing-10;
+  padding-top: $spacing-8;
+  padding-bottom: $spacing-12;
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: center;
+    gap: $spacing-16;
+    padding-top: $spacing-10;
+    padding-bottom: $spacing-16;
+  }
+
+  @include respond-to('xl') {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+.heroText {
+  min-width: 0;
+
+  // Enters once on load, line by line
+  > * {
+    @include motion {
+      animation: rise 700ms $ease-out both;
+    }
+  }
+
+  @for $i from 2 through 6 {
+    > :nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 70}ms;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+  margin: $spacing-8 0 $spacing-4;
+  color: $color-primary;
+}
+
+.title {
+  margin: 0;
+  font-family: $font-heading;
+  font-weight: $font-weight-medium;
+  font-size: clamp(3rem, 1.4rem + 5vw, 6rem); // 48px → 96px
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: $color-text;
+}
+
+.accent {
+  display: block;
+  font-style: italic;
+  color: $color-primary;
+}
+
+.lead {
+  max-width: 520px;
+  margin: $spacing-6 0 0;
+  font-size: $font-size-base;
+  line-height: 1.7;
+  color: $color-text-light;
+
+  @include respond-to('md') {
+    font-size: $font-size-lg;
+  }
+}
+
+// ─── Search ───────────────────────────────────────────────────────────────────
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  background-color: #fff;
+  box-shadow: $shadow-sm;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.45);
+  }
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: $control-focus-ring;
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  left: $spacing-5;
+  color: $color-primary;
+  pointer-events: none;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  padding: 0 $spacing-4 0 calc(#{$spacing-5} + 22px + #{$spacing-3});
+  border: 0;
+  border-radius: $radius-full;
+  background: transparent;
+  font-family: $font-paragraph;
+  font-size: $font-size-base;
+  color: $color-text;
+  outline: none;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  // The pill shows focus; no second outline on the field inside it
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  // Our own clear button replaces the browser's
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  @include respond-to('md') {
+    height: 64px;
+    font-size: $font-size-lg;
+  }
+}
+
+.searchClear {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: $spacing-2;
+  border-radius: $radius-full;
+  color: $color-text-light;
+  transition: background-color $transition-fast, color $transition-fast, transform $transition-fast;
+
+  &:hover {
+    background-color: $color-background-alt;
+    color: $color-primary;
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  @include focus-ring;
+}
+
+.srOnly {
+  @include visually-hidden;
+}
+
+.searchMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-3 $spacing-6;
+  margin: $spacing-4 0 $spacing-10;
+}
+
+.popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.popularLabel {
+  margin-right: $spacing-1;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.suggestion {
+  min-height: 44px;
+  padding: 0 $spacing-4;
+  border-radius: $radius-full;
+  background-color: $color-background;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  transition: background-color $transition-fast, color $transition-fast, transform $transition-fast;
+
+  &:hover {
+    background-color: rgba($color-primary, 0.1);
+    color: $color-primary;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  @include focus-ring;
+}
+
+.suggestionActive {
+  &,
+  &:hover {
+    background-color: $color-primary;
+    color: #fff;
+  }
+}
+
+// ─── Hero photograph ──────────────────────────────────────────────────────────
+
+.heroPhoto {
+  display: none;
+
+  @include respond-to('lg') {
+    display: block;
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: $radius-xl;
+    overflow: hidden;
+
+    @include motion {
+      animation: rise 900ms $ease-out 200ms both;
+    }
+  }
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 40% 30%;
+}
+
+// ─── Questions ────────────────────────────────────────────────────────────────
+
+.questions {
+  padding: $spacing-12 0 $spacing-16;
+  background-color: $color-background-alt;
+  scroll-margin-top: $header-height;
+
+  @include respond-to('lg') {
+    padding: $spacing-20 0 $spacing-24;
+  }
+}
+
+.layout {
+  @include container;
+  display: grid;
+  gap: $spacing-8;
+
+  @include respond-to('lg') {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: $spacing-16;
+    align-items: start;
+  }
+
+  @include respond-to('xl') {
+    gap: $spacing-24;
+  }
+}
+
+.sidebar {
+  min-width: 0;
+
+  @include respond-to('lg') {
+    position: sticky;
+    top: calc(#{$header-height} + #{$spacing-8});
+  }
+}
+
+.sideLabel {
+  @include eyebrow;
+  margin: 0 0 $spacing-4;
+}
+
+// Topic chips on phones, a vertical list from lg up
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+
+  @include respond-to('lg') {
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid $color-border-subtle;
+  }
+}
+
+.topic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-3;
+  min-height: 44px;
+  padding: 0 $spacing-4;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  background-color: $color-background;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, padding $transition-fast;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  @include focus-ring;
+
+  @include respond-to('lg') {
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid $color-border-subtle;
+    border-radius: 0;
+    background: none;
+    font-family: $font-heading;
+    font-size: $font-size-lg;
+
+    &:hover {
+      padding-left: $spacing-2;
+    }
+  }
+}
+
+.topicActive {
+  &,
+  &:hover {
+    border-color: $color-primary;
+    background-color: $color-primary;
+    color: #fff;
+  }
+
+  @include respond-to('lg') {
+    &,
+    &:hover {
+      background: none;
+      border-color: $color-border-subtle;
+      color: $color-primary;
+      padding-left: $spacing-3;
+      box-shadow: inset 2px 0 0 $color-primary;
+    }
+  }
+}
+
+.topicCount {
+  font-family: $font-paragraph;
+  font-size: $font-size-xs;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-3;
+  min-height: 1.5em;
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-light;
+}
+
+.countClear {
+  font-size: $font-size-sm;
+  color: $color-primary;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  @include focus-ring;
+}
+
+.list {
+  min-width: 0;
+}
+
+.group + .group {
+  margin-top: $spacing-16;
+}
+
+.groupTitle {
+  margin: 0 0 $spacing-4;
+  font-family: $font-heading;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-h4;
+  letter-spacing: -0.02em;
+  color: $color-text;
+}
+
+// Clear of the sticky header when opened from a #link
+.item {
+  scroll-margin-top: calc(#{$header-height} + #{$spacing-6});
+}
+
+.tag {
+  display: block;
+  margin-bottom: $spacing-1;
+  font-family: $font-paragraph;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.mark {
+  padding: 0 0.1em;
+  border-radius: $radius-sm;
+  background-color: rgba($color-primary, 0.12);
+  color: inherit;
+}
+
+// ─── No results ───────────────────────────────────────────────────────────────
+
+.empty {
+  padding: $spacing-10 0;
+  border-top: 1px solid $color-border-subtle;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.emptyTitle {
+  margin: 0 0 $spacing-2;
+  font-family: $font-heading;
+  font-size: $font-size-h4;
+  color: $color-text;
+  overflow-wrap: anywhere;
+}
+
+.emptyText {
+  margin: 0 0 $spacing-5;
+  color: $color-text-light;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-3;
+}
+
+// ─── Close: the email set large on brand red ──────────────────────────────────
+
+.close {
+  background-color: $color-primary;
+  color: #fff;
+}
+
+.closeInner {
+  @include container;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-top: $spacing-16;
+  padding-bottom: $spacing-16;
+
+  @include respond-to('lg') {
+    padding-top: $spacing-24;
+    padding-bottom: $spacing-24;
+  }
+}
+
+.closeTitle {
+  margin: 0;
+  font-family: $font-heading;
+  font-weight: $font-weight-medium;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.closeText {
+  margin: $spacing-3 0 0;
+  color: rgba(#fff, 0.78);
+}
+
+.closeEmail {
+  position: relative;
+  margin: $spacing-8 0 $spacing-10;
+  font-family: $font-heading;
+  font-style: italic;
+  font-size: clamp(2.25rem, 0.6rem + 6.4vw, 7rem); // 36px → 112px
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fff;
+  overflow-wrap: anywhere;
+
+  // Underline draws in on hover
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.08em;
+    height: 3px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 400ms $ease-out;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @include focus-ring(#fff);
+}

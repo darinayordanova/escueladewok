@@ -96,6 +96,7 @@ export default async function Footer() {
                   ['/calendar', tNav('calendar')],
                   ['/corporate', tNav('corporate')],
                   ['/about', tNav('about')],
+                  ['/faq', tNav('faq')],
                   ['/contact', tNav('contact')],
                 ] as [string, string][]
               ).map(([href, label]) => (

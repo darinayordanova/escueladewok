@@ -16,14 +16,13 @@ interface AboutPageProps {
 
 export async function generateMetadata({ params }: AboutPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const page = await sanityClient.fetch<AboutPage>(aboutPageQuery);
-  const l = locale as Locale;
+  const t = await getTranslations({ locale, namespace: 'about' });
 
   return buildPageMetadata({
     locale,
     path: '/about',
-    title: page?.title?.[l],
-    description: page?.subtitle?.[l],
+    title: t('metaTitle'),
+    description: t('metaDescription'),
   });
 }
 
