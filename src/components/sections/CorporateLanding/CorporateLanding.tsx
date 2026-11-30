@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import type { CSSProperties } from 'react';
 
 import CourseFAQ from '@/components/sections/CourseFAQ/CourseFAQ';
+import Breadcrumbs from '@/components/ui/Breadcrumbs/Breadcrumbs';
 import Button from '@/components/ui/Button/Button';
 import { ArrowRight, Mail, MapPin, Phone } from '@/components/ui/icons';
 import Reveal from '@/components/ui/Reveal/Reveal';
@@ -46,7 +47,10 @@ interface CorporateLandingProps {
 
 /** Corporate events and team building: the three formats, the session, the two menus, the enquiry form. */
 export default async function CorporateLanding({ locale, initialFormat, initialExtras }: CorporateLandingProps) {
-  const t = await getTranslations({ locale, namespace: 'corporatePage' });
+  const [t, tNav] = await Promise.all([
+    getTranslations({ locale, namespace: 'corporatePage' }),
+    getTranslations({ locale, namespace: 'navigation' }),
+  ]);
   const mark = (chunks: React.ReactNode) => <span className={styles.mark}>{chunks}</span>;
 
   return (
@@ -55,6 +59,16 @@ export default async function CorporateLanding({ locale, initialFormat, initialE
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
+            <Breadcrumbs
+              locale={locale}
+              ariaLabel={tNav('breadcrumb')}
+              align="responsive"
+              className={styles.breadcrumbs}
+              trail={[
+                { name: tNav('home'), path: '/' },
+                { name: tNav('corporate'), path: '/corporate' },
+              ]}
+            />
             <p className={styles.eyebrow}>{t('hero.eyebrow')}</p>
             <h1 className={styles.heroTitle}>{t.rich('hero.title', { mark })}</h1>
             <p className={styles.heroSub}>{t('hero.sub')}</p>
@@ -191,7 +205,7 @@ export default async function CorporateLanding({ locale, initialFormat, initialE
         </div>
       </section>
 
-      {/* ─── Enquiry: the dark card, the copy beside the form stays in view ── */}
+      {/* ─── Enquiry: the dark band, the copy beside the form stays in view ── */}
       <section id={FORM_ID} className={`${styles.enquirySection} ${styles.anchor}`} aria-labelledby="enquire-title">
         <div className="container">
           <div className={styles.enquiryCard}>

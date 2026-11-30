@@ -115,7 +115,8 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
     const text = (key: string) => String(data.get(key) ?? '').trim();
 
     const found: Partial<Record<Required, string>> = {};
-    if (!text('date')) found.date = t('errors.date');
+    // Flexible dates: no preferred date needed, the reply suggests the next free Tuesdays
+    if (!text('date') && !flexibleDates) found.date = t('errors.date');
     if (!text('name')) found.name = t('errors.name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text('email'))) found.email = t('errors.email');
     if (!privacy) found.privacy = t('errors.privacy');
@@ -220,7 +221,7 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
 
       <Group number={2} title={t('groups.when')}>
         <div className={styles.formRow3}>
-          <Input id="ce-date" name="date" type="date" min={minDate} label={t('date')} required error={errors.date} />
+          <Input id="ce-date" name="date" type="date" min={minDate} label={t('date')} required={!flexibleDates} error={errors.date} />
           <Input id="ce-alt-date" name="altDate" type="date" min={minDate} label={t('altDate')} />
           <Dropdown
             id="ce-time"
@@ -231,7 +232,12 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
             options={TIMES.map((key) => ({ value: key, label: t(`times.${key}`) }))}
           />
         </div>
-        <Checkbox name="flexibleDates" label={t('flexibleDates')} checked={flexibleDates} onChange={(e) => setFlexibleDates(e.target.checked)} />
+        <Checkbox name="flexibleDates" label={t('flexibleDates')} checked={flexibleDates} onChange={(e) => {
+            setFlexibleDates(e.target.checked);
+            // Ticking it settles a "pick a date" error
+            if (e.target.checked) setErrors((prev) => ({ ...prev, date: undefined }));
+          }}
+        />
       </Group>
 
       <Group number={3} title={t('groups.food')}>

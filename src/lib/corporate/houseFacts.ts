@@ -15,7 +15,8 @@ Phone: +34 613 336 432.
 - Groups from 8 people; the usual size is 8 to 30. Larger groups: say we will look at how to make it
   work (more chefs or two sessions) rather than promising it.
 - In English, Spanish, or both for a mixed team.
-- No cooking experience needed; a chef is beside every station.
+- No cooking experience needed: the chefs move between the stations the whole time, checking on
+  every team and helping as they cook.
 - How it runs: meet the chefs and split into stations, prep in teams, cook on the wok, then everyone
   sits down to eat what they cooked together.
 
@@ -32,7 +33,7 @@ Phone: +34 613 336 432.
 - We adapt dishes for most allergies and diets when told in advance.
 
 ## Prices (internal: how to work out the total)
-- Base price: 70 € per person for the 3-hour event.
+- Base price: 80 € per person for the 3-hour event.
 - Cook for Others (cook double, half goes to a shelter in Madrid): +12 € per person.
 - Extended drinks package: +11 € per person.
 - Take-home gifts: +7 € per person.
@@ -57,7 +58,7 @@ Phone: +34 613 336 432.
   such as [deposit terms] or ask the team in the notes.
 
 ## Smaller budgets
-- If the budget they gave is under 70 € per person, still offer the full event, and also offer a
+- If the budget they gave is under 80 € per person, still offer the full event, and also offer a
   shorter option: a 1.5-hour session cooking 1 or 2 dishes, from 45 € per person without VAT. Present it
   the same way: a "from" total for their group, without and with VAT, no per-person price.
 - If they also picked extras, give the 1.5-hour session two ways: without the extras (say that this

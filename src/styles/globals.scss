@@ -16,6 +16,13 @@
 }
 
 // ─── Base ─────────────────────────────────────────────────────────────────────
+// overflow-x: clip, not hidden: nothing wider than the screen (tilted cards, wide art) can
+// scroll the page sideways, and position: sticky keeps working
+html,
+body {
+  overflow-x: clip;
+}
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;
