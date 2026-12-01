@@ -231,6 +231,18 @@ export const course = defineType({
       type: 'seo',
       group: 'seo',
     }),
+    defineField({
+      name: 'ogImage',
+      title: 'Share image',
+      type: 'object',
+      group: 'seo',
+      description:
+        'The picture shown when the course link is shared (WhatsApp, LinkedIn, Facebook, X…). 1200 × 630 px works best; text on it can differ per language. Leave blank to use the main photo.',
+      fields: [
+        defineField({ name: 'en', title: 'English', type: 'image', options: { hotspot: true } }),
+        defineField({ name: 'es', title: 'Spanish', type: 'image', options: { hotspot: true } }),
+      ],
+    }),
   ],
   preview: {
     select: {

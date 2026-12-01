@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import CorporateLanding from '@/components/sections/CorporateLanding/CorporateLanding';
 import { EXTRAS, isFormat } from '@/components/sections/CorporateLanding/options';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, pageOgImage } from '@/lib/seo';
 import type { Locale } from '@/types';
 
 interface CorporatePageProps {
@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: CorporatePageProps): Promise<
   return buildPageMetadata({
     locale,
     path: '/corporate',
+    image: pageOgImage('corporate', locale),
     title: t('meta.title'),
     description: t('meta.description'),
   });

@@ -7,7 +7,7 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs/Breadcrumbs';
 import { ArrowRight, Instagram, Mail, MapPin, Phone } from '@/components/ui/icons';
 import { sanityClient } from '@/lib/sanity/client';
 import { contactPageQuery } from '@/lib/sanity/queries';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, pageOgImage } from '@/lib/seo';
 import type { ContactPage, Locale } from '@/types';
 import dumplings from '@public/images/hero.webp';
 
@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: ContactPageProps): Promise<Me
   return buildPageMetadata({
     locale,
     path: '/contact',
+    image: pageOgImage('contact', locale),
     title: t('metaTitle'),
     description: t('metaDescription'),
   });

@@ -141,6 +141,7 @@ export const courseBySlugQuery = groq`
     allergens,
     brochure { asset-> },
     seo,
+    ogImage,
   }
 `;
 

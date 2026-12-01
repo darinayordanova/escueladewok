@@ -15,7 +15,7 @@ import ValentinesPromo from '@/components/sections/ValentinesPromo/ValentinesPro
 import Link from '@/components/ui/Link/Link';
 import { sanityClient } from '@/lib/sanity/client';
 import { allCoursesQuery, featuredCoursesQuery, homepageQuery } from '@/lib/sanity/queries';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, pageOgImage } from '@/lib/seo';
 import type { Course, Homepage, Locale } from '@/types';
 
 import styles from './page.module.scss';
@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   return buildPageMetadata({
     locale,
     path: '',
+    image: pageOgImage('home', locale),
     title: homepage?.seo?.metaTitle?.[l] || t('title'),
     description: homepage?.seo?.metaDescription?.[l] || t('description'),
   });

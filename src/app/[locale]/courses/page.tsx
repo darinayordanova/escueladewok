@@ -8,7 +8,7 @@ import PageHeader from '@/components/sections/PageHeader/PageHeader';
 import { expandOccurrences, withAvailability } from '@/lib/courses/timeslots';
 import { sanityClient } from '@/lib/sanity/client';
 import { allBookingCountsQuery, allCoursesQuery } from '@/lib/sanity/queries';
-import { buildPageMetadata, localePath, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, localePath, pageOgImage, SITE_URL } from '@/lib/seo';
 import type { BookingCountMap, Course, Locale } from '@/types';
 
 import styles from './page.module.scss';
@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: CoursesPageProps): Promise<Me
   return buildPageMetadata({
     locale,
     path: '/courses',
+    image: pageOgImage('courses', locale),
     title: t('metaTitle'),
     description: t('metaDescription'),
   });

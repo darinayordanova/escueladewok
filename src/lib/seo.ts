@@ -15,8 +15,14 @@ export const SITE_URL =
 
 export const SITE_NAME = 'Wok Lab';
 
-/** Absolute URL to the default OG/social share image. */
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/hero.webp`;
+/** Absolute URL to the default share image: the logo on red, the same in both languages. */
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/default.jpg`;
+
+/**
+ * A page's designed share image in the visitor's language: public/images/og/<name>-<en|es>.jpg,
+ * 1200 × 630. Pages without their own use DEFAULT_OG_IMAGE.
+ */
+export const pageOgImage = (name: string, locale: string) => `${SITE_URL}/images/og/${name}-${locale === 'es' ? 'es' : 'en'}.jpg`;
 
 /** Map Next.js locale codes to BCP-47 / Open Graph locale strings. */
 export const OG_LOCALE: Record<string, string> = {
@@ -112,7 +118,7 @@ interface PageMetadataOptions {
   path: string;
   title?: string;
   description?: string;
-  /** Absolute image URL. Defaults to the site's generic OG image. */
+  /** Absolute image URL. Defaults to the site's default share image. */
   image?: string;
   /** Alt text for the OG image. Defaults to `title`. */
   imageAlt?: string;

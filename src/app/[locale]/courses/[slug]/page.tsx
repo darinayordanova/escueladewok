@@ -50,9 +50,9 @@ export async function generateMetadata({ params }: CourseDetailPageProps): Promi
   const description = toMetaDescription(
     course.seo?.metaDescription?.[l] || (descBlocks ? portableTextToString(descBlocks) : undefined),
   );
-  const ogImage = course.image
-    ? urlFor(course.image).width(1200).height(630).url()
-    : DEFAULT_OG_IMAGE;
+  // The share image for this language, else the main photo, else the site's
+  const shareImage = course.ogImage?.[l]?.asset ? course.ogImage[l] : course.image;
+  const ogImage = shareImage ? urlFor(shareImage).width(1200).height(630).url() : DEFAULT_OG_IMAGE;
 
   return buildPageMetadata({
     locale,

@@ -147,6 +147,8 @@ export interface Course {
   instructor?: LocaleString;
   featured?: boolean;
   seo?: SeoFields;
+  /** Picture for link previews, one per language; falls back to the main image */
+  ogImage?: Partial<Record<Locale, SanityImage>>;
 }
 
 /** A single expanded occurrence: one course on one specific date at one time */
