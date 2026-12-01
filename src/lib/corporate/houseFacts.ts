@@ -69,8 +69,8 @@ Phone: +34 613 336 432.
 - Team events can run on any day.
 - If a public class with bookings runs that day (limited availability), the team event must start
   no later than 14:30.
-- Days marked "closed" or "no availability" in the calendar check can't be booked: say so and
-  suggest other days.
+- Days marked "closed" in the calendar check can't be booked: say so and suggest other days.
+- Other days with limited availability are possible, but the team confirms them with the quote.
 - A calendar check comes with each enquiry: follow it. If they gave no dates, or a date has passed,
   say so kindly and suggest days from the check. Never promise a date is booked for them: the team
   confirms it when they accept.

@@ -54,13 +54,11 @@ interface CorporateEventFormProps {
   lastDate: string;
   /** Days we're closed: can't be picked */
   closedDates: string[];
-  /** Days the team blocked, marked "no availability" */
-  blockedDates: string[];
-  /** Days with a booked class, marked "limited availability" */
+  /** Days with a booked class or marked by the team: "limited availability" */
   limitedDates: string[];
 }
 
-export default function CorporateEventForm({ initialFormat, initialExtras = [], lastDate, closedDates, blockedDates, limitedDates }: CorporateEventFormProps) {
+export default function CorporateEventForm({ initialFormat, initialExtras = [], lastDate, closedDates, limitedDates }: CorporateEventFormProps) {
   const t = useTranslations('corporatePage.enquiry.form');
   const tMenus = useTranslations('corporatePage.menus');
   const locale = useLocale();
@@ -223,7 +221,7 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [], 
           </div>
         </div>
         <div className={styles.formRow}>
-          <PreferredDates id="ce-dates" value={dates} onChange={setDates} lastDate={lastDate} closedDates={closedDates} blockedDates={blockedDates} limitedDates={limitedDates} />
+          <PreferredDates id="ce-dates" value={dates} onChange={setDates} lastDate={lastDate} closedDates={closedDates} limitedDates={limitedDates} />
           <Dropdown
             id="ce-menu"
             name="menu"

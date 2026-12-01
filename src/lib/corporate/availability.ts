@@ -29,7 +29,7 @@ async function bookedClasses(from: string, to: string): Promise<Map<string, stri
   return byDate;
 }
 
-/** Days the team set in Sanity (Corporate Calendar), between two dates: closed, and no availability */
+/** Days the team set in Sanity (Corporate Calendar), between two dates: closed, and limited availability */
 async function teamDays(from: string, to: string): Promise<{ closed: Set<string>; blocked: Set<string> }> {
   // The published document only: a draft's id starts with "drafts."
   const doc = await sanityWriteClient.fetch<{ closedDates?: string[]; blockedDates?: string[] } | null>(
@@ -43,12 +43,11 @@ async function teamDays(from: string, to: string): Promise<{ closed: Set<string>
 }
 
 /**
- * The enquiry form's calendar: how far ahead it goes, the days we're closed (can't be picked), the
- * days the team blocked ("No availability")
- * and the days with a booked public class ("Limited availability"). The lists are empty when Sanity
- * is unreachable, so the form still works without the notes.
+ * The enquiry form's calendar: how far ahead it goes, the days we're closed (can't be picked) and the
+ * days with limited availability (a booked public class, or marked by the team). The lists are
+ * empty when Sanity is unreachable, so the form still works without the notes.
  */
-export async function offeredDates(): Promise<{ last: string; closed: string[]; blocked: string[]; limited: string[] }> {
+export async function offeredDates(): Promise<{ last: string; closed: string[]; limited: string[] }> {
   const today = madridToday();
   const last = lastOfferedDate(today);
   try {
@@ -56,21 +55,22 @@ export async function offeredDates(): Promise<{ last: string; closed: string[]; 
     return {
       last,
       closed: [...closed].sort(),
-      blocked: [...blocked].sort(),
-      limited: [...booked.keys()].filter((d) => !closed.has(d) && !blocked.has(d)).sort(),
+      limited: [...new Set([...booked.keys(), ...blocked])].filter((d) => !closed.has(d)).sort(),
     };
   } catch (err) {
     console.error('[corporate-enquiry] calendar dates failed', err);
-    return { last, closed: [], blocked: [], limited: [] };
+    return { last, closed: [], limited: [] };
   }
 }
 
 function describe(date: string, classes: string[] | undefined, closed: boolean, blocked: boolean) {
   const day = `${date} (${weekdayName(date)})`;
   if (closed) return `${day}: closed (holiday). Say so kindly and suggest other days.`;
-  if (blocked) return `${day}: no availability. Say so kindly and suggest other days.`;
   if (classes?.length) {
     return `${day}: limited availability. A public class with bookings runs that day (at ${classes.join(', ')}), so the team event must start no later than ${LATEST_START_WITH_CLASS}.`;
+  }
+  if (blocked) {
+    return `${day}: limited availability. Possible, but the team must confirm it works; say so and, if they are flexible, mention other days.`;
   }
   return `${day}: free, any time of day works. Still say the team confirms it with the quote.`;
 }
@@ -102,9 +102,11 @@ export async function checkAvailability(requested: string[]): Promise<string | n
   } else {
     lines.push('No dates requested.');
   }
-  const limited = [...booked.keys()].filter((d) => !closed.has(d) && !blocked.has(d)).sort();
+  // A booked class sets the 14:30 rule; days only the team marked are confirmed case by case
+  const limited = [...booked.keys()].filter((d) => !closed.has(d)).sort();
+  const marked = [...blocked].filter((d) => !booked.has(d)).sort();
   if (closed.size) lines.push(`Days until ${last} we are closed: ${[...closed].sort().join(', ')}.`);
-  if (blocked.size) lines.push(`Days until ${last} with no availability: ${[...blocked].sort().join(', ')}.`);
+  if (marked.length) lines.push(`Days until ${last} with limited availability (the team confirms whether they work): ${marked.join(', ')}.`);
   if (limited.length) {
     lines.push(`Days until ${last} with limited availability (team event must start by ${LATEST_START_WITH_CLASS}): ${limited.join(', ')}.`);
   }

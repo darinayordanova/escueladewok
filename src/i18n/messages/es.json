@@ -1007,7 +1007,6 @@
         "datePick": "Elige días",
         "datesChosen": "{count, plural, one {# día elegido} other {# días elegidos}}",
         "limited": "Disponibilidad limitada",
-        "noAvailability": "Sin disponibilidad",
         "datesDone": "Listo",
         "removeDate": "Quitar {date}",
         "menu": "Menú",

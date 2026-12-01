@@ -262,7 +262,7 @@ export default async function CorporateLanding({ locale, initialFormat, initialE
               </ul>
             </div>
               {/* The links above fill it in place; their ?format= and ?extra= set it on a full page load */}
-            <CorporateEventForm initialFormat={initialFormat} initialExtras={initialExtras} lastDate={dates.last} closedDates={dates.closed} blockedDates={dates.blocked} limitedDates={dates.limited} />
+            <CorporateEventForm initialFormat={initialFormat} initialExtras={initialExtras} lastDate={dates.last} closedDates={dates.closed} limitedDates={dates.limited} />
           </div>
         </div>
       </section>

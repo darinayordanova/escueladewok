@@ -2,7 +2,7 @@ import { defineField, defineType } from 'sanity';
 
 import { MultiDateCalendar } from '../components/MultiDateCalendar';
 
-/** The corporate enquiry form's calendar: closed days (can't be picked) and days with no availability (noted). */
+/** The corporate enquiry form's calendar: closed days (can't be picked) and days with limited availability (noted). */
 export const corporateCalendar = defineType({
   name: 'corporateCalendar',
   title: 'Corporate Calendar',
@@ -10,9 +10,9 @@ export const corporateCalendar = defineType({
   fields: [
     defineField({
       name: 'blockedDates',
-      title: 'No availability',
+      title: 'Limited availability',
       description:
-        'Click the days to show as "No availability" in the corporate form\'s calendar. Days with a booked public class show "Limited availability" on their own.',
+        'Click the days to show as "Limited availability" in the corporate form\'s calendar. They can still be picked. Days with a booked public class are marked on their own.',
       type: 'array',
       of: [{ type: 'date' }],
       components: { input: MultiDateCalendar },

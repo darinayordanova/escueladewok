@@ -20,16 +20,12 @@ interface PreferredDatesProps {
   lastDate: string;
   /** Days we're closed, such as holidays: greyed out, can't be picked */
   closedDates: string[];
-  /** Days the team blocked: still selectable, marked "no availability" */
-  blockedDates: string[];
-  /** Days with a booked class: still selectable, marked "limited availability" */
+  /** Days with a booked class or marked by the team: still selectable, marked "limited availability" */
   limitedDates: string[];
 }
 
-type Availability = 'none' | 'limited';
-
-/** Several preferred days from a calendar of the coming months; blocked and busy days are marked. */
-export default function PreferredDates({ id, value, onChange, lastDate, closedDates, blockedDates, limitedDates }: PreferredDatesProps) {
+/** Several preferred days from a calendar of the coming months; closed days are greyed out, busy days marked. */
+export default function PreferredDates({ id, value, onChange, lastDate, closedDates, limitedDates }: PreferredDatesProps) {
   const t = useTranslations('corporatePage.enquiry.form');
   const locale = useLocale();
   const [open, setOpen] = useState(false);
@@ -37,11 +33,7 @@ export default function PreferredDates({ id, value, onChange, lastDate, closedDa
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closed = new Set(closedDates);
-  const blocked = new Set(blockedDates);
   const limited = new Set(limitedDates);
-  const availability = (date: string): Availability | null =>
-    blocked.has(date) ? 'none' : limited.has(date) ? 'limited' : null;
-  const noteLabel = { none: t('noAvailability'), limited: t('limited') } satisfies Record<Availability, string>;
 
   // Close on outside click or Escape (returning focus to the trigger)
   useEffect(() => {
@@ -102,23 +94,13 @@ export default function PreferredDates({ id, value, onChange, lastDate, closedDa
                 maxDate={lastDate}
                 isDateSelected={(date) => value.includes(date)}
                 isDateDisabled={(date) => date < today || date > lastDate || closed.has(date)}
-                describeDate={(date) => {
-                  const state = availability(date);
-                  return state ? noteLabel[state] : undefined;
-                }}
-                renderIndicator={(date) => {
-                  const state = availability(date);
-                  return state && date >= today ? <span className={`${styles.dot} ${styles[`dot-${state}`]}`} aria-hidden="true" /> : null;
-                }}
+                describeDate={(date) => (limited.has(date) ? t('limited') : undefined)}
+                renderIndicator={(date) => (limited.has(date) && date >= today ? <span className={styles.dot} aria-hidden="true" /> : null)}
               />
-              <ul className={styles.legend}>
-                {(['limited', 'none'] as const).map((state) => (
-                  <li key={state}>
-                    <span className={`${styles.legendDot} ${styles[`dot-${state}`]}`} aria-hidden="true" />
-                    {noteLabel[state]}
-                  </li>
-                ))}
-              </ul>
+              <p className={styles.legend}>
+                <span className={styles.legendDot} aria-hidden="true" />
+                {t('limited')}
+              </p>
               <div className={styles.popoverFoot}>
                 <Button type="button" size="sm" onClick={() => { setOpen(false); triggerRef.current?.focus(); }}>
                   {t('datesDone')}
@@ -133,9 +115,7 @@ export default function PreferredDates({ id, value, onChange, lastDate, closedDa
               {value.map((date) => (
                 <li key={date} className={styles.chip}>
                   <span>{format(date)}</span>
-                  {availability(date) && (
-                    <span className={`${styles.chipNote} ${styles[`dot-${availability(date)}`]}`}>{noteLabel[availability(date)!]}</span>
-                  )}
+                  {limited.has(date) && <span className={styles.chipNote}>{t('limited')}</span>}
                   <button type="button" className={styles.remove} onClick={() => toggle(date)} aria-label={t('removeDate', { date: format(date) })}>
                     <Close size={12} />
                   </button>
