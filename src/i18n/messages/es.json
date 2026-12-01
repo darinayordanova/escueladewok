@@ -280,7 +280,6 @@
       "error": "Algo salió mal. Por favor, inténtalo de nuevo."
     },
     "hero": {
-      "eyebrow": "Contacto",
       "title": "Di hola,",
       "accent": "el wok ya quema."
     },
@@ -876,8 +875,7 @@
       },
       "request": "Pide una propuesta",
       "menus": "Ver los menús",
-      "photoAlt": "Un grupo alrededor de una mesa cerrando empanadillas, con cuencos de relleno y salsa",
-      "eyebrow": "Eventos de empresa"
+      "photoAlt": "Un grupo alrededor de una mesa cerrando empanadillas, con cuencos de relleno y salsa"
     },
     "formats": {
       "title": "Elige tu cocina",
@@ -1005,15 +1003,19 @@
         "fewer": "Una persona menos",
         "more": "Una persona más",
         "people": "{count} personas",
-        "date": "Fecha preferida",
+        "date": "Fecha(s) preferida(s)",
+        "datePick": "Elige días",
+        "datesChosen": "{count, plural, one {# día elegido} other {# días elegidos}}",
+        "limited": "Disponibilidad limitada",
+        "noAvailability": "Sin disponibilidad",
+        "datesDone": "Listo",
+        "removeDate": "Quitar {date}",
         "menu": "Menú",
         "menuHelp": "Ayudadnos a elegir",
-        "dietary": "Alergias, necesidades alimentarias u otras notas",
-        "dietaryHint": "Por ejemplo: 2 vegetarianos, 1 sin gluten, 1 alergia a los frutos secos",
         "name": "Nombre completo",
         "email": "Email de trabajo",
         "phone": "Teléfono",
-        "message": "¿Algo más?",
+        "message": "Alergias, necesidades alimentarias u otras notas",
         "privacy": "Acepto la <link>política de privacidad</link> y que Wok Lab me contacte sobre esta solicitud.",
         "submit": "Enviar solicitud",
         "sending": "Enviando",
@@ -1023,28 +1025,16 @@
           "name": "Escribe tu nombre",
           "email": "Escribe un email con @",
           "privacy": "Marca la casilla para aceptar la política de privacidad",
-          "date": "Elige una fecha preferida"
+          "phone": "Escribe un número de teléfono"
         },
         "sentTitle": "Hemos recibido tu solicitud de propuesta.",
         "sentText": "Te respondemos a {email} con fechas disponibles y un precio.",
         "again": "Enviar otra solicitud",
         "groups": {
           "event": "El evento",
-          "when": "Cuándo",
-          "food": "Comida",
-          "extras": "Extras",
+          "details": "Detalles",
           "you": "Tus datos"
         },
-        "altDate": "Fecha alternativa",
-        "timeOfDay": "Momento del día",
-        "times": {
-          "morning": "Mañana",
-          "lunch": "Comida",
-          "afternoon": "Tarde",
-          "evening": "Noche",
-          "flexible": "Flexible"
-        },
-        "flexibleDates": "Nuestras fechas son flexibles",
         "language": "Idioma de la clase",
         "languages": {
           "en": "Inglés",
@@ -1052,7 +1042,6 @@
           "both": "Los dos, para un grupo mixto"
         },
         "budget": "Presupuesto por persona",
-        "budgetHint": "Opcional",
         "extras": "Añadir al evento",
         "extraOptions": {
           "impact": "Cocina para otros: raciones dobles para albergues de Madrid",
@@ -1070,8 +1059,7 @@
           "other": "Otro"
         },
         "sourcePick": "Elige una opción",
-        "messageHint": "Objetivos del día, necesidades de accesibilidad, una sorpresa que estéis preparando",
-        "marketing": "Enviadme novedades y ofertas de vez en cuando. Puedo darme de baja cuando quiera.",
+        "messageHint": "Por ejemplo: 2 vegetarianos, 1 alergia a los frutos secos, objetivos del día, necesidades de accesibilidad",
         "required": "* Obligatorio. No hace falta pagar para pedir una propuesta.",
         "extrasMore": "Ver {count} más",
         "extrasFewer": "Ver menos"

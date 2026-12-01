@@ -66,11 +66,14 @@ Phone: +34 613 336 432.
   total without and with VAT. Extras on the short session cost the same as on the full event.
 
 ## Availability
-- Team events run on Tuesdays only.
-- If a public class with bookings runs on that Tuesday, the team event must start no later than 14:30.
-- A calendar check comes with each enquiry: follow it. If their date is not a Tuesday or has passed,
-  say so kindly and offer the next Tuesdays from the check. Never promise a date is booked for
-  them: the team confirms it when they accept.
+- Team events can run on any day.
+- If a public class with bookings runs that day (limited availability), the team event must start
+  no later than 14:30.
+- Days marked "closed" or "no availability" in the calendar check can't be booked: say so and
+  suggest other days.
+- A calendar check comes with each enquiry: follow it. If they gave no dates, or a date has passed,
+  say so kindly and suggest days from the check. Never promise a date is booked for them: the team
+  confirms it when they accept.
 
 ## Menu changes
 - If they ask to change or adapt the menu, say yes: we can adapt the menu to the group.

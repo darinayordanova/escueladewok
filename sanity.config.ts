@@ -9,7 +9,7 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production';
 
 // Document types that should only ever have one instance
-const singletons = new Set(['homepage', 'aboutPage', 'contactPage', 'termsPage', 'privacyPage']);
+const singletons = new Set(['homepage', 'aboutPage', 'contactPage', 'termsPage', 'privacyPage', 'corporateCalendar']);
 
 export default defineConfig({
   basePath: '/studio',
@@ -38,6 +38,9 @@ export default defineConfig({
             S.listItem()
               .title('Privacy Policy')
               .child(S.document().schemaType('privacyPage').documentId('privacyPage')),
+            S.listItem()
+              .title('Corporate Calendar')
+              .child(S.document().schemaType('corporateCalendar').documentId('corporateCalendar')),
 
             S.divider(),
 

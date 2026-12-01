@@ -121,15 +121,15 @@ export default function CalendarView({ occurrences, locale }: CalendarViewProps)
         )}
       </div>
 
-      {/* ── Day-name row (grid only) ────────────────────────────────────────── */}
-      <div className={`${styles.dayNames} ${styles.gridOnly}`}>
-        {dayNames.map((name) => (
-          <span key={name} className={styles.dayName}>{name}</span>
-        ))}
-      </div>
+      {/* ── Month board (md+): day-name row + grid in one rounded card ──────── */}
+      <div className={styles.board}>
+        <div className={styles.dayNames}>
+          {dayNames.map((name) => (
+            <span key={name} className={styles.dayName}>{name}</span>
+          ))}
+        </div>
 
-      {/* ── Calendar grid (md+) ─────────────────────────────────────────────── */}
-      <div className={`${styles.grid} ${styles.gridOnly}`}>
+        <div className={styles.grid}>
         {cells.map((dateStr, i) => {
           if (!dateStr) {
             return <div key={`pad-${i}`} className={styles.cellPad} />;
@@ -179,6 +179,7 @@ export default function CalendarView({ occurrences, locale }: CalendarViewProps)
             </div>
           );
         })}
+        </div>
       </div>
 
       {/* ── Agenda list (mobile only) ────────────────────────────────────────── */}

@@ -21,6 +21,12 @@ interface MonthCalendarProps {
   /** Month shown first ("YYYY-MM-DD"). Defaults to the selected date, then today. */
   initialDate?: string;
   isDateDisabled?: (date: string) => boolean;
+  /** For picking several days: which are chosen. Without it, only `value` is. */
+  isDateSelected?: (date: string) => boolean;
+  /** Last month that can be shown: the "next month" arrow stops there ("YYYY-MM-DD"). */
+  maxDate?: string;
+  /** Extra words for a day's screen-reader label, such as "limited availability". */
+  describeDate?: (date: string) => string | undefined;
   /** Marker at the foot of a bookable day — see CalendarDot / CapacityBar. */
   renderIndicator?: (date: string, state: DayState) => ReactNode;
   /** Show the Available / Selected key under the grid. */
@@ -44,6 +50,9 @@ export default function MonthCalendar({
   locale,
   initialDate,
   isDateDisabled,
+  isDateSelected,
+  maxDate,
+  describeDate,
   renderIndicator,
   legend = false,
   className,
@@ -84,6 +93,8 @@ export default function MonthCalendar({
   // Nothing before the current month can be booked
   const todayView = parseISO(today);
   const atFirstMonth = view.year * 12 + view.month <= todayView.year * 12 + todayView.month;
+  const lastView = maxDate ? parseISO(maxDate) : null;
+  const atLastMonth = !!lastView && view.year * 12 + view.month >= lastView.year * 12 + lastView.month;
 
   function shiftMonth(delta: number) {
     setDirection(delta > 0 ? 'next' : 'prev');
@@ -106,7 +117,7 @@ export default function MonthCalendar({
           <ArrowLeft size={16} />
         </button>
         <span className={styles.monthTitle} aria-live="polite">{monthLabel}</span>
-        <button type="button" onClick={() => shiftMonth(1)} className={styles.navBtn} aria-label={t('nextMonth')}>
+        <button type="button" onClick={() => shiftMonth(1)} className={styles.navBtn} aria-label={t('nextMonth')} disabled={atLastMonth}>
           <ArrowRight size={16} />
         </button>
       </div>
@@ -124,7 +135,7 @@ export default function MonthCalendar({
         {cells.map((date, i) => {
           if (!date) return <span key={`pad-${i}`} />;
 
-          const isSelected = date === value;
+          const isSelected = isDateSelected ? isDateSelected(date) : date === value;
           const isPast = date < today;
           const isDisabled = isDateDisabled?.(date) ?? false;
           const [y, m, d] = date.split('-').map(Number);
@@ -136,7 +147,7 @@ export default function MonthCalendar({
               disabled={isDisabled}
               onClick={() => onSelect(date)}
               aria-pressed={isSelected}
-              aria-label={dayLabel.format(new Date(y, m - 1, d))}
+              aria-label={[dayLabel.format(new Date(y, m - 1, d)), describeDate?.(date)].filter(Boolean).join(', ')}
               aria-current={date === today ? 'date' : undefined}
               className={[
                 styles.day,

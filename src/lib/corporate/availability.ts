@@ -1,74 +1,113 @@
 import { sanityWriteClient } from '@/lib/sanity/writeClient';
 
-/** Team events run on Tuesdays only (0 = Sunday … 2 = Tuesday) */
-const EVENT_WEEKDAY = 2;
-/** On a Tuesday with a booked public class, the team event starts no later than this */
+/** On a day with a booked public class, the team event starts no later than this */
 export const LATEST_START_WITH_CLASS = '14:30';
-/** How many upcoming Tuesdays to offer as alternatives */
-const SUGGESTIONS = 4;
+/** How far ahead the enquiry form offers dates */
+export const MONTHS_AHEAD = 3;
 
-const isoDay = (date: Date) => date.toISOString().slice(0, 10);
-const weekday = (iso: string) => new Date(`${iso}T12:00:00Z`).getUTCDay();
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const weekdayName = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 
 /** Today in Madrid, as YYYY-MM-DD */
 const madridToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
 
-/** The next `count` Tuesdays on or after `from` */
-function tuesdaysFrom(from: string, count: number) {
-  const day = new Date(`${from}T12:00:00Z`);
-  day.setUTCDate(day.getUTCDate() + ((EVENT_WEEKDAY - day.getUTCDay() + 7) % 7));
-  return Array.from({ length: count }, (_, i) => {
-    const next = new Date(day);
-    next.setUTCDate(day.getUTCDate() + i * 7);
-    return isoDay(next);
-  });
+/** The last day the form offers: today plus MONTHS_AHEAD months (YYYY-MM-DD) */
+export function lastOfferedDate(today: string) {
+  const day = new Date(`${today}T12:00:00Z`);
+  day.setUTCMonth(day.getUTCMonth() + MONTHS_AHEAD);
+  return day.toISOString().slice(0, 10);
 }
 
-/** Public classes with at least one confirmed booking on the given dates: date → start times */
-async function bookedClasses(dates: string[]): Promise<Map<string, string[]>> {
+/** Public classes with at least one confirmed booking between two dates: date → start times */
+async function bookedClasses(from: string, to: string): Promise<Map<string, string[]>> {
   const rows = await sanityWriteClient.fetch<{ date: string; startTime: string }[]>(
-    `*[_type == "courseSession" && date in $dates && count(attendees[status == "confirmed"]) > 0]{ date, startTime }`,
-    { dates },
+    `*[_type == "courseSession" && date >= $from && date <= $to && count(attendees[status == "confirmed"]) > 0]{ date, startTime }`,
+    { from, to },
   );
   const byDate = new Map<string, string[]>();
   for (const { date, startTime } of rows) byDate.set(date, [...(byDate.get(date) ?? []), startTime].sort());
   return byDate;
 }
 
-function describe(date: string, classes: string[] | undefined) {
-  if (weekday(date) !== EVENT_WEEKDAY) return `${date} (${weekdayName(date)}): not possible, team events run on Tuesdays only.`;
-  if (classes?.length) {
-    return `${date} (Tuesday): possible, but a public class with bookings runs that day (at ${classes.join(', ')}), so the team event must start no later than ${LATEST_START_WITH_CLASS}.`;
-  }
-  return `${date} (Tuesday): free, any time of day works. Still say the team confirms it with the quote.`;
+/** Days the team set in Sanity (Corporate Calendar), between two dates: closed, and no availability */
+async function teamDays(from: string, to: string): Promise<{ closed: Set<string>; blocked: Set<string> }> {
+  // The published document only: a draft's id starts with "drafts."
+  const doc = await sanityWriteClient.fetch<{ closedDates?: string[]; blockedDates?: string[] } | null>(
+    `*[_id == "corporateCalendar"][0]{ closedDates, blockedDates }`,
+  );
+  const inRange = (dates?: string[]) => new Set((dates ?? []).filter((d) => ISO_DATE.test(d) && d >= from && d <= to));
+  const closed = inRange(doc?.closedDates);
+  // A closed day is only closed
+  const blocked = new Set([...inRange(doc?.blockedDates)].filter((d) => !closed.has(d)));
+  return { closed, blocked };
 }
 
 /**
- * A short calendar note for Claude: whether each requested date works, and the next Tuesdays.
- * Read-only; returns null when Sanity is unreachable, so the draft goes on without it.
+ * The enquiry form's calendar: how far ahead it goes, the days we're closed (can't be picked), the
+ * days the team blocked ("No availability")
+ * and the days with a booked public class ("Limited availability"). The lists are empty when Sanity
+ * is unreachable, so the form still works without the notes.
+ */
+export async function offeredDates(): Promise<{ last: string; closed: string[]; blocked: string[]; limited: string[] }> {
+  const today = madridToday();
+  const last = lastOfferedDate(today);
+  try {
+    const [booked, { closed, blocked }] = await Promise.all([bookedClasses(today, last), teamDays(today, last)]);
+    return {
+      last,
+      closed: [...closed].sort(),
+      blocked: [...blocked].sort(),
+      limited: [...booked.keys()].filter((d) => !closed.has(d) && !blocked.has(d)).sort(),
+    };
+  } catch (err) {
+    console.error('[corporate-enquiry] calendar dates failed', err);
+    return { last, closed: [], blocked: [], limited: [] };
+  }
+}
+
+function describe(date: string, classes: string[] | undefined, closed: boolean, blocked: boolean) {
+  const day = `${date} (${weekdayName(date)})`;
+  if (closed) return `${day}: closed (holiday). Say so kindly and suggest other days.`;
+  if (blocked) return `${day}: no availability. Say so kindly and suggest other days.`;
+  if (classes?.length) {
+    return `${day}: limited availability. A public class with bookings runs that day (at ${classes.join(', ')}), so the team event must start no later than ${LATEST_START_WITH_CLASS}.`;
+  }
+  return `${day}: free, any time of day works. Still say the team confirms it with the quote.`;
+}
+
+/**
+ * A short calendar note for Claude: whether each requested date works, and which coming days
+ * have limited availability. Read-only; returns null when Sanity is unreachable, so the draft
+ * goes on without it.
  */
 export async function checkAvailability(requested: string[]): Promise<string | null> {
   const today = madridToday();
-  const asked = [...new Set(requested.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))];
-  // Alternatives start from the first requested date, or today when there is none (or it has passed)
-  const start = asked.length && asked[0] > today ? asked[0] : today;
-  const nextTuesdays = tuesdaysFrom(start, SUGGESTIONS).filter((d) => d > today);
+  const asked = [...new Set(requested.filter((d) => ISO_DATE.test(d)))].sort();
+  const last = [lastOfferedDate(today), ...asked].sort().at(-1)!;
 
   let booked: Map<string, string[]>;
+  let closed: Set<string>;
+  let blocked: Set<string>;
   try {
-    booked = await bookedClasses([...asked, ...nextTuesdays]);
+    [booked, { closed, blocked }] = await Promise.all([bookedClasses(today, last), teamDays(today, last)]);
   } catch (err) {
     console.error('[corporate-enquiry] availability check failed', err);
     return null;
   }
 
   const lines = [`Today is ${today}.`];
-  for (const date of asked) lines.push(date < today ? `${date}: already passed.` : describe(date, booked.get(date)));
-  lines.push('Next Tuesdays:');
-  for (const date of nextTuesdays) {
-    const classes = booked.get(date);
-    lines.push(`- ${date}: ${classes?.length ? `class booked at ${classes.join(', ')}, team event must start by ${LATEST_START_WITH_CLASS}` : 'free all day'}`);
+  if (asked.length) {
+    lines.push('Requested dates:');
+    for (const date of asked) lines.push(`- ${date < today ? `${date}: already passed.` : describe(date, booked.get(date), closed.has(date), blocked.has(date))}`);
+  } else {
+    lines.push('No dates requested.');
   }
+  const limited = [...booked.keys()].filter((d) => !closed.has(d) && !blocked.has(d)).sort();
+  if (closed.size) lines.push(`Days until ${last} we are closed: ${[...closed].sort().join(', ')}.`);
+  if (blocked.size) lines.push(`Days until ${last} with no availability: ${[...blocked].sort().join(', ')}.`);
+  if (limited.length) {
+    lines.push(`Days until ${last} with limited availability (team event must start by ${LATEST_START_WITH_CLASS}): ${limited.join(', ')}.`);
+  }
+  lines.push(closed.size || blocked.size || limited.length ? 'Every other day is free.' : `Every day until ${last} is free.`);
   return lines.join('\n');
 }

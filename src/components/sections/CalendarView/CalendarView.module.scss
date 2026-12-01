@@ -37,8 +37,11 @@
 }
 
 .monthTitle {
-  font-size: $font-size-h6;
-  font-weight: $font-weight-bold;
+  margin: 0;
+  font-family: $font-heading;
+  font-size: $font-size-h5;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
   color: $color-text;
   text-transform: capitalize;
   min-width: 200px;
@@ -46,35 +49,38 @@
 }
 
 .navBtn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: $font-size-xl;
   line-height: 1;
-  color: $color-text-muted;
+  color: $color-text;
+  background-color: $color-background;
   border: 1px solid $color-border;
-  border-radius: $radius-md;
-  transition: color $transition-fast, border-color $transition-fast, background-color $transition-fast;
+  border-radius: $radius-full;
+  transition: color $transition-fast, border-color $transition-fast, transform $transition-fast;
 
   &:hover {
     color: $color-primary;
     border-color: $color-primary;
-    background-color: $color-background-alt;
   }
+
+  &:active { transform: scale(0.95); }
 
   @include focus-ring;
 }
 
 .todayBtn {
-  padding: $spacing-2 $spacing-4;
+  min-height: 44px;
+  padding: 0 $spacing-5;
   font-size: $font-size-sm;
-  font-weight: $font-weight-medium;
+  font-weight: $font-weight-semibold;
   font-family: inherit;
   color: $color-primary;
-  border: 1.5px solid $color-primary;
-  border-radius: $radius-md;
+  border: 2px solid $color-primary;
+  border-radius: $radius-full;
   background: transparent;
   cursor: pointer;
   transition: background-color $transition-fast, color $transition-fast;
@@ -87,42 +93,48 @@
   @include focus-ring;
 }
 
-// ─── Day name row ─────────────────────────────────────────────────────────────
+// ─── Board: day-name row + grid in one rounded card ───────────────────────────
+
+.board {
+  display: none;
+  overflow: hidden;
+  background-color: $color-background;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-xl;
+
+  @include respond-to('md') {
+    display: block;
+  }
+}
 
 .dayNames {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  border-left: 1px solid $color-border;
-  border-top: 1px solid $color-border;
   background-color: $color-background-alt;
+  border-bottom: 1px solid $color-border-subtle;
 }
 
 .dayName {
-  border-right: 1px solid $color-border;
-  border-bottom: 1px solid $color-border;
-  padding: $spacing-2 $spacing-3;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-semibold;
-  color: $color-text-muted;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  @include eyebrow;
+  padding: $spacing-3;
   text-align: center;
 }
 
 // ─── Calendar grid ────────────────────────────────────────────────────────────
 
+// Inner lines only: each cell draws its right + bottom edge, the board clips the outer ones
 .grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  border-left: 1px solid $color-border;
+  margin: 0 -1px -1px 0;
 }
 
 // ─── Cells ────────────────────────────────────────────────────────────────────
 
 .cellPad {
-  border-right: 1px solid $color-border;
-  border-bottom: 1px solid $color-border;
-  background-color: #faf8f8;
+  border-right: 1px solid $color-border-subtle;
+  border-bottom: 1px solid $color-border-subtle;
+  background-color: rgba($color-background-alt, 0.5);
   min-height: 90px;
 
   @include respond-to('md') { min-height: 120px; }
@@ -130,8 +142,8 @@
 }
 
 .cell {
-  border-right: 1px solid $color-border;
-  border-bottom: 1px solid $color-border;
+  border-right: 1px solid $color-border-subtle;
+  border-bottom: 1px solid $color-border-subtle;
   padding: $spacing-2;
   min-height: 90px;
   background-color: $color-background;
@@ -148,26 +160,23 @@
 }
 
 .cellPast {
-  background-color: #faf8f8;
+  background-color: rgba($color-background-alt, 0.5);
 
   .dayNum { color: $color-text-muted; }
 }
 
 .cellWeekend {
-  background-color: #fdf9f9;
+  background-color: rgba($color-background-alt, 0.35);
 }
 
+// Today is marked by the filled day number; the cell only gets a faint tint
 .cellToday {
-  background-color: #fff8f8;
-
-  // Subtle left-border accent for today
-  border-left: 2px solid $color-primary;
-  margin-left: -1px;
+  background-color: rgba($color-primary, 0.03);
 }
 
 .cellActive:not(.cellPast) {
   &:hover {
-    background-color: #fff5f5;
+    background-color: rgba($color-primary, 0.04);
   }
 }
 
@@ -212,18 +221,24 @@
   display: flex;
   align-items: center;
   gap: $spacing-1;
-  padding: 2px 5px;
-  border-radius: 3px;
+  padding: 3px $spacing-2;
+  border-radius: $radius-sm;
   border-left: 3px solid var(--ev-color);
   background-color: var(--ev-bg);
   text-decoration: none;
   overflow: hidden;
-  transition: filter $transition-fast, transform $transition-fast;
+  color: $color-text;
+  transition: filter $transition-fast, transform $transition-fast, box-shadow $transition-fast;
 
   &:hover {
-    filter: brightness(0.95);
-    transform: translateX(1px);
+    filter: brightness(0.97);
+    transform: translateY(-1px);
+    box-shadow: $shadow-sm;
     text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover { transform: none; }
   }
 
   @include focus-ring($color: $color-primary);
@@ -265,14 +280,6 @@
 
 // ─── Responsive view switching ───────────────────────────────────────────────
 
-.gridOnly {
-  display: none;
-
-  @include respond-to('md') {
-    display: grid;
-  }
-}
-
 .mobileOnly {
   display: block;
 
@@ -285,8 +292,9 @@
 
 
 .agendaDay {
-  border: 1px solid $color-border;
-  border-radius: $radius-lg;
+  background-color: $color-background;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-xl;
   overflow: hidden;
 }
 
@@ -300,7 +308,7 @@
   gap: $spacing-3;
   padding: $spacing-3 $spacing-4;
   background-color: $color-background-alt;
-  border-bottom: 1px solid $color-border;
+  border-bottom: 1px solid $color-border-subtle;
 }
 
 .agendaDayNum {
@@ -334,7 +342,7 @@
   gap: $spacing-3;
   padding: $spacing-4;
   text-decoration: none;
-  border-bottom: 1px solid $color-border;
+  border-bottom: 1px solid $color-border-subtle;
   background-color: $color-background;
   transition: background-color $transition-fast;
 
@@ -366,8 +374,9 @@
 }
 
 .agendaEventTitle {
-  font-size: $font-size-base;
-  font-weight: $font-weight-medium;
+  font-family: $font-heading;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
   color: $color-text;
   white-space: nowrap;
   overflow: hidden;

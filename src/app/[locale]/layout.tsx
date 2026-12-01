@@ -97,6 +97,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     priceRange: '€€',
     sameAs: SOCIAL_LINKS,
     ...(contact?.phone && { telephone: contact.phone }),
+    ...(contact?.email && { email: contact.email }),
+    knowsLanguage: ['en', 'es'],
   };
 
   return (

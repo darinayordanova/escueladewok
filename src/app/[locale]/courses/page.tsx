@@ -8,7 +8,7 @@ import PageHeader from '@/components/sections/PageHeader/PageHeader';
 import { expandOccurrences, withAvailability } from '@/lib/courses/timeslots';
 import { sanityClient } from '@/lib/sanity/client';
 import { allBookingCountsQuery, allCoursesQuery } from '@/lib/sanity/queries';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, localePath, SITE_URL } from '@/lib/seo';
 import type { BookingCountMap, Course, Locale } from '@/types';
 
 import styles from './page.module.scss';
@@ -51,8 +51,32 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
 
   const occurrences = withAvailability(expandOccurrences(courses ?? []), bookingCounts);
 
+  // For search engines and AI assistants: every course, its link and price
+  const l = locale as Locale;
+  const coursesJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: t('pageTitle'),
+    itemListElement: (courses ?? []).map((course, i) => {
+      const url = `${SITE_URL}${localePath(locale, `/courses/${course.slug.current}`)}`;
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        url,
+        item: {
+          '@type': 'Course',
+          name: course.title[l],
+          url,
+          provider: { '@id': `${SITE_URL}/#localbusiness` },
+          offers: { '@type': 'Offer', price: course.price, priceCurrency: course.currency, category: 'Paid' },
+        },
+      };
+    }),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(coursesJsonLd) }} />
       <PageHeader
         locale={locale}
         title={t('pageTitle')}

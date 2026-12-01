@@ -18,12 +18,9 @@ const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? process.env.EMAIL_FROM ?? 'in
 interface EnquiryBody {
   format?: string;
   groupSize?: number | string;
-  date?: string;
-  altDate?: string;
-  timeOfDay?: string;
-  flexibleDates?: boolean;
+  /** Preferred days, YYYY-MM-DD */
+  dates?: unknown;
   menu?: string;
-  dietary?: string;
   language?: string;
   budget?: string;
   extras?: unknown;
@@ -36,7 +33,6 @@ interface EnquiryBody {
   phone?: string;
   source?: string;
   message?: string;
-  marketing?: boolean;
   locale?: string;
   courseName?: string;
   participants?: string;
@@ -54,6 +50,9 @@ const MENUS: Record<string, string> = {
 
 const clean = (value: unknown, max = 500) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 const isoDate = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '');
+/** "2026-04-14" → "Tue 14 Apr 2026" */
+const longDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 /** One choice, as its English label; unknown keys are dropped */
 const label = (labels: Record<string, string>, key: unknown) => (typeof key === 'string' && Object.hasOwn(labels, key) ? labels[key] : '');
 /** Several choices, as English labels joined with commas */
@@ -79,28 +78,30 @@ export async function POST(request: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
   }
+  const phone = clean(body.phone, 40);
+  // The corporate page's form (it sends a format) asks for a phone; the course page's older form doesn't
+  if (body.format && phone.replace(/\D/g, '').length < 6) {
+    return NextResponse.json({ error: 'Phone is required' }, { status: 400 });
+  }
 
   const groupSize = clean(String(body.groupSize ?? ''), 4) || clean(body.participants, 4);
+  // Up to 20 distinct days, in order
+  const dates = Array.isArray(body.dates) ? [...new Set(body.dates.map(isoDate).filter(Boolean))].sort().slice(0, 20) : [];
   const extras = labels(form.extraOptions, body.extras) || (body.impact ? form.extraOptions.impact : '');
   const rows: [string, string][] = [
     ['Format', label(form.formats, body.format)],
     ['Course', clean(body.courseName, 160)],
     ['Group size', groupSize],
-    ['Preferred date', isoDate(body.date)],
-    ['Alternative date', isoDate(body.altDate)],
-    ['Time of day', label(form.times, body.timeOfDay)],
-    ['Flexible dates', body.flexibleDates ? 'Yes' : ''],
+    ['Preferred dates', dates.map(longDate).join(', ')],
     ['Menu', label(MENUS, body.menu)],
-    ['Allergies, diets, notes', clean(body.dietary)],
     ['Class language', label(form.languages, body.language)],
     ['Budget per person', clean(body.budget, 60)],
     ['Extras', extras],
     ['Company', company],
     ['Name', name],
     ['Email', email],
-    ['Phone', clean(body.phone, 40)],
+    ['Phone', phone],
     ['Heard about us', label(form.sources, body.source)],
-    ['Newsletter', body.marketing ? 'Asked to subscribe (sent a confirmation email)' : ''],
     ['Page language', body.locale === 'es' ? 'Spanish' : body.locale === 'en' ? 'English' : ''],
   ];
 
@@ -113,7 +114,7 @@ export async function POST(request: Request) {
   after(async () => {
     let draft = null;
     try {
-      const calendar = await checkAvailability([isoDate(body.date), isoDate(body.altDate)]);
+      const calendar = await checkAvailability(dates);
       draft = await draftEnquiryReply({ rows: filled, message, language: body.locale === 'es' ? 'es' : 'en', calendar });
     } catch (err) {
       console.error('[/api/corporate-enquiry] draft failed', err);

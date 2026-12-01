@@ -1,14 +1,6 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
-// ─── Shared ───────────────────────────────────────────────────────────────────
-
-.eyebrow {
-  @include eyebrow;
-  margin: 0 0 $spacing-4;
-  color: $color-primary;
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -78,8 +70,8 @@
   }
 }
 
-.headerTitle .eyebrow {
-  margin: $spacing-6 0 $spacing-3;
+.headerTitle .title {
+  margin-top: $spacing-6;
 }
 
 .title {

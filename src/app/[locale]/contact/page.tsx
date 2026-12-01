@@ -69,7 +69,6 @@ export default async function ContactPageRoute({ params }: ContactPageProps) {
                 { name: tNav('contact'), path: '/contact' },
               ]}
             />
-            <p className={styles.eyebrow}>{t('hero.eyebrow')}</p>
             <h1 className={styles.title}>
               {t('hero.title')} <em className={styles.accent}>{t('hero.accent')}</em>
             </h1>

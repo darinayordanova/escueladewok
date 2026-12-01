@@ -7,7 +7,9 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs/Breadcrumbs';
 import Button from '@/components/ui/Button/Button';
 import { ArrowRight, Mail, MapPin, Phone } from '@/components/ui/icons';
 import Reveal from '@/components/ui/Reveal/Reveal';
+import { offeredDates } from '@/lib/corporate/availability';
 import { urlFor } from '@/lib/sanity/image';
+import { localePath, SITE_URL } from '@/lib/seo';
 import type { Locale } from '@/types';
 
 import CorporateEventForm from './CorporateEventForm';
@@ -47,14 +49,45 @@ interface CorporateLandingProps {
 
 /** Corporate events and team building: the three formats, the session, the two menus, the enquiry form. */
 export default async function CorporateLanding({ locale, initialFormat, initialExtras }: CorporateLandingProps) {
-  const [t, tNav] = await Promise.all([
+  const [t, tNav, dates] = await Promise.all([
     getTranslations({ locale, namespace: 'corporatePage' }),
     getTranslations({ locale, namespace: 'navigation' }),
+    // The form's calendar: how far ahead it goes, and the days with a booked class
+    offeredDates(),
   ]);
   const mark = (chunks: React.ReactNode) => <span className={styles.mark}>{chunks}</span>;
 
+  // For search engines and AI assistants: the service, its three formats, price on request
+  const pageUrl = `${SITE_URL}${localePath(locale, '/corporate')}`;
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: t('meta.title'),
+    serviceType: 'Team-building cooking class',
+    description: t('meta.description'),
+    url: pageUrl,
+    image: photo(PHOTOS.hero, 1200, 630),
+    provider: { '@id': `${SITE_URL}/#localbusiness` },
+    areaServed: { '@type': 'City', name: 'Madrid' },
+    availableLanguage: ['en', 'es'],
+    audience: { '@type': 'BusinessAudience', name: t('hero.facts.group') },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: t('formats.title'),
+      itemListElement: FORMAT_CARDS.map((format) => ({
+        '@type': 'Offer',
+        url: `${pageUrl}?format=${format}#${FORM_ID}`,
+        itemOffered: { '@type': 'Service', name: t(`formats.${format}.title`), description: t(`formats.${format}.text`) },
+        // The price depends on the format, group size and menu: a quote on request
+        priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', description: t('faq.items.price.a') },
+      })),
+    },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       {/* ─── Hero ─────────────────────────────────────────────────────────── */}
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
@@ -69,7 +102,6 @@ export default async function CorporateLanding({ locale, initialFormat, initialE
                 { name: tNav('corporate'), path: '/corporate' },
               ]}
             />
-            <p className={styles.eyebrow}>{t('hero.eyebrow')}</p>
             <h1 className={styles.heroTitle}>{t.rich('hero.title', { mark })}</h1>
             <p className={styles.heroSub}>{t('hero.sub')}</p>
             <div className={styles.actions}>
@@ -230,7 +262,7 @@ export default async function CorporateLanding({ locale, initialFormat, initialE
               </ul>
             </div>
               {/* The links above fill it in place; their ?format= and ?extra= set it on a full page load */}
-            <CorporateEventForm initialFormat={initialFormat} initialExtras={initialExtras} />
+            <CorporateEventForm initialFormat={initialFormat} initialExtras={initialExtras} lastDate={dates.last} closedDates={dates.closed} blockedDates={dates.blocked} limitedDates={dates.limited} />
           </div>
         </div>
       </section>

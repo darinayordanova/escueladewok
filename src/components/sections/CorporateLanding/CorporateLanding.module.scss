@@ -798,8 +798,7 @@ $step-pace: 350ms;
   gap: $spacing-5;
 }
 
-.formRow,
-.formRow3 {
+.formRow {
   display: grid;
   gap: $spacing-5;
 
@@ -809,14 +808,7 @@ $step-pace: 350ms;
   }
 }
 
-.formRow3 {
-  @include respond-to('xl') {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 // Chips wrap onto more lines rather than scroll, in the narrower form column
-.wrapGroup > div,
 .wrapChips {
   flex-wrap: wrap;
   overflow: visible;

@@ -13,7 +13,6 @@ export const MENUS = [
 export type MenuKey = (typeof MENUS)[number]['key'];
 
 // The enquiry form's other choices (corporatePage.enquiry.form.<list>.<key>)
-export const TIMES = ['morning', 'lunch', 'afternoon', 'evening', 'flexible'] as const;
 export const LANGUAGES = ['en', 'es', 'both'] as const;
 export const EXTRAS = ['impact', 'drinks', 'gifts', 'speech', 'invoice'] as const;
 export const SOURCES = ['google', 'instagram', 'referral', 'class', 'other'] as const;

@@ -1,6 +1,7 @@
 import { aboutPage } from './aboutPage';
 import { giftVoucher } from './giftVoucher';
 import { contactPage } from './contactPage';
+import { corporateCalendar } from './corporateCalendar';
 import { course } from './course';
 import { courseSession } from './courseSession';
 import { homepage } from './homepage';
@@ -38,6 +39,7 @@ export const schemaTypes = [
   contactPage,
   termsPage,
   privacyPage,
+  corporateCalendar,
   courseSession,
   giftVoucher,
   subscriber,

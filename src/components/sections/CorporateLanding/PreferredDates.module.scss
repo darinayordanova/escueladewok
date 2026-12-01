@@ -1,0 +1,184 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+@use '@/styles/forms' as *;
+
+// The preferred-dates field: a closed control like the other inputs, a calendar popover that
+// stays open while days are picked, and the chosen days as chips under the control.
+
+.anchor {
+  position: relative;
+  width: 100%;
+}
+
+.control {
+  @include control-box;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible,
+  &.controlOpen {
+    @include control-focus;
+    outline: none;
+  }
+}
+
+.icon {
+  @include control-icon;
+}
+
+.placeholder,
+.value {
+  flex: 1;
+  @include text-truncate;
+}
+
+.placeholder {
+  color: $color-text-muted;
+}
+
+.chevron {
+  @include control-icon;
+  color: $color-text-muted;
+  transition: transform $transition-fast;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+// ─── Popover ──────────────────────────────────────────────────────────────────
+
+.popover {
+  position: absolute;
+  top: calc(100% + $spacing-2);
+  left: 0;
+  z-index: $z-dropdown;
+  width: min(340px, calc(100vw - #{$spacing-8}));
+  padding: $spacing-4;
+  color: $color-text;
+  background: $color-background;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  animation: fadeIn 120ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+// Each availability note's colour, for the day's dot, the key and the chip
+.dot-limited { --dot-color: #{$color-availability-medium}; }
+.dot-none    { --dot-color: #{$color-availability-low}; }
+
+// Same place as the calendar's own indicators: under the number, inside the disc
+.dot {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  translate: -50% 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--dot-color);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2 $spacing-4;
+  margin: 0;
+  padding: $spacing-3 0 0;
+  list-style: none;
+  font-size: $font-size-xs;
+  line-height: 1.5;
+  color: $color-text-muted;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.legendDot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--dot-color);
+}
+
+.popoverFoot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: $spacing-3;
+}
+
+// ─── Chosen days ──────────────────────────────────────────────────────────────
+
+.chosen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+  margin-top: $spacing-3;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-1 $spacing-1 $spacing-1 $spacing-3;
+  font-size: $font-size-sm;
+  color: $color-text;
+  background: $color-background;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-full;
+  text-transform: capitalize;
+}
+
+.chipNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  text-transform: none;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--dot-color);
+  }
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: $color-text-muted;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background-color: $color-background-alt;
+    color: $color-text;
+  }
+
+  @include focus-ring;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

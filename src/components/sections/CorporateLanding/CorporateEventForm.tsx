@@ -5,7 +5,6 @@ import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'rea
 
 import Button from '@/components/ui/Button/Button';
 import Checkbox from '@/components/ui/Checkbox/Checkbox';
-import ChipGroup from '@/components/ui/ChipGroup/ChipGroup';
 import Dropdown from '@/components/ui/Dropdown/Dropdown';
 import fieldStyles from '@/components/ui/Field/Field.module.scss';
 import { ArrowRight, Check, ChevronDown } from '@/components/ui/icons';
@@ -23,13 +22,12 @@ import {
   MENUS,
   type MenuKey,
   MIN_GROUP,
-  SOURCES,
-  TIMES,
 } from './options';
+import PreferredDates from './PreferredDates';
 import { PREFILL_EVENT, type Prefill } from './prefill';
 
 type MenuChoice = MenuKey | 'help';
-type Required = 'date' | 'name' | 'email' | 'privacy';
+type Required = 'name' | 'email' | 'phone' | 'privacy';
 
 const CONTACT_EMAIL = 'info@woklab.es';
 /** Extras shown before "Show more" */
@@ -49,23 +47,33 @@ function Group({ number, title, children }: { number: number; title: string; chi
 }
 
 /** The enquiry form: it sends to /api/corporate-enquiry and shows the confirmation only once that answers. */
-export default function CorporateEventForm({ initialFormat, initialExtras = [] }: { initialFormat?: Format; initialExtras?: string[] }) {
+interface CorporateEventFormProps {
+  initialFormat?: Format;
+  initialExtras?: string[];
+  /** Last day the calendar offers (YYYY-MM-DD) */
+  lastDate: string;
+  /** Days we're closed: can't be picked */
+  closedDates: string[];
+  /** Days the team blocked, marked "no availability" */
+  blockedDates: string[];
+  /** Days with a booked class, marked "limited availability" */
+  limitedDates: string[];
+}
+
+export default function CorporateEventForm({ initialFormat, initialExtras = [], lastDate, closedDates, blockedDates, limitedDates }: CorporateEventFormProps) {
   const t = useTranslations('corporatePage.enquiry.form');
   const tMenus = useTranslations('corporatePage.menus');
   const locale = useLocale();
   const formRef = useRef<HTMLFormElement>(null);
 
   const [format, setFormat] = useState<Format>(initialFormat ?? 'wokLab');
-  const [timeOfDay, setTimeOfDay] = useState<string>('evening');
   const [language, setLanguage] = useState<string>(locale === 'es' ? 'es' : 'en');
-  const [source, setSource] = useState<string>('');
   const [groupSize, setGroupSize] = useState(12);
+  const [dates, setDates] = useState<string[]>([]);
   const [menu, setMenu] = useState<MenuChoice>('help');
   const [extras, setExtras] = useState<string[]>(initialExtras);
-  const [flexibleDates, setFlexibleDates] = useState(false);
   const [allExtras, setAllExtras] = useState(false);
   const [privacy, setPrivacy] = useState(false);
-  const [marketing, setMarketing] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Required, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'failed' | 'invalid'>('idle');
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -73,7 +81,7 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
   const toggleExtra = (key: string, on: boolean) => setExtras((list) => (on ? [...list, key] : list.filter((k) => k !== key)));
 
   // A format card or "Add it to your request" elsewhere on the page: take the choice, then
-  // scroll to where it shows (the top of the form, or the ticked extra) and flash it
+  // scroll to where it shows (the format dropdown, or the ticked extra) and flash it
   useEffect(() => {
     const take = (event: Event) => {
       const { format: picked, extra } = (event as CustomEvent<Prefill>).detail;
@@ -91,6 +99,9 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
             : null;
         if (extra && target) {
           target.closest('label')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+        } else if (target) {
+          // The format sits under the contact fields, so go to it rather than the top of the form
+          target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
         } else {
           document.getElementById('enquire')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
         }
@@ -115,10 +126,10 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
     const text = (key: string) => String(data.get(key) ?? '').trim();
 
     const found: Partial<Record<Required, string>> = {};
-    // Flexible dates: no preferred date needed, the reply suggests the next free Tuesdays
-    if (!text('date') && !flexibleDates) found.date = t('errors.date');
     if (!text('name')) found.name = t('errors.name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text('email'))) found.email = t('errors.email');
+    // At least 6 digits, ignoring spaces, dashes, brackets and a leading +
+    if (text('phone').replace(/\D/g, '').length < 6) found.phone = t('errors.phone');
     if (!privacy) found.privacy = t('errors.privacy');
     setErrors(found);
 
@@ -138,34 +149,20 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
         body: JSON.stringify({
           format,
           groupSize,
-          date: text('date'),
-          altDate: text('altDate'),
-          timeOfDay: text('timeOfDay'),
-          flexibleDates,
+          dates,
           menu,
-          dietary: text('dietary'),
           language: text('language'),
           budget: text('budget'),
           extras,
           name: text('name'),
           email,
           phone: text('phone'),
-          source: text('source'),
           message: text('message'),
-          marketing,
           website: text('website'),
           locale,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      // The newsletter has its own double opt-in email; a failure there doesn't undo the request
-      if (marketing) {
-        fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, consent: true, locale, source: 'corporate' }),
-        }).catch(() => {});
-      }
       setSentTo(email);
       setStatus('idle');
     } catch {
@@ -186,11 +183,19 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
   }
 
   const invalidCount = Object.keys(errors).length;
-  const minDate = new Date().toISOString().slice(0, 10);
 
   return (
     <form ref={formRef} className={styles.formCard} onSubmit={submit} noValidate>
-      <Group number={1} title={t('groups.event')}>
+      {/* Who they are first, then what they're planning, then the optional details */}
+      <Group number={1} title={t('groups.you')}>
+        <Input id="ce-name" name="name" label={t('name')} autoComplete="name" required error={errors.name} />
+        <div className={styles.formRow}>
+          <Input id="ce-email" name="email" type="email" label={t('email')} autoComplete="email" required error={errors.email} />
+          <Input id="ce-phone" name="phone" type="tel" label={t('phone')} autoComplete="tel" placeholder="+34" required error={errors.phone} />
+        </div>
+      </Group>
+
+      <Group number={2} title={t('groups.event')}>
         <div className={styles.formRow}>
           <Dropdown
             id="ce-format"
@@ -217,45 +222,23 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
             </div>
           </div>
         </div>
-      </Group>
-
-      <Group number={2} title={t('groups.when')}>
-        <div className={styles.formRow3}>
-          <Input id="ce-date" name="date" type="date" min={minDate} label={t('date')} required={!flexibleDates} error={errors.date} />
-          <Input id="ce-alt-date" name="altDate" type="date" min={minDate} label={t('altDate')} />
+        <div className={styles.formRow}>
+          <PreferredDates id="ce-dates" value={dates} onChange={setDates} lastDate={lastDate} closedDates={closedDates} blockedDates={blockedDates} limitedDates={limitedDates} />
           <Dropdown
-            id="ce-time"
-            name="timeOfDay"
-            label={t('timeOfDay')}
-            value={timeOfDay}
-            onChange={setTimeOfDay}
-            options={TIMES.map((key) => ({ value: key, label: t(`times.${key}`) }))}
+            id="ce-menu"
+            name="menu"
+            label={t('menu')}
+            value={menu}
+            onChange={setMenu}
+            options={[
+              ...MENUS.map((m) => ({ value: m.key as MenuChoice, label: tMenus(`${m.key}.name`) })),
+              { value: 'help' as MenuChoice, label: t('menuHelp') },
+            ]}
           />
         </div>
-        <Checkbox name="flexibleDates" label={t('flexibleDates')} checked={flexibleDates} onChange={(e) => {
-            setFlexibleDates(e.target.checked);
-            // Ticking it settles a "pick a date" error
-            if (e.target.checked) setErrors((prev) => ({ ...prev, date: undefined }));
-          }}
-        />
       </Group>
 
-      <Group number={3} title={t('groups.food')}>
-        <ChipGroup
-          legend={t('menu')}
-          options={[
-            ...MENUS.map((m) => ({ value: m.key as MenuChoice, label: tMenus(`${m.key}.name`) })),
-            { value: 'help' as MenuChoice, label: t('menuHelp') },
-          ]}
-          value={menu}
-          onChange={setMenu}
-          name="menu"
-          className={styles.wrapGroup}
-        />
-        <Input id="ce-dietary" name="dietary" label={t('dietary')} placeholder={t('dietaryHint')} maxLength={500} />
-      </Group>
-
-      <Group number={4} title={t('groups.extras')}>
+      <Group number={3} title={t('groups.details')}>
         <div className={styles.formRow}>
           <Dropdown
             id="ce-language"
@@ -265,7 +248,7 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
             onChange={setLanguage}
             options={LANGUAGES.map((key) => ({ value: key, label: t(`languages.${key}`) }))}
           />
-          <Input id="ce-budget" name="budget" label={t('budget')} hint={t('budgetHint')} maxLength={60} />
+          <Input id="ce-budget" name="budget" label={t('budget')} maxLength={60} />
         </div>
         <fieldset className={styles.checkList}>
           <legend className={fieldStyles.label}>{t('extras')}</legend>
@@ -287,23 +270,6 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
             </button>
           )}
         </fieldset>
-      </Group>
-
-      <Group number={5} title={t('groups.you')}>
-        <div className={styles.formRow}>
-          <Input id="ce-name" name="name" label={t('name')} autoComplete="name" required error={errors.name} />
-          <Input id="ce-email" name="email" type="email" label={t('email')} autoComplete="email" required error={errors.email} />
-          <Input id="ce-phone" name="phone" type="tel" label={t('phone')} autoComplete="tel" placeholder="+34" />
-          <Dropdown
-            id="ce-source"
-            name="source"
-            label={t('source')}
-            value={source}
-            onChange={setSource}
-            placeholder={t('sourcePick')}
-            options={SOURCES.map((key) => ({ value: key, label: t(`sources.${key}`) }))}
-          />
-        </div>
         <Textarea id="ce-message" name="message" label={t('message')} placeholder={t('messageHint')} rows={4} maxLength={3000} />
       </Group>
 
@@ -328,7 +294,6 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [] }
           />
             {errors.privacy && <p id="ce-privacy-error" className={styles.fieldError}>{errors.privacy}</p>}
         </div>
-        <Checkbox name="marketing" label={t('marketing')} checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
       </div>
 
       <div className={styles.submitRow}>

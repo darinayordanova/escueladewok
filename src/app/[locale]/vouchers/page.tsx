@@ -3,8 +3,8 @@ import { getTranslations } from 'next-intl/server';
 
 import PageHeader from '@/components/sections/PageHeader/PageHeader';
 import VoucherBuilder from '@/components/sections/VoucherBuilder/VoucherBuilder';
-import { buildPageMetadata } from '@/lib/seo';
-import { isVoucherKey, sendDateFromLink } from '@/lib/vouchers';
+import { buildPageMetadata, DEFAULT_OG_IMAGE, localePath, SITE_NAME, SITE_URL } from '@/lib/seo';
+import { isVoucherKey, sendDateFromLink, VOUCHER_OPTIONS } from '@/lib/vouchers';
 import { isVoucherTheme } from '@/lib/voucherThemes';
 
 interface VouchersPageProps {
@@ -34,8 +34,29 @@ export default async function VouchersPage({ params, searchParams }: VouchersPag
     getTranslations({ locale, namespace: 'navigation' }),
   ]);
 
+  // For search engines and AI assistants: the voucher, one offer per amount
+  const pageUrl = `${SITE_URL}${localePath(locale, '/vouchers')}`;
+  const voucherJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${SITE_NAME} ${t('pageTitle')}`,
+    description: t('metaDescription'),
+    url: pageUrl,
+    image: DEFAULT_OG_IMAGE,
+    brand: { '@type': 'Brand', name: SITE_NAME },
+    offers: VOUCHER_OPTIONS.map((option) => ({
+      '@type': 'Offer',
+      name: t(`options.${option.key}`),
+      price: option.amount,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      url: `${pageUrl}?amount=${option.key}`,
+    })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(voucherJsonLd) }} />
       <PageHeader
         locale={locale}
         title={t('pageTitle')}
