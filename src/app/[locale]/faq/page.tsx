@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-import { CLASS_FAQ, FAQ_EMAIL, extractText } from '@/components/sections/CourseFAQ/faqContent';
+import { FAQ_EMAIL, answerText } from '@/components/sections/CourseFAQ/faqContent';
 import FaqExplorer, { type FaqEntry } from '@/components/sections/FaqExplorer/FaqExplorer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs/Breadcrumbs';
+import { toFaqItems } from '@/lib/courses/courseFaq';
+import { sanityClient } from '@/lib/sanity/client';
+import { courseFaqDefaultsQuery } from '@/lib/sanity/queries';
 import { buildPageMetadata } from '@/lib/seo';
-import type { Locale } from '@/types';
+import type { FaqItemDoc, Locale } from '@/types';
 
 const VOUCHER_QUESTIONS = ['redeem', 'valid', 'difference', 'printed', 'otherDay', 'preview'] as const;
 
@@ -23,20 +26,21 @@ export async function generateMetadata({ params }: FaqPageProps): Promise<Metada
 export default async function FaqPage({ params, searchParams }: FaqPageProps) {
   const { locale } = await params;
   const { q } = await searchParams;
-  const [t, tNav] = await Promise.all([
+  const [t, tNav, classDefaults] = await Promise.all([
     getTranslations({ locale, namespace: 'faqPage' }),
     getTranslations({ locale, namespace: 'navigation' }),
+    sanityClient.fetch<FaqItemDoc[] | null>(courseFaqDefaultsQuery),
   ]);
   const l = (locale === 'en' ? 'en' : 'es') satisfies Locale;
 
-  // Class questions are shared with the course pages; voucher questions live in the messages
+  // Class questions are the course FAQ defaults in Sanity; voucher questions live in the messages
   const entries: FaqEntry[] = [
-    ...CLASS_FAQ[l].map((item, i) => ({
+    ...toFaqItems(classDefaults, l).map((item, i) => ({
       id: `class-${i + 1}`,
       category: 'classes',
       question: item.q,
       answer: item.a,
-      text: extractText(item.a).replace(/\s+/g, ' ').trim(),
+      text: answerText(item),
     })),
     ...VOUCHER_QUESTIONS.map((key) => ({
       id: `voucher-${key.toLowerCase()}`,

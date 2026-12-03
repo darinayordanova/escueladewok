@@ -248,6 +248,21 @@ export const course = defineType({
       description: 'Extra detail shown under the allergen list, e.g. which dish contains what',
     }),
     defineField({
+      name: 'faq',
+      title: 'FAQ',
+      type: 'array',
+      group: 'page',
+      description:
+        'The questions near the bottom of the page. A new course starts with a copy of "Course FAQ (defaults)"; changes here affect this course only. Left empty, the page shows the defaults.',
+      of: [defineArrayMember({ type: 'faqItem' })],
+      // A copy of the defaults, with fresh keys, when the course is created
+      initialValue: async (_params, context) => {
+        const client = context.getClient({ apiVersion: '2025-01-01' });
+        const items = await client.fetch<{ _key: string }[] | null>('*[_id == "courseFaqDefaults"][0].items');
+        return (items ?? []).map((item) => ({ ...item, _key: Math.random().toString(36).slice(2, 14) }));
+      },
+    }),
+    defineField({
       name: 'about',
       title: 'About this Course (old)',
       type: 'array',

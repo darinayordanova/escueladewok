@@ -30,7 +30,11 @@ const key = () => randomUUID().replace(/-/g, '').slice(0, 12);
 /** The same blocks src/lib/courses/courseSections.ts builds from the old fields. */
 function sectionsFrom(doc) {
   const { intro, banner, menu, gallery } = doc;
-  const strip = ({ _type, ...rest } = {}) => rest;
+  // GROQ returns null, not undefined, for a field the document doesn't have
+  const strip = (obj) => {
+    const { _type, ...rest } = obj ?? {};
+    return rest;
+  };
   return [
     { _type: 'courseIntroSection', _key: key(), ...strip(intro) },
     ...(banner?.image ? [{ _type: 'courseBannerSection', _key: key(), ...strip(banner) }] : []),

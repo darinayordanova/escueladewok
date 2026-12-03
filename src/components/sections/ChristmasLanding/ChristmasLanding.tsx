@@ -262,7 +262,6 @@ export default async function ChristmasLanding({ courses, locale, initial }: Chr
       {/* ─── Questions (the course page's FAQ, with voucher questions) ────── */}
       <div className={styles.faqFrame}>
         <CourseFAQ
-          locale={locale}
           heading={{ eyebrow: t('faq.eyebrow'), title: t('faq.title'), accent: t('faq.accent') }}
           items={QUESTIONS.map((key) => ({ q: t(`faq.${key}.q`), a: t(`faq.${key}.a`) }))}
         />

@@ -5,27 +5,24 @@ import { useState } from 'react';
 
 import { Minus, Plus } from '@/components/ui/icons';
 import SectionHeading from '@/components/ui/SectionHeading/SectionHeading';
-import type { Locale } from '@/types';
 
 import styles from './CourseFAQ.module.scss';
-import { CLASS_FAQ, extractText, type FAQItem } from './faqContent';
+import { answerText, type FAQItem } from './faqContent';
 
 export type { FAQItem };
 
 interface CourseFAQProps {
-  locale: Locale;
-  /** Other questions, e.g. about gift vouchers. Defaults to the class questions. */
-  items?: FAQItem[];
+  /** The questions: a course's (src/lib/courses/courseFaq.tsx), or others, e.g. about gift vouchers. */
+  items: FAQItem[];
   /** Heading for those questions. Defaults to the course page's. */
   heading?: { eyebrow: string; title: string; accent?: string };
 }
 
-/** FAQ accordion with FAQPage structured data — the course page's questions unless given others. */
-export default function CourseFAQ({ locale, items: customItems, heading: customHeading }: CourseFAQProps) {
+/** FAQ accordion with FAQPage structured data. Renders nothing without questions. */
+export default function CourseFAQ({ items, heading: customHeading }: CourseFAQProps) {
   const t = useTranslations('courseDetail.faq');
   // First answer starts open, as an example of what's inside
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const items = customItems ?? CLASS_FAQ[locale];
   const heading = customHeading ?? { eyebrow: t('eyebrow'), title: t('title'), accent: t('accent') };
 
   function toggle(i: number) {
@@ -40,10 +37,12 @@ export default function CourseFAQ({ locale, items: customItems, heading: customH
       name: item.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: extractText(item.a).replace(/\s+/g, ' ').trim(),
+        text: answerText(item),
       },
     })),
   };
+
+  if (items.length === 0) return null;
 
   return (
     <section className={styles.section}>

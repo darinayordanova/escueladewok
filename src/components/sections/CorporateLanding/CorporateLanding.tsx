@@ -270,7 +270,6 @@ export default async function CorporateLanding({ locale, initialFormat, initialE
       {/* ─── Questions (the course page's FAQ, with team-event questions) ─── */}
       <div className={styles.faqFrame}>
         <CourseFAQ
-          locale={locale}
           heading={{ eyebrow: t('faq.eyebrow'), title: t('faq.title'), accent: t('faq.accent') }}
           items={QUESTIONS.map((key) => ({ q: t(`faq.items.${key}.q`), a: t(`faq.items.${key}.a`) }))}
         />

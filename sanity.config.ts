@@ -9,7 +9,7 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production';
 
 // Document types that should only ever have one instance
-const singletons = new Set(['homepage', 'aboutPage', 'contactPage', 'termsPage', 'privacyPage', 'corporateCalendar']);
+const singletons = new Set(['homepage', 'aboutPage', 'contactPage', 'termsPage', 'privacyPage', 'corporateCalendar', 'courseFaqDefaults']);
 
 export default defineConfig({
   basePath: '/studio',
@@ -46,6 +46,9 @@ export default defineConfig({
 
             // ─── Collections ────────────────────────────────────────────────
             S.documentTypeListItem('course').title('Courses'),
+            S.listItem()
+              .title('Course FAQ (defaults)')
+              .child(S.document().schemaType('courseFaqDefaults').documentId('courseFaqDefaults')),
             S.documentTypeListItem('courseSession').title('Bookings'),
             S.documentTypeListItem('subscriber').title('Subscribers'),
           ]),

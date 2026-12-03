@@ -14,6 +14,7 @@ import CourseIncluded from '@/components/sections/CourseIncluded/CourseIncluded'
 import CourseReserve from '@/components/sections/CourseReserve/CourseReserve';
 import CourseSections from '@/components/sections/CourseSections/CourseSections';
 import Link from '@/components/ui/Link/Link';
+import { courseFaqItems } from '@/lib/courses/courseFaq';
 import { coursePath } from '@/lib/courses/coursePath';
 import { getCourseSections, menuItemsOf } from '@/lib/courses/courseSections';
 import { dayPart, getFutureDateEntries, isBookingOpen, slotSpots, toMadridISOString } from '@/lib/courses/timeslots';
@@ -21,9 +22,9 @@ import { formatPrice } from '@/lib/format';
 import { portableTextToString } from '@/lib/portableTextToString';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
-import { allCoursesQuery, confirmedBookingsForCourseQuery, courseBySlugQuery } from '@/lib/sanity/queries';
+import { allCoursesQuery, confirmedBookingsForCourseQuery, courseBySlugQuery, courseFaqDefaultsQuery } from '@/lib/sanity/queries';
 import { buildClassEventJsonLd, buildPageMetadata, DEFAULT_OG_IMAGE, LOCAL_BUSINESS_ID, localePath, SITE_NAME, SITE_URL, STUDIO_ADDRESS, toMetaDescription } from '@/lib/seo';
-import type { BookingCountMap, Course, Locale } from '@/types';
+import type { BookingCountMap, Course, FaqItemDoc, Locale } from '@/types';
 
 import styles from './page.module.scss';
 
@@ -72,10 +73,11 @@ export default async function CourseDetailPage({ params, searchParams }: CourseD
     getTranslations({ locale, namespace: 'allergens' }),
   ]);
 
-  const [course, query, allCourses] = await Promise.all([
+  const [course, query, allCourses, faqDefaults] = await Promise.all([
     sanityClient.fetch<Course>(courseBySlugQuery, { slug }),
     searchParams,
     sanityClient.fetch<Course[]>(allCoursesQuery),
+    sanityClient.fetch<FaqItemDoc[] | null>(courseFaqDefaultsQuery),
   ]);
 
   if (!course) notFound();
@@ -263,7 +265,7 @@ export default async function CourseDetailPage({ params, searchParams }: CourseD
         </CourseReserve>
       </div>
 
-      <CourseFAQ locale={l} />
+      <CourseFAQ items={courseFaqItems(course.faq, faqDefaults, l)} />
 
       {relatedCourses.length > 0 && (
         <section className="bg-alt py-10 py-md-16" aria-labelledby="related-courses">

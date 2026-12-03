@@ -3,6 +3,7 @@ import { giftVoucher } from './giftVoucher';
 import { contactPage } from './contactPage';
 import { corporateCalendar } from './corporateCalendar';
 import { course } from './course';
+import { courseFaqDefaults } from './courseFaqDefaults';
 import { courseSession } from './courseSession';
 import { homepage } from './homepage';
 import { privacyPage } from './privacyPage';
@@ -17,6 +18,7 @@ import {
   courseIntroSection,
   courseMenuSection,
 } from './objects/courseSections';
+import { faqItem } from './objects/faqItem';
 import { menuItem } from './objects/menuItem';
 import { imageGallery } from './objects/sections/imageGallery';
 import { imageSection } from './objects/sections/imageSection';
@@ -32,6 +34,7 @@ export const schemaTypes = [
   localeBlockContent,
   timeSlot,
   menuItem,
+  faqItem,
   teamMember,
   seo,
   // Page builder section types
@@ -45,6 +48,7 @@ export const schemaTypes = [
   courseGallerySection,
   // Documents
   course,
+  courseFaqDefaults,
   homepage,
   aboutPage,
   contactPage,

@@ -102,6 +102,14 @@ export interface MenuItem {
   description?: LocaleString;
 }
 
+// ─── FAQ ──────────────────────────────────────────────────────────────────────
+/** One question of a course's FAQ or the course FAQ defaults (Sanity `faqItem`). */
+export interface FaqItemDoc {
+  _key: string;
+  question?: LocaleStringOptional;
+  answer?: Partial<LocaleBlockContent>;
+}
+
 // ─── Content models ───────────────────────────────────────────────────────────
 export type CuisineType = 'chinese' | 'korean' | 'japanese' | 'thai' | 'vietnamese' | 'valentines';
 
@@ -157,6 +165,8 @@ export interface Course {
   menu?: MenuItem[];
   /** Optional free-text allergen notes, shown under the allergen list */
   allergens?: LocaleBlockContent;
+  /** This course's questions; when empty, the page shows the course FAQ defaults */
+  faq?: FaqItemDoc[];
   instructor?: LocaleString;
   featured?: boolean;
   seo?: SeoFields;

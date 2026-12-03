@@ -130,9 +130,15 @@ export const courseBySlugQuery = groq`
     },
     allergenList,
     allergens,
+    faq,
     seo,
     ogImage,
   }
+`;
+
+// The standard class questions: a course's FAQ when it has none of its own, and the FAQ page's "Classes"
+export const courseFaqDefaultsQuery = groq`
+  *[_id == "courseFaqDefaults"][0].items
 `;
 
 /**
