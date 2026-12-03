@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import PageHeader from '@/components/sections/PageHeader/PageHeader';
 import SubscribeConfirm from '@/components/sections/SubscribeConfirm/SubscribeConfirm';
+import styles from '@/components/sections/SubscribeConfirm/SubscribeConfirm.module.scss';
 import { buildPageMetadata } from '@/lib/seo';
 import { getPendingSubscriber } from '@/lib/subscribers';
 
@@ -29,7 +30,11 @@ export default async function SubscribeConfirmPage({ params, searchParams }: Con
   const subscriber = token ? await getPendingSubscriber(token) : null;
 
   if (!token || !subscriber) {
-    return <PageHeader locale={locale} title={t('invalidTitle')} description={t('invalidSub')} />;
+    return (
+      <div className={styles.page}>
+        <PageHeader locale={locale} title={t('invalidTitle')} description={t('invalidSub')} />
+      </div>
+    );
   }
 
   return <SubscribeConfirm token={token} email={subscriber.email} />;

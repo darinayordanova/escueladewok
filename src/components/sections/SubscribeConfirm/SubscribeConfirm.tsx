@@ -18,6 +18,8 @@ export default function SubscribeConfirm({ token, email }: SubscribeConfirmProps
   const locale = useLocale();
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'invalid' | 'error'>('idle');
   const [welcomeCode, setWelcomeCode] = useState<{ code: string; expiresAt: string } | null>(null);
+  // No code because they have already bought from us: say so, as the sign-up form promised 10%
+  const [isCustomer, setIsCustomer] = useState(false);
   const [copied, setCopied] = useState(false);
 
   async function confirm() {
@@ -29,8 +31,12 @@ export default function SubscribeConfirm({ token, email }: SubscribeConfirmProps
         body: JSON.stringify({ token }),
       });
       if (res.ok) {
-        const data = (await res.json()) as { welcomeCode: { code: string; expiresAt: string } | null };
+        const data = (await res.json()) as {
+          welcomeCode: { code: string; expiresAt: string } | null;
+          noCodeReason: 'customer' | null;
+        };
         setWelcomeCode(data.welcomeCode);
+        setIsCustomer(data.noCodeReason === 'customer');
       }
       setStatus(res.ok ? 'done' : res.status === 400 ? 'invalid' : 'error');
     } catch {
@@ -56,7 +62,7 @@ export default function SubscribeConfirm({ token, email }: SubscribeConfirmProps
       timeZone: 'Europe/Madrid',
     });
     return (
-      <>
+      <div className={styles.page}>
         <PageHeader locale={locale} title={t('confirmedTitle')} description={t('confirmedCodeSub')} />
         <div className={`container ${styles.actions}`}>
           <div className={styles.code}>
@@ -71,15 +77,35 @@ export default function SubscribeConfirm({ token, email }: SubscribeConfirmProps
             <Button href="/courses">{t('seeClasses')}</Button>
           </div>
         </div>
-      </>
+      </div>
     );
   }
 
-  if (status === 'done') return <PageHeader locale={locale} title={t('confirmedTitle')} description={t('confirmedSub')} />;
-  if (status === 'invalid') return <PageHeader locale={locale} title={t('invalidTitle')} description={t('invalidSub')} />;
+  if (status === 'done') {
+    return (
+      <div className={styles.page}>
+        <PageHeader
+          locale={locale}
+          title={t('confirmedTitle')}
+          description={isCustomer ? t('confirmedCustomerSub') : t('confirmedSub')}
+        />
+        <div className={`container ${styles.actions}`}>
+          <Button href="/courses">{t('seeClasses')}</Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (status === 'invalid') {
+    return (
+      <div className={styles.page}>
+        <PageHeader locale={locale} title={t('invalidTitle')} description={t('invalidSub')} />
+      </div>
+    );
+  }
 
   return (
-    <>
+    <div className={styles.page}>
       <PageHeader locale={locale} title={t('confirmTitle')} description={t('confirmSub', { email })} />
       <div className={`container ${styles.actions}`}>
         <Button size="lg" onClick={confirm} isLoading={status === 'sending'} disabled={status === 'sending'}>
@@ -87,6 +113,6 @@ export default function SubscribeConfirm({ token, email }: SubscribeConfirmProps
         </Button>
         {status === 'error' && <p className={styles.error}>{t('error')}</p>}
       </div>
-    </>
+    </div>
   );
 }

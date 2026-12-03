@@ -114,6 +114,8 @@ export interface ConfirmResult {
   email: string;
   /** The welcome code, when this person has one (new now or issued on an earlier confirm). */
   welcomeCode?: { code: string; expiresAt: string };
+  /** Why there is no code: 'customer' when they have already bought from us (the code is for a first purchase). */
+  noCodeReason?: 'customer';
 }
 
 export async function confirmSubscription(token: string): Promise<ConfirmResult | null> {
@@ -147,7 +149,8 @@ export async function confirmSubscription(token: string): Promise<ConfirmResult 
     .set({ status: 'confirmed', confirmedAt: new Date().toISOString(), resendContactId: contactId })
     .commit();
 
-  return { email, welcomeCode: await welcomeCodeFor(_id, subscriber) };
+  const welcome = await welcomeCodeFor(_id, subscriber);
+  return { email, ...(welcome === 'customer' ? { noCodeReason: 'customer' as const } : { welcomeCode: welcome }) };
 }
 
 /**
@@ -155,7 +158,7 @@ export async function confirmSubscription(token: string): Promise<ConfirmResult 
  * customer. A code made in the other Stripe mode (while testing) can't be redeemed here,
  * so it is replaced. A failure here must not undo the subscription, so it is logged, not thrown.
  */
-async function welcomeCodeFor(_id: string, subscriber: SubscriberDoc): Promise<ConfirmResult['welcomeCode']> {
+async function welcomeCodeFor(_id: string, subscriber: SubscriberDoc): Promise<ConfirmResult['welcomeCode'] | 'customer'> {
   try {
     if (
       subscriber.welcomeCode &&
@@ -164,7 +167,7 @@ async function welcomeCodeFor(_id: string, subscriber: SubscriberDoc): Promise<C
     ) {
       return { code: subscriber.welcomeCode, expiresAt: subscriber.welcomeCodeExpiresAt };
     }
-    if (await isExistingCustomer(subscriber.email)) return undefined;
+    if (await isExistingCustomer(subscriber.email)) return 'customer';
     const issued = await createWelcomeCode(_id);
     await sanityWriteClient
       .patch(_id)

@@ -1,16 +1,34 @@
 @use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// Every state of the confirm page (button, code, done, invalid link): the header, then the
+// actions with room above them, and enough height that the footer never rides up under a
+// one-line message.
+.page {
+  min-height: 60dvh;
+  padding-bottom: $spacing-20;
+
+  @include respond-to('lg') {
+    padding-bottom: $spacing-24;
+  }
+}
 
 .actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: $spacing-4;
-  padding-bottom: $spacing-20;
+  gap: $spacing-6;
+  margin-top: $spacing-10;
+
+  @include respond-to('md') {
+    margin-top: $spacing-12;
+  }
 }
 
 .error {
+  margin: 0;
   font-size: $font-size-sm;
-  color: #c0392b;
+  color: $color-error;
 }
 
 // ─── Welcome code ─────────────────────────────────────────────────────────────
@@ -22,7 +40,7 @@
   gap: $spacing-2;
   width: 100%;
   max-width: 420px;
-  padding: $spacing-6;
+  padding: $spacing-8 $spacing-6;
   border: 2px dashed $color-primary;
   border-radius: $radius-lg;
   background-color: rgba($color-primary, 0.04);
@@ -39,7 +57,7 @@
 }
 
 .codeValue {
-  margin: 0;
+  margin: $spacing-1 0;
   font-family: 'Courier New', Courier, monospace;
   font-size: $font-size-h4;
   font-weight: 700;
