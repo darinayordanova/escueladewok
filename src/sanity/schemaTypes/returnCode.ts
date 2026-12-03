@@ -13,6 +13,12 @@ export const returnCode = defineType({
     defineField({ name: 'email', title: 'Email', type: 'string' }),
     defineField({ name: 'code', title: 'Code', type: 'string', description: 'Single-use Stripe promotion code, 10% off one class booking' }),
     defineField({ name: 'expiresAt', title: 'Expires at', type: 'datetime' }),
+    defineField({
+      name: 'stripeMode',
+      title: 'Stripe mode',
+      type: 'string',
+      description: '"test" codes were made while developing and only work in Stripe test mode, not on the live site',
+    }),
     defineField({ name: 'locale', title: 'Language', type: 'string' }),
     defineField({ name: 'emailedAt', title: 'Last emailed at', type: 'datetime' }),
     defineField({ name: 'newsletterOptIn', title: 'Ticked the newsletter box', type: 'boolean', description: 'They still had to confirm by email: see Subscribers' }),

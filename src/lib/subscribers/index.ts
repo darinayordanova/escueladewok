@@ -6,6 +6,7 @@ import { Resend } from 'resend';
 import { sendSubscribeConfirmationEmail, sendWelcomeCodeEmail } from '@/lib/email/subscribe';
 import { sanityWriteClient } from '@/lib/sanity/writeClient';
 import { SITE_URL } from '@/lib/seo';
+import { currentStripeMode, isCodeInThisMode, type StripeMode } from '@/lib/stripe/promoCodes';
 import type { Locale } from '@/types';
 
 import { isValidEmail, normalizeEmail } from './email';
@@ -39,6 +40,8 @@ interface SubscriberDoc {
   confirmationSentAt?: string;
   welcomeCode?: string;
   welcomeCodeExpiresAt?: string;
+  /** Which Stripe the welcome code lives in (see currentStripeMode) */
+  welcomeCodeStripeMode?: StripeMode;
 }
 
 export type SubscribeResult = 'sent' | 'throttled' | 'invalid' | 'already';
@@ -149,16 +152,24 @@ export async function confirmSubscription(token: string): Promise<ConfirmResult 
 
 /**
  * One code per address, ever: re-subscribing shows the same one. Never for an existing
- * customer. A failure here must not undo the subscription, so it is logged, not thrown.
+ * customer. A code made in the other Stripe mode (while testing) can't be redeemed here,
+ * so it is replaced. A failure here must not undo the subscription, so it is logged, not thrown.
  */
 async function welcomeCodeFor(_id: string, subscriber: SubscriberDoc): Promise<ConfirmResult['welcomeCode']> {
-  if (subscriber.welcomeCode && subscriber.welcomeCodeExpiresAt) {
-    return { code: subscriber.welcomeCode, expiresAt: subscriber.welcomeCodeExpiresAt };
-  }
   try {
+    if (
+      subscriber.welcomeCode &&
+      subscriber.welcomeCodeExpiresAt &&
+      (await isCodeInThisMode(subscriber.welcomeCode, subscriber.welcomeCodeStripeMode))
+    ) {
+      return { code: subscriber.welcomeCode, expiresAt: subscriber.welcomeCodeExpiresAt };
+    }
     if (await isExistingCustomer(subscriber.email)) return undefined;
     const issued = await createWelcomeCode(_id);
-    await sanityWriteClient.patch(_id).set({ welcomeCode: issued.code, welcomeCodeExpiresAt: issued.expiresAt }).commit();
+    await sanityWriteClient
+      .patch(_id)
+      .set({ welcomeCode: issued.code, welcomeCodeExpiresAt: issued.expiresAt, welcomeCodeStripeMode: currentStripeMode() })
+      .commit();
     await sendWelcomeCodeEmail({ to: subscriber.email, locale: subscriber.locale, ...issued }).catch((err) =>
       console.error('[subscribe] welcome email failed:', err instanceof Error ? err.message : err),
     );

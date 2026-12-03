@@ -6,6 +6,25 @@ import { getStripe } from '@/lib/stripe/client';
 // the after-class return code. Codes only work at course checkout: gift-voucher checkout
 // doesn't accept promotion codes.
 
+export type StripeMode = 'live' | 'test';
+
+/**
+ * Which Stripe this server talks to. A code exists in one mode only: one made while
+ * developing (test key) is unknown to the live site's checkout, and the other way round.
+ * Save it next to every code kept in Sanity, and issue a new code when it doesn't match.
+ */
+export const currentStripeMode = (): StripeMode => (process.env.STRIPE_SECRET_KEY?.startsWith('sk_live') ? 'live' : 'test');
+
+/**
+ * Whether a code saved in Sanity can be redeemed by this server's Stripe. With its mode saved,
+ * that settles it; codes saved before the mode was, are looked up in Stripe instead.
+ */
+export async function isCodeInThisMode(code: string, savedMode: StripeMode | undefined): Promise<boolean> {
+  if (savedMode) return savedMode === currentStripeMode();
+  const found = await getStripe().promotionCodes.list({ code, limit: 1 });
+  return found.data.length > 0;
+}
+
 // No 0/O or 1/I, so a code read off a phone can't be mistyped
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const randomSuffix = () => Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');

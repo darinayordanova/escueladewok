@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { sendReturnCodeEmail } from '@/lib/email/returnCode';
 import { privateId } from '@/lib/sanity/privateId';
 import { sanityWriteClient } from '@/lib/sanity/writeClient';
-import { createSingleUseCode, type PercentCoupon } from '@/lib/stripe/promoCodes';
+import { createSingleUseCode, currentStripeMode, isCodeInThisMode, type PercentCoupon, type StripeMode } from '@/lib/stripe/promoCodes';
 import { isValidEmail, normalizeEmail } from '@/lib/subscribers/email';
 import type { Locale } from '@/types';
 
@@ -34,6 +34,8 @@ interface ReturnCodeDoc {
   code: string;
   expiresAt: string;
   emailedAt?: string;
+  /** Which Stripe the code lives in (see currentStripeMode) */
+  stripeMode?: StripeMode;
 }
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex').slice(0, 32);
@@ -61,7 +63,10 @@ export async function claimReturnCode({
   if (!isValidEmail(email)) return 'invalid';
 
   const _id = returnCodeId(email);
-  const existing = await sanityWriteClient.getDocument<ReturnCodeDoc>(_id);
+  const stripeMode = currentStripeMode();
+  const found = await sanityWriteClient.getDocument<ReturnCodeDoc>(_id);
+  // A code made in the other Stripe mode can't be redeemed here: issue a new one in its place
+  const existing = found && (await isCodeInThisMode(found.code, found.stripeMode)) ? found : null;
 
   // Already has one: send the same code again (unless just sent)
   if (existing) {
@@ -81,13 +86,15 @@ export async function claimReturnCode({
 
   const issued = await createSingleUseCode(RETURN_COUPON, _id);
   const now = new Date().toISOString();
-  await sanityWriteClient.createIfNotExists({
+  // createOrReplace: replaces a record holding a code from the other Stripe mode
+  await sanityWriteClient.createOrReplace({
     _id,
     _type: 'returnCode',
     email,
     locale,
     code: issued.code,
     expiresAt: issued.expiresAt,
+    stripeMode,
     termsVersion: RETURN_TERMS_VERSION,
     termsText,
     termsAcceptedAt: now,

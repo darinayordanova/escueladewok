@@ -48,6 +48,12 @@ export const subscriber = defineType({
     }),
     defineField({ name: 'welcomeCodeExpiresAt', title: 'Welcome code expires at', type: 'datetime' }),
     defineField({
+      name: 'welcomeCodeStripeMode',
+      title: 'Welcome code Stripe mode',
+      type: 'string',
+      description: '"test" codes were made while developing and only work in Stripe test mode, not on the live site',
+    }),
+    defineField({
       name: 'lastNotifiedAt',
       title: 'Last automatic email at',
       type: 'datetime',
