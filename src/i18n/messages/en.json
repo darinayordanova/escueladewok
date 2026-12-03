@@ -70,36 +70,6 @@
     "metaTitle": "Asian Cooking Classes & Workshops in Madrid",
     "metaDescription": "Browse our hands-on Asian cooking classes in Madrid. Cook at the wok with a chef in a group of up to 6, then sit down to dinner with wine or beer."
   },
-  "corporateEnquiry": {
-    "heading": "Request information",
-    "sub": "Fill in your details and we'll get back to you to discuss a tailored experience for your team.",
-    "company": "Company",
-    "companyPlaceholder": "Acme Corp",
-    "name": "Contact name",
-    "namePlaceholder": "Jane Smith",
-    "email": "Email",
-    "emailPlaceholder": "jane@acme.com",
-    "phone": "Phone ",
-    "phonePlaceholder": "+34 600 000 000",
-    "participants": "Participants",
-    "message": "Anything else?",
-    "messagePlaceholder": "Preferred dates, dietary requirements, special requests…",
-    "submit": "Send enquiry",
-    "sending": "Sending…",
-    "error": "Something went wrong. Please try again.",
-    "successTitle": "Enquiry sent!",
-    "successSub": "We'll be in touch shortly to arrange the details."
-  },
-  "corporate": {
-    "pageTitle": "Corporate Events",
-    "pageDescription": "Unique team-building cooking experiences tailored for companies and groups.",
-    "noCourses": "No corporate events available at the moment. Get in touch to arrange a bespoke experience.",
-    "privateEvent": "Private group event",
-    "priceOnRequest": "Price on request",
-    "requestQuote": "Request a quote",
-    "metaTitle": "Team Building Cooking Classes in Madrid",
-    "metaDescription": "Private Asian cooking classes for companies in Madrid: a team-building experience with a chef, dinner and drinks for your team or group. Ask for a quote."
-  },
   "courseDetail": {
     "about": "About this course",
     "schedule": "Available Dates",
@@ -144,10 +114,6 @@
     },
     "ledBy": "Led by",
     "bookNow": "Book now",
-    "requestQuote": "Request a quote",
-    "privateEvent": "Private group event",
-    "priceOnRequest": "Price on request",
-    "quoteText": "Tailored for your team. Tell us your group size and preferred dates and we’ll send you a quote.",
     "quickBooking": "Quick booking",
     "facts": {
       "duration": "{count, plural, one {# hour} other {# hours}}",
@@ -208,9 +174,6 @@
         "afternoon": "One afternoon, {count, select, 0 {hands-on cooking} 1 {one dish} 2 {two dishes} 3 {three dishes} 4 {four dishes} 5 {five dishes} 6 {six dishes} other {{count} dishes}}, and a new skill you’ll use for life.",
         "evening": "One evening, {count, select, 0 {hands-on cooking} 1 {one dish} 2 {two dishes} 3 {three dishes} 4 {four dishes} 5 {five dishes} 6 {six dishes} other {{count} dishes}}, and a new skill you’ll use for life."
       },
-      "corporateEyebrow": "Plan your event",
-      "corporateTitle": "Your team at the table.",
-      "corporateLead": "Tell us about your group and we’ll tailor the menu, timing and format to your team.",
       "noteTitle": "Good to know",
       "contains": "Contains: {list}.",
       "dietaryLink": "Tell us about dietary needs"
@@ -340,8 +303,7 @@
     "searchLabel": "Search courses",
     "datePlaceholder": "Any date",
     "clearDate": "Clear date",
-    "resultsCount": "{count, plural, =0 {No classes} one {# class} other {# classes}}",
-    "eventsCount": "{count, plural, =0 {No events} one {# event} other {# events}}"
+    "resultsCount": "{count, plural, =0 {No classes} one {# class} other {# classes}}"
   },
   "common": {
     "loading": "Loading...",

@@ -93,7 +93,6 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
       <section className={`container ${styles.listing}`} aria-label={t('pageTitle')}>
         {occurrences.length > 0 ? (
           <FilteredCourseGrid
-            variant="schedule"
             occurrences={occurrences}
             locale={locale as Locale}
             initialFilters={parseCourseFilters(rawSearchParams)}

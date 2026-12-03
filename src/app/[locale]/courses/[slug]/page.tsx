@@ -2,24 +2,20 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import CorporateEnquiryForm from '@/components/sections/CorporateEnquiryForm/CorporateEnquiryForm';
 import CourseCard from '@/components/sections/CourseCard/CourseCard';
 import CourseGrid from '@/components/sections/CourseGrid/CourseGrid';
 import CourseAllergens from '@/components/sections/CourseAllergens/CourseAllergens';
-import CourseBanner from '@/components/sections/CourseBanner/CourseBanner';
 import BookingWidget from '@/components/sections/CourseBooking/BookingWidget';
 import { CourseBookingProvider } from '@/components/sections/CourseBooking/CourseBookingContext';
 import MobileBookingBar from '@/components/sections/CourseBooking/MobileBookingBar';
 import CourseFAQ from '@/components/sections/CourseFAQ/CourseFAQ';
-import CourseGallery from '@/components/sections/CourseGallery/CourseGallery';
 import CourseHero from '@/components/sections/CourseHero/CourseHero';
 import CourseIncluded from '@/components/sections/CourseIncluded/CourseIncluded';
-import CourseIntro from '@/components/sections/CourseIntro/CourseIntro';
-import CourseMenu from '@/components/sections/CourseMenu/CourseMenu';
 import CourseReserve from '@/components/sections/CourseReserve/CourseReserve';
-import Button from '@/components/ui/Button/Button';
+import CourseSections from '@/components/sections/CourseSections/CourseSections';
 import Link from '@/components/ui/Link/Link';
 import { coursePath } from '@/lib/courses/coursePath';
+import { getCourseSections, menuItemsOf } from '@/lib/courses/courseSections';
 import { dayPart, getFutureDateEntries, isBookingOpen, slotSpots, toMadridISOString } from '@/lib/courses/timeslots';
 import { formatPrice } from '@/lib/format';
 import { portableTextToString } from '@/lib/portableTextToString';
@@ -110,8 +106,9 @@ export default async function CourseDetailPage({ params, searchParams }: CourseD
 
   const {
     _id, title, image, price, currency, duration, maxParticipants, instructor, description,
-    intro, banner, gallery, menu, allergenList, allergens, cuisine, corporateEvent,
+    allergenList, allergens, cuisine,
   } = course;
+  const sections = getCourseSections(course);
   const instructorName = instructor?.[l] ?? 'Yutian Xing';
   const descriptionBlocks = description?.[l];
   const priceLabel = formatPrice(price, currency, l);
@@ -127,7 +124,7 @@ export default async function CourseDetailPage({ params, searchParams }: CourseD
   }
 
   const allergenNames = (allergenList ?? []).map((key) => tAllergens(key).toLocaleLowerCase(l));
-  const dishCount = menu?.length ?? 0;
+  const dishCount = menuItemsOf(sections).length;
 
   // ─── Structured data ────────────────────────────────────────────────────────
   const ogImage = image ? urlFor(image).width(1200).height(630).url() : DEFAULT_OG_IMAGE;
@@ -177,31 +174,28 @@ export default async function CourseDetailPage({ params, searchParams }: CourseD
   };
 
   // One Event per upcoming session, so each date can show in Google's event listings.
-  // Sessions that have closed for booking (empty and inside the cutoff) are left out;
-  // private-event courses have no public sessions.
+  // Sessions that have closed for booking (empty and inside the cutoff) are left out.
   const plainDescription = descriptionBlocks ? portableTextToString(descriptionBlocks) : undefined;
-  const eventsJsonLd = corporateEvent
-    ? []
-    : dateEntries
-        .filter((entry) =>
-          isBookingOpen(entry.date, entry.startTime, bookingCounts[`${entry.date}|${entry.startTime}`] ?? 0),
-        )
-        .map((entry) =>
-          buildClassEventJsonLd({
-            name: title[l],
-            description: toMetaDescription(plainDescription, 300),
-            image: ogImage,
-            url: `${courseUrl}?date=${entry.date}&time=${entry.startTime}`,
-            startDate: toMadridISOString(entry.date, entry.startTime),
-            endDate: toMadridISOString(entry.date, entry.endTime),
-            price,
-            currency,
-            spotsLeft: slotSpots(maxParticipants, bookingCounts, entry.date, entry.startTime),
-            instructor: instructorName,
-          }),
-        );
+  const eventsJsonLd = dateEntries
+    .filter((entry) =>
+      isBookingOpen(entry.date, entry.startTime, bookingCounts[`${entry.date}|${entry.startTime}`] ?? 0),
+    )
+    .map((entry) =>
+      buildClassEventJsonLd({
+        name: title[l],
+        description: toMetaDescription(plainDescription, 300),
+        image: ogImage,
+        url: `${courseUrl}?date=${entry.date}&time=${entry.startTime}`,
+        startDate: toMadridISOString(entry.date, entry.startTime),
+        endDate: toMadridISOString(entry.date, entry.endTime),
+        price,
+        currency,
+        spotsLeft: slotSpots(maxParticipants, bookingCounts, entry.date, entry.startTime),
+        instructor: instructorName,
+      }),
+    );
 
-  const ctaLabel = corporateEvent ? t('requestQuote') : t('bookNow');
+  const ctaLabel = t('bookNow');
 
   const page = (
     <article className={styles.page}>
@@ -236,49 +230,23 @@ export default async function CourseDetailPage({ params, searchParams }: CourseD
       <div className={styles.shell}>
         <div className={styles.body}>
           <div className={styles.main}>
-            <CourseIntro
-              eyebrow={intro?.eyebrow?.[l]}
-              headline={intro?.headline?.[l]}
-              body={descriptionBlocks}
-            />
-            {banner?.image && (
-              <CourseBanner
-                image={banner.image}
-                alt={banner.image.alt?.[l] ?? ''}
-                eyebrow={banner.eyebrow?.[l]}
-                title={banner.title?.[l]}
-              />
-            )}
-            {menu && <CourseMenu items={menu} locale={l} dayPart={coursePart} />}
+            <CourseSections sections={sections} locale={l} description={descriptionBlocks} dayPart={coursePart} />
             <CourseIncluded locale={l} />
-            {gallery && <CourseGallery images={gallery} locale={l} />}
             <CourseAllergens allergens={allergenList ?? []} notes={allergens?.[l]} locale={l} />
           </div>
 
           <aside className={styles.sidebar} aria-label={t('quickBooking')}>
             <div className={styles.sidebarInner}>
-              {corporateEvent ? (
-                <div className={styles.quoteCard}>
-                  <p className={styles.quoteEyebrow}>{t('privateEvent')}</p>
-                  <p className={styles.quoteText}>{t('quoteText')}</p>
-                  <Button href={`#${BOOKING_ID}`} fullWidth>{ctaLabel}</Button>
-                </div>
-              ) : (
-                <BookingWidget variant="compact" />
-              )}
+              <BookingWidget variant="compact" />
             </div>
           </aside>
         </div>
 
         <CourseReserve
           id={BOOKING_ID}
-          eyebrow={corporateEvent ? t('reserve.corporateEyebrow') : t('reserve.eyebrow')}
-          title={corporateEvent ? t('reserve.corporateTitle') : t('reserve.title')}
-          lead={
-            corporateEvent
-              ? t('reserve.corporateLead')
-              : t(`reserve.lead.${coursePart}`, { count: dishCount })
-          }
+          eyebrow={t('reserve.eyebrow')}
+          title={t('reserve.title')}
+          lead={t(`reserve.lead.${coursePart}`, { count: dishCount })}
           note={
             allergenNames.length > 0
               ? {
@@ -291,11 +259,7 @@ export default async function CourseDetailPage({ params, searchParams }: CourseD
               : undefined
           }
         >
-          {corporateEvent ? (
-            <CorporateEnquiryForm courseName={title[l]} />
-          ) : (
-            <BookingWidget variant="wide" />
-          )}
+          <BookingWidget variant="wide" />
         </CourseReserve>
       </div>
 
@@ -320,16 +284,14 @@ export default async function CourseDetailPage({ params, searchParams }: CourseD
       )}
 
       <MobileBookingBar
-        summary={corporateEvent ? t('priceOnRequest') : priceLabel}
-        note={corporateEvent ? t('privateEvent') : t('perPersonLabel')}
+        summary={priceLabel}
+        note={t('perPersonLabel')}
         ctaLabel={ctaLabel}
         targetId={BOOKING_ID}
         afterId={HERO_ID}
       />
     </article>
   );
-
-  if (corporateEvent) return page;
 
   return (
     <CourseBookingProvider

@@ -122,6 +122,13 @@ export interface CourseBanner {
   title?: LocaleString;
 }
 
+/** One block of a course page's "Page sections" (src/sanity/schemaTypes/objects/courseSections.ts). */
+export type CoursePageSection =
+  | ({ _type: 'courseIntroSection'; _key: string } & CourseIntro)
+  | ({ _type: 'courseBannerSection'; _key: string } & CourseBanner)
+  | { _type: 'courseMenuSection'; _key: string; items?: MenuItem[] }
+  | { _type: 'courseGallerySection'; _key: string; images?: (SanityImage & { _key: string })[] };
+
 export interface Course {
   _id: string;
   _type: 'course';
@@ -136,16 +143,20 @@ export interface Course {
   duration: number;
   maxParticipants: number;
   cuisine?: CuisineType;
-  corporateEvent?: boolean;
   timeSlots?: TimeSlot[];
+  /** The page's blocks, in order. Read through getCourseSections(), which falls back to the old fields. */
+  sections?: CoursePageSection[];
+  /** @deprecated Old page fields, moved into `sections` by scripts/migrate-course-sections.mjs */
   intro?: CourseIntro;
+  /** @deprecated See `intro`. */
   banner?: CourseBanner;
+  /** @deprecated See `intro`. */
   gallery?: (SanityImage & { _key: string })[];
   allergenList?: AllergenKey[];
+  /** @deprecated See `intro`. */
   menu?: MenuItem[];
   /** Optional free-text allergen notes, shown under the allergen list */
   allergens?: LocaleBlockContent;
-  brochure?: SanityFile;
   instructor?: LocaleString;
   featured?: boolean;
   seo?: SeoFields;

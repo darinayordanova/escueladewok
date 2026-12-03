@@ -11,6 +11,12 @@ import { termsPage } from './termsPage';
 import { localeBlockContent } from './objects/localeBlockContent';
 import { localeString } from './objects/localeString';
 import { localeText } from './objects/localeText';
+import {
+  courseBannerSection,
+  courseGallerySection,
+  courseIntroSection,
+  courseMenuSection,
+} from './objects/courseSections';
 import { menuItem } from './objects/menuItem';
 import { imageGallery } from './objects/sections/imageGallery';
 import { imageSection } from './objects/sections/imageSection';
@@ -32,6 +38,11 @@ export const schemaTypes = [
   textSection,
   imageSection,
   imageGallery,
+  // Course page section blocks
+  courseIntroSection,
+  courseBannerSection,
+  courseMenuSection,
+  courseGallerySection,
   // Documents
   course,
   homepage,

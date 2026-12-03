@@ -128,15 +128,6 @@
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
 }
 
-.footerNote {
-  margin: 0;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-semibold;
-  line-height: $line-height-snug;
-  color: $color-text-muted;
-  white-space: nowrap;
-}
-
 // Looks like an outline button; the real link is the stretched title
 .cta {
   display: inline-flex;

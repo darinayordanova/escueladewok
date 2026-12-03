@@ -55,7 +55,7 @@ const timeSlotsProjection = groq`
 // ─── Queries ──────────────────────────────────────────────────────────────────
 
 export const featuredCoursesQuery = groq`
-  *[_type == "course" && featured == true && corporateEvent != true] | order(_createdAt desc) {
+  *[_type == "course" && featured == true] | order(_createdAt desc) {
     _id,
     title,
     slug,
@@ -66,34 +66,14 @@ export const featuredCoursesQuery = groq`
     currency,
     duration,
     cuisine,
-    corporateEvent,
     instructor,
     featured,
     ${timeSlotsProjection}
   }
 `;
 
-export const corporateCoursesQuery = groq`
-  *[_type == "course" && corporateEvent == true] | order(_createdAt desc) {
-    _id,
-    title,
-    slug,
-    slugEs,
-    description,
-    image,
-    price,
-    currency,
-    duration,
-    cuisine,
-    corporateEvent,
-    instructor,
-    brochure { asset-> },
-    ${timeSlotsProjection}
-  }
-`;
-
 export const allCoursesQuery = groq`
-  *[_type == "course" && corporateEvent != true] | order(_createdAt desc) {
+  *[_type == "course"] | order(_createdAt desc) {
     _id,
     title,
     slug,
@@ -105,7 +85,6 @@ export const allCoursesQuery = groq`
     duration,
     maxParticipants,
     cuisine,
-    corporateEvent,
     instructor,
     ${timeSlotsProjection}
   }
@@ -116,7 +95,9 @@ export const bookedCoursesQuery = groq`
   *[_type == "course" && slug.current in $slugs] { "slug": slug.current, title, image }
 `;
 
-// Matches the main slug or the Spanish one: the page redirects to the right one for its language
+// Matches the main slug or the Spanish one: the page redirects to the right one for its language.
+// intro, banner, gallery and menu are the old page fields: the page falls back to them
+// (getCourseSections) until a course is moved into `sections`.
 export const courseBySlugQuery = groq`
   *[_type == "course" && (slug.current == $slug || slugEs.current == $slug)][0] {
     _id,
@@ -130,21 +111,25 @@ export const courseBySlugQuery = groq`
     duration,
     maxParticipants,
     cuisine,
-    corporateEvent,
     instructor,
     ${timeSlotsProjection},
+    "sections": sections[] {
+      ...,
+      _type == "courseMenuSection" => {
+        "items": items[] { _key, name, description, image { ..., asset-> } }
+      }
+    },
     intro,
     banner,
     gallery,
-    allergenList,
     "menu": menu[] {
       _key,
       name,
       description,
       image { ..., asset-> }
     },
+    allergenList,
     allergens,
-    brochure { asset-> },
     seo,
     ogImage,
   }

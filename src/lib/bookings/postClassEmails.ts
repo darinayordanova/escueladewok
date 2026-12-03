@@ -53,7 +53,7 @@ async function localeFromStripe(stripeSessionId?: string): Promise<Locale> {
 async function upcomingClasses() {
   const [courses, counts] = await Promise.all([
     sanityWriteClient.fetch<Course[]>(
-      `*[_type == "course" && corporateEvent != true] { _id, title, slug, slugEs, duration, maxParticipants, "timeSlots": timeSlots[] { _key, startTime, "dates": dates[] | order(@) } }`,
+      `*[_type == "course"] { _id, title, slug, slugEs, duration, maxParticipants, "timeSlots": timeSlots[] { _key, startTime, "dates": dates[] | order(@) } }`,
     ),
     sanityWriteClient.fetch<{ courseSlug: string; date: string; startTime: string; confirmedCount: number }[]>(
       `*[_type == "courseSession"] { courseSlug, date, startTime, "confirmedCount": count(attendees[status == "confirmed"]) }`,

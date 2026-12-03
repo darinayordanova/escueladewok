@@ -29,7 +29,7 @@ export default async function ConfirmationPreview({
   if (sample.startsWith('booking')) {
     const count = sample === 'booking2' ? 2 : 1;
     const courses = await sanityClient.fetch<Pick<BookedClass, 'title' | 'image'>[]>(
-      `*[_type == "course" && defined(image) && corporateEvent != true][0...${count}] { title, image }`,
+      `*[_type == "course" && defined(image)][0...${count}] { title, image }`,
     );
     return (
       <BookingConfirmation

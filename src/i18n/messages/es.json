@@ -70,36 +70,6 @@
     "metaTitle": "Clases y talleres de cocina asiática en Madrid",
     "metaDescription": "Descubre nuestras clases prácticas de cocina asiática en Madrid. Cocina en el wok con un chef en grupos de hasta 6 y después cena con vino o cerveza."
   },
-  "corporateEnquiry": {
-    "heading": "Solicitar información",
-    "sub": "Rellena tus datos y te contactaremos para diseñar una experiencia a medida para tu equipo.",
-    "company": "Empresa",
-    "companyPlaceholder": "Empresa S.L.",
-    "name": "Nombre de contacto",
-    "namePlaceholder": "Ana García",
-    "email": "Correo electrónico",
-    "emailPlaceholder": "ana@empresa.com",
-    "phone": "Teléfono",
-    "phonePlaceholder": "+34 600 000 000",
-    "participants": "Nº participantes",
-    "message": "¿Algo más?",
-    "messagePlaceholder": "Fechas preferidas, requisitos dietéticos, peticiones especiales…",
-    "submit": "Enviar consulta",
-    "sending": "Enviando…",
-    "error": "Algo salió mal. Por favor, inténtalo de nuevo.",
-    "successTitle": "¡Consulta enviada!",
-    "successSub": "Nos pondremos en contacto contigo pronto para acordar los detalles."
-  },
-  "corporate": {
-    "pageTitle": "Eventos Corporativos",
-    "pageDescription": "Experiencias culinarias únicas de team building para empresas y grupos.",
-    "noCourses": "No hay eventos corporativos disponibles en este momento. Contáctanos para organizar una experiencia a medida.",
-    "privateEvent": "Evento privado para grupos",
-    "priceOnRequest": "Precio a consultar",
-    "requestQuote": "Pedir presupuesto",
-    "metaTitle": "Team building con clases de cocina en Madrid",
-    "metaDescription": "Clases privadas de cocina asiática para empresas en Madrid: una experiencia de team building con chef, cena y bebidas para tu equipo. Pide presupuesto."
-  },
   "courseDetail": {
     "about": "Sobre este curso",
     "schedule": "Fechas disponibles",
@@ -144,10 +114,6 @@
     },
     "ledBy": "Impartido por",
     "bookNow": "Reservar",
-    "requestQuote": "Pedir presupuesto",
-    "privateEvent": "Evento privado para grupos",
-    "priceOnRequest": "Precio a consultar",
-    "quoteText": "Adaptado a tu equipo. Cuéntanos el tamaño del grupo y las fechas que prefieres y te enviaremos un presupuesto.",
     "quickBooking": "Reserva rápida",
     "facts": {
       "duration": "{count, plural, one {# hora} other {# horas}}",
@@ -208,9 +174,6 @@
         "afternoon": "Una tarde, {count, select, 0 {cocina práctica} 1 {un plato} 2 {dos platos} 3 {tres platos} 4 {cuatro platos} 5 {cinco platos} 6 {seis platos} other {{count} platos}} y una nueva habilidad para toda la vida.",
         "evening": "Una noche, {count, select, 0 {cocina práctica} 1 {un plato} 2 {dos platos} 3 {tres platos} 4 {cuatro platos} 5 {cinco platos} 6 {seis platos} other {{count} platos}} y una nueva habilidad para toda la vida."
       },
-      "corporateEyebrow": "Planifica tu evento",
-      "corporateTitle": "Tu equipo en la mesa.",
-      "corporateLead": "Cuéntanos sobre tu grupo y adaptaremos el menú, el horario y el formato a tu equipo.",
       "noteTitle": "Información útil",
       "contains": "Contiene: {list}.",
       "dietaryLink": "Cuéntanos tus necesidades alimentarias"
@@ -340,8 +303,7 @@
     "searchLabel": "Buscar cursos",
     "datePlaceholder": "Cualquier fecha",
     "clearDate": "Borrar fecha",
-    "resultsCount": "{count, plural, =0 {Ninguna clase} one {# clase} other {# clases}}",
-    "eventsCount": "{count, plural, =0 {Ningún evento} one {# evento} other {# eventos}}"
+    "resultsCount": "{count, plural, =0 {Ninguna clase} one {# clase} other {# clases}}"
   },
   "common": {
     "loading": "Cargando...",

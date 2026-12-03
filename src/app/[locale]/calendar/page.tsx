@@ -48,7 +48,6 @@ export default async function CalendarPage({ params }: CalendarPageProps) {
   }
 
   const eventsJsonLd = occurrences
-    .filter((occ) => !occ.course.corporateEvent)
     .flatMap((occ) => {
       const confirmedCount = bookingCounts[`${occ.course.slug.current}|${occ.date}|${occ.startTime}`] ?? 0;
       if (!isBookingOpen(occ.date, occ.startTime, confirmedCount)) return [];

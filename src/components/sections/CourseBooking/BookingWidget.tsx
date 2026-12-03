@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
-import CheckoutOptIn from '@/components/sections/NewsletterForm/CheckoutOptIn';
 import Button from '@/components/ui/Button/Button';
 import { ChevronRight } from '@/components/ui/icons';
 import Input from '@/components/ui/Input/Input';
@@ -244,12 +243,6 @@ function Session({
               {!booking.isCheckingOut && <ChevronRight size={20} />}
             </Button>
           </div>
-
-          <CheckoutOptIn
-            className={styles.optIn}
-            checked={booking.newsletterOptIn}
-            onChange={booking.setNewsletterOptIn}
-          />
         </>
       )}
 

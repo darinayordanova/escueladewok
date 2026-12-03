@@ -1,6 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
 import { ALLERGENS } from '../../lib/courses/allergens';
+import { COURSE_SECTION_TYPES } from './objects/courseSections';
 
 const altField = defineField({
   name: 'alt',
@@ -123,21 +124,6 @@ export const course = defineType({
       },
     }),
     defineField({
-      name: 'corporateEvent',
-      title: 'Corporate Event',
-      type: 'boolean',
-      group: 'details',
-      initialValue: false,
-    }),
-    defineField({
-      name: 'brochure',
-      title: 'Brochure (PDF)',
-      type: 'file',
-      group: 'details',
-      options: { accept: 'application/pdf' },
-      description: 'Optional PDF brochure — shown as a download link on corporate course pages',
-    }),
-    defineField({
       name: 'recipes',
       title: 'Recipe book (PDF)',
       type: 'file',
@@ -169,11 +155,33 @@ export const course = defineType({
 
     // ─── Page content ─────────────────────────────────────────────────────────
     defineField({
+      name: 'sections',
+      title: 'Page sections',
+      type: 'array',
+      group: 'page',
+      description:
+        'The blocks under the course photo, in the order shown. Add, remove and drag them to reorder. "What\'s included" and the allergens always follow them.',
+      of: COURSE_SECTION_TYPES.map((type) => defineArrayMember({ type })),
+      validation: (rule) =>
+        rule.custom((value) => {
+          const sections = (value ?? []) as { _type?: string }[];
+          // One intro and one menu: the description sits in the intro, and the booking text counts the menu's dishes
+          for (const [type, label] of [['courseIntroSection', 'Intro'], ['courseMenuSection', 'Menu']] as const) {
+            if (sections.filter((s) => s._type === type).length > 1) return `Only one ${label} block, please.`;
+          }
+          return true;
+        }),
+    }),
+
+    // ─── Old page fields: moved into "Page sections" (scripts/migrate-course-sections.mjs) ──
+    defineField({
       name: 'intro',
-      title: 'Intro',
+      title: 'Intro (old)',
       type: 'object',
       group: 'page',
-      description: 'Opening statement under the photo. The description is shown beneath it.',
+      deprecated: { reason: 'Moved into Page sections.' },
+      readOnly: true,
+      hidden: ({ value }) => !value,
       fields: [
         defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'localeString', description: 'Short line above, e.g. "Master the sizzle"' }),
         defineField({ name: 'headline', title: 'Headline', type: 'localeText', description: 'One or two sentences in large type' }),
@@ -181,10 +189,12 @@ export const course = defineType({
     }),
     defineField({
       name: 'banner',
-      title: 'Photo banner',
+      title: 'Photo banner (old)',
       type: 'object',
       group: 'page',
-      description: 'Full-width photo with a caption. Hidden when there is no image.',
+      deprecated: { reason: 'Moved into Page sections.' },
+      readOnly: true,
+      hidden: ({ value }) => !value,
       fields: [
         defineField({ name: 'image', title: 'Image', type: 'image', options: { hotspot: true }, fields: [altField] }),
         defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'localeString', description: 'e.g. "Learn by doing"' }),
@@ -193,18 +203,22 @@ export const course = defineType({
     }),
     defineField({
       name: 'menu',
-      title: 'Course Menu',
+      title: 'Course Menu (old)',
       type: 'array',
       group: 'page',
       of: [{ type: 'menuItem' }],
-      description: 'The dishes students will learn to cook in this course',
+      deprecated: { reason: 'Moved into Page sections.' },
+      readOnly: true,
+      hidden: ({ value }) => !(value as unknown[] | undefined)?.length,
     }),
     defineField({
       name: 'gallery',
-      title: 'Gallery',
+      title: 'Gallery (old)',
       type: 'array',
       group: 'page',
-      description: 'Up to 3 photos. The first one is shown large.',
+      deprecated: { reason: 'Moved into Page sections.' },
+      readOnly: true,
+      hidden: ({ value }) => !(value as unknown[] | undefined)?.length,
       of: [
         defineArrayMember({
           type: 'image',

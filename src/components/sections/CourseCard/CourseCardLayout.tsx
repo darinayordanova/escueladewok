@@ -113,8 +113,3 @@ export function CourseCardFacts({ items }: { items: string[] }) {
 export function CourseCardPrice({ children }: { children: ReactNode }) {
   return <p className={styles.price}>{children}</p>;
 }
-
-/** Small text in place of a price. */
-export function CourseCardNote({ children }: { children: ReactNode }) {
-  return <p className={styles.footerNote}>{children}</p>;
-}
