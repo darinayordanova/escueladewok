@@ -5,7 +5,7 @@
   padding: 6px $spacing-3;
   border-radius: $radius-full;
   background-color: var(--pill-bg);
-  color: #fff;
+  color: var(--pill-fg, #fff);
   font-size: $font-size-xs;
   font-weight: $font-weight-bold;
   line-height: $line-height-snug;

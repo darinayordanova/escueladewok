@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { ChevronLeft, ChevronRight } from '@/components/ui/icons';
 import { Link } from '@/i18n/navigation';
 import { CUISINE_BG, CUISINE_COLOR, CUISINE_FALLBACK_BG, CUISINE_FALLBACK_COLOR } from '@/lib/cuisine';
+import { coursePath } from '@/lib/courses/coursePath';
 import { todayISO } from '@/lib/courses/timeslots';
 import type { CourseOccurrence, CuisineType, Locale } from '@/types';
 
@@ -163,7 +164,7 @@ export default function CalendarView({ occurrences, locale }: CalendarViewProps)
                     return (
                       <Link
                         key={`${occ.course._id}-${occ.startTime}`}
-                        href={`/courses/${occ.course.slug.current}?date=${occ.date}&time=${occ.startTime}`}
+                        href={`${coursePath(occ.course, locale)}?date=${occ.date}&time=${occ.startTime}`}
                         className={styles.event}
                         style={{ '--ev-color': color, '--ev-bg': bg } as React.CSSProperties}
                       >
@@ -210,7 +211,7 @@ export default function CalendarView({ occurrences, locale }: CalendarViewProps)
                     return (
                       <Link
                         key={`${occ.course._id}-${occ.startTime}`}
-                        href={`/courses/${occ.course.slug.current}?date=${occ.date}&time=${occ.startTime}`}
+                        href={`${coursePath(occ.course, locale)}?date=${occ.date}&time=${occ.startTime}`}
                         className={styles.agendaEvent}
                         style={{ '--ev-color': color, '--ev-bg': bg } as React.CSSProperties}
                       >

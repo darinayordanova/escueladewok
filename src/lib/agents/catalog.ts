@@ -1,3 +1,4 @@
+import { coursePath } from '@/lib/courses/coursePath';
 import { expandOccurrences, withAvailability } from '@/lib/courses/timeslots';
 import { portableTextToString } from '@/lib/portableTextToString';
 import { sanityClient } from '@/lib/sanity/client';
@@ -10,12 +11,13 @@ import type { BookingCountMap, ContactPage, Course, ListedOccurrence, Locale, Po
  * Everything comes from Sanity at request time, so it never goes stale.
  */
 
-export const courseUrl = (locale: Locale, slug: string) => `${SITE_URL}${localePath(locale, `/courses/${slug}`)}`;
+export const courseUrl = (locale: Locale, course: Pick<Course, 'slug' | 'slugEs'>) =>
+  `${SITE_URL}${localePath(locale, coursePath(course, locale))}`;
 export const pageUrl = (locale: Locale, path: string) => `${SITE_URL}${localePath(locale, path)}`;
 
 /** A class's link with its date and time picked, as the course cards link */
 export const occurrenceUrl = (locale: Locale, occ: ListedOccurrence) =>
-  `${courseUrl(locale, occ.course.slug.current)}?date=${occ.date}&time=${occ.startTime}`;
+  `${courseUrl(locale, occ.course)}?date=${occ.date}&time=${occ.startTime}`;
 
 /** A course's description as plain text, cut at a sentence or word near `max` characters */
 export function courseSummary(course: Course, locale: Locale, max = 280): string {

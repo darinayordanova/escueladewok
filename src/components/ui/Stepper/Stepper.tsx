@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl';
+
 import styles from './Stepper.module.scss';
 
 interface StepperProps {
@@ -9,6 +11,7 @@ interface StepperProps {
 }
 
 export default function Stepper({ value, onChange, min = 1, max, label }: StepperProps) {
+  const t = useTranslations('common.a11y');
   return (
     <div className={styles.stepper} role="group" aria-label={label}>
       <button
@@ -16,7 +19,7 @@ export default function Stepper({ value, onChange, min = 1, max, label }: Steppe
         className={styles.btn}
         onClick={() => onChange(value - 1)}
         disabled={value <= min}
-        aria-label="Decrease"
+        aria-label={t('decrease')}
       >
         −
       </button>
@@ -26,7 +29,7 @@ export default function Stepper({ value, onChange, min = 1, max, label }: Steppe
         className={styles.btn}
         onClick={() => onChange(value + 1)}
         disabled={max !== undefined && value >= max}
-        aria-label="Increase"
+        aria-label={t('increase')}
       >
         +
       </button>

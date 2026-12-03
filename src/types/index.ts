@@ -103,7 +103,7 @@ export interface MenuItem {
 }
 
 // ─── Content models ───────────────────────────────────────────────────────────
-export type CuisineType = 'chinese' | 'korean' | 'japanese' | 'thai' | 'vietnamese';
+export type CuisineType = 'chinese' | 'korean' | 'japanese' | 'thai' | 'vietnamese' | 'valentines';
 
 export interface TimeSlot {
   _key: string;
@@ -127,6 +127,8 @@ export interface Course {
   _type: 'course';
   title: LocaleString;
   slug: { current: string };
+  /** The URL slug on Spanish pages; falls back to `slug`. Bookings always use `slug`. */
+  slugEs?: { current: string };
   description?: LocaleBlockContent;
   image?: SanityImage;
   price: number;

@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button/Button';
 import { Close } from '@/components/ui/icons';
 import Stepper from '@/components/ui/Stepper/Stepper';
 import { cartKey, useCart } from '@/context/CartContext';
+import { localizePath } from '@/i18n/localizedPaths';
 import { Link } from '@/i18n/navigation';
 import { trackEvent } from '@/lib/analytics/events';
 import { trackPixel } from '@/lib/analytics/metaPixel';
@@ -17,6 +18,7 @@ import styles from './CartDrawer.module.scss';
 
 export default function CartDrawer() {
   const t = useTranslations('cart');
+  const tA11y = useTranslations('common.a11y');
   const { items, isOpen, closeCart, removeItem, updateQuantity, totalPrice, clearCart } = useCart();
   const [checkoutStatus, setCheckoutStatus] = useState<'idle' | 'loading'>('idle');
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -68,7 +70,7 @@ export default function CartDrawer() {
           })),
           locale,
           newsletter: newsletterOptIn,
-          cancelPath: '/courses',
+          cancelPath: `/${locale}${localizePath('/courses', locale)}`,
         }),
       });
       const data = await res.json();
@@ -110,7 +112,7 @@ export default function CartDrawer() {
       >
         <div className={styles.header}>
           <h2 className={styles.title}>{t('title')}</h2>
-          <button type="button" className={styles.close} onClick={closeCart} aria-label="Close cart">
+          <button type="button" className={styles.close} onClick={closeCart} aria-label={tA11y('closeCart')}>
             <Close size={20} />
           </button>
         </div>

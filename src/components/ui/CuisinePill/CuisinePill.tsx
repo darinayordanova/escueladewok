@@ -1,4 +1,4 @@
-import { CUISINE_COLOR, CUISINE_FALLBACK_COLOR } from '@/lib/cuisine';
+import { CUISINE_BG, CUISINE_COLOR, CUISINE_FALLBACK_COLOR, LIGHT_PILL_CUISINES } from '@/lib/cuisine';
 import type { CuisineType } from '@/types';
 
 import styles from './CuisinePill.module.scss';
@@ -11,11 +11,16 @@ interface CuisinePillProps {
 
 export default function CuisinePill({ cuisine, label, className }: CuisinePillProps) {
   const color = CUISINE_COLOR[cuisine] ?? CUISINE_FALLBACK_COLOR;
+  const light = LIGHT_PILL_CUISINES.has(cuisine);
 
   return (
     <span
       className={[styles.pill, className ?? ''].filter(Boolean).join(' ')}
-      style={{ '--pill-bg': color } as React.CSSProperties}
+      style={
+        (light
+          ? { '--pill-bg': CUISINE_BG[cuisine], '--pill-fg': color }
+          : { '--pill-bg': color }) as React.CSSProperties
+      }
     >
       {label}
     </span>

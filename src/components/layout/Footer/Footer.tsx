@@ -14,12 +14,13 @@ import styles from './Footer.module.scss';
 export default async function Footer() {
   const locale = (await getLocale()) as Locale;
 
-  const [t, tNav, tLegal, tNews, contact] = await Promise.all([
+  const [t, tNav, tLegal, tNews, contact, tA11y] = await Promise.all([
     getTranslations('footer'),
     getTranslations('navigation'),
     getTranslations('legal'),
     getTranslations('newsletter'),
     sanityClient.fetch<ContactPage>(contactPageQuery),
+    getTranslations('common.a11y'),
   ]);
 
   const year = new Date().getFullYear();
@@ -29,7 +30,7 @@ export default async function Footer() {
       <div className={`container ${styles.grid}`}>
         {/* ── Brand ─────────────────────────────────────────────────────── */}
         <div className={styles.brand}>
-          <Link href="/" className={styles.logoLink} aria-label="Wok Lab — home">
+          <Link href="/" className={styles.logoLink} aria-label={tA11y('homeLink')}>
             <Image
               src="/logo-footer.svg"
               alt="Wok Lab"
@@ -86,7 +87,7 @@ export default async function Footer() {
 
         {/* ── Pages + legal, stacked in one column ───────────────────────── */}
         <div className={styles.navs}>
-          <nav aria-label="Footer — pages">
+          <nav aria-label={tA11y('footerPages')}>
             <p className={styles.colHeading}>{t('pages')}</p>
             <ul className={styles.linkList}>
               {(
@@ -110,7 +111,7 @@ export default async function Footer() {
           </nav>
 
           {/* ── Legal nav ─────────────────────────────────────────────────── */}
-          <nav aria-label="Footer — legal">
+          <nav aria-label={tA11y('footerLegal')}>
             <p className={styles.colHeading}>{t('legal')}</p>
             <ul className={styles.linkList}>
               <li>

@@ -23,6 +23,7 @@ const NAV_LINKS = [
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
   const t = useTranslations('navigation');
+  const tA11y = useTranslations('common.a11y');
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -75,7 +76,7 @@ export default function MobileMenu() {
         className={[styles.mobileMenu, open ? styles.mobileMenuOpen : ''].filter(Boolean).join(' ')}
         aria-hidden={!open}
       >
-        <nav aria-label="Mobile navigation">
+        <nav aria-label={tA11y('mobileNav')}>
           <ul className={styles.mobileNavList}>
             {NAV_LINKS.map(({ href, key }) => (
               <li key={key}>

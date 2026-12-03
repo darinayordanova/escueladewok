@@ -3,11 +3,12 @@ import { getTranslations } from 'next-intl/server';
 
 import CalendarView from '@/components/sections/CalendarView/CalendarView';
 import PageHeader from '@/components/sections/PageHeader/PageHeader';
-import { expandOccurrences, toMadridISOString } from '@/lib/courses/timeslots';
+import { coursePath } from '@/lib/courses/coursePath';
+import { expandOccurrences, isBookingOpen, toMadridISOString } from '@/lib/courses/timeslots';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { allBookingCountsQuery, allCoursesQuery } from '@/lib/sanity/queries';
-import { buildPageMetadata, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, STUDIO_ADDRESS } from '@/lib/seo';
+import { buildClassEventJsonLd, buildPageMetadata, DEFAULT_OG_IMAGE, localePath, SITE_URL } from '@/lib/seo';
 import type { Course, Locale } from '@/types';
 
 
@@ -46,33 +47,26 @@ export default async function CalendarPage({ params }: CalendarPageProps) {
     bookingCounts[`${row.courseSlug}|${row.date}|${row.startTime}`] = row.confirmedCount;
   }
 
-  const eventsJsonLd = occurrences.map((occ) => {
-    const confirmedCount = bookingCounts[`${occ.course.slug.current}|${occ.date}|${occ.startTime}`] ?? 0;
-    const spotsLeft = Math.max(0, occ.course.maxParticipants - confirmedCount);
+  const eventsJsonLd = occurrences
+    .filter((occ) => !occ.course.corporateEvent)
+    .flatMap((occ) => {
+      const confirmedCount = bookingCounts[`${occ.course.slug.current}|${occ.date}|${occ.startTime}`] ?? 0;
+      if (!isBookingOpen(occ.date, occ.startTime, confirmedCount)) return [];
 
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'Event',
-      name: occ.course.title[l],
-      startDate: toMadridISOString(occ.date, occ.startTime),
-      endDate: toMadridISOString(occ.date, occ.endTime),
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      eventStatus: 'https://schema.org/EventScheduled',
-      location: {
-        '@type': 'Place',
-        name: SITE_NAME,
-        address: STUDIO_ADDRESS,
-      },
-      image: occ.course.image ? urlFor(occ.course.image).width(1200).height(630).url() : DEFAULT_OG_IMAGE,
-      offers: {
-        '@type': 'Offer',
-        url: `${SITE_URL}/${locale}/courses/${occ.course.slug.current}?date=${occ.date}&time=${occ.startTime}`,
-        price: occ.course.price,
-        priceCurrency: occ.course.currency,
-        availability: spotsLeft > 0 ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
-      },
-    };
-  });
+      return [
+        buildClassEventJsonLd({
+          name: occ.course.title[l],
+          image: occ.course.image ? urlFor(occ.course.image).width(1200).height(630).url() : DEFAULT_OG_IMAGE,
+          url: `${SITE_URL}${localePath(locale, coursePath(occ.course, locale))}?date=${occ.date}&time=${occ.startTime}`,
+          startDate: toMadridISOString(occ.date, occ.startTime),
+          endDate: toMadridISOString(occ.date, occ.endTime),
+          price: occ.course.price,
+          currency: occ.course.currency,
+          spotsLeft: Math.max(0, occ.course.maxParticipants - confirmedCount),
+          instructor: occ.course.instructor?.[l],
+        }),
+      ];
+    });
 
   return (
     <>

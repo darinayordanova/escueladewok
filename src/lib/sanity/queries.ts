@@ -59,6 +59,7 @@ export const featuredCoursesQuery = groq`
     _id,
     title,
     slug,
+    slugEs,
     description,
     image,
     price,
@@ -77,6 +78,7 @@ export const corporateCoursesQuery = groq`
     _id,
     title,
     slug,
+    slugEs,
     description,
     image,
     price,
@@ -95,6 +97,7 @@ export const allCoursesQuery = groq`
     _id,
     title,
     slug,
+    slugEs,
     description,
     image,
     price,
@@ -113,11 +116,13 @@ export const bookedCoursesQuery = groq`
   *[_type == "course" && slug.current in $slugs] { "slug": slug.current, title, image }
 `;
 
+// Matches the main slug or the Spanish one: the page redirects to the right one for its language
 export const courseBySlugQuery = groq`
-  *[_type == "course" && slug.current == $slug][0] {
+  *[_type == "course" && (slug.current == $slug || slugEs.current == $slug)][0] {
     _id,
     title,
     slug,
+    slugEs,
     description,
     image,
     price,
@@ -221,6 +226,14 @@ export const privacyPageQuery = groq`
     content
   }
 `;
+
+/** When each piece of content behind the sitemap last changed, for its <lastmod> dates. */
+export const sitemapQuery = groq`{
+  "courses": *[_type == "course" && defined(slug.current)] { "slug": slug.current, "slugEs": slugEs.current, _updatedAt },
+  "homepage": *[_type == "homepage" && _id == "homepage"][0]._updatedAt,
+  "about": *[_type == "aboutPage"][0]._updatedAt,
+  "contact": *[_type == "contactPage"][0]._updatedAt
+}`;
 
 export const courseSlugParams = groq`
   *[_type == "course" && defined(slug.current)] {

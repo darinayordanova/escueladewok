@@ -1,7 +1,7 @@
 // Building blocks for the emails customers receive.
 // Email apps ignore most CSS: tables for layout, inline styles only, web-safe fonts, PNG images.
 
-import { SITE_URL, STUDIO_ADDRESS } from '@/lib/seo';
+import { localePath, SITE_URL, STUDIO_ADDRESS } from '@/lib/seo';
 import type { Locale } from '@/types';
 
 const C = {
@@ -18,7 +18,7 @@ const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, s
 
 export const STUDIO_LINE = `${STUDIO_ADDRESS.streetAddress}, ${STUDIO_ADDRESS.postalCode} ${STUDIO_ADDRESS.addressLocality}`;
 export const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Wok Lab, ${STUDIO_LINE}`)}`;
-export const siteLink = (locale: Locale, path = '') => `${SITE_URL}/${locale}${path}`;
+export const siteLink = (locale: Locale, path = '') => `${SITE_URL}${localePath(locale, path)}`;
 
 /** Escape customer-typed text before it goes into an email's HTML. */
 export function escapeHtml(value: string) {

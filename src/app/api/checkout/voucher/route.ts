@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { localizePath } from '@/i18n/localizedPaths';
 import { getStripe } from '@/lib/stripe/client';
 import {
   PHYSICAL_FEE,
@@ -98,7 +99,7 @@ export async function POST(request: Request) {
   }
 
   const locale = body.locale === 'es' ? 'es' : 'en';
-  const cancelPath = typeof body.cancelPath === 'string' && body.cancelPath.startsWith('/') ? body.cancelPath : `/${locale}/vouchers`;
+  const cancelPath = typeof body.cancelPath === 'string' && body.cancelPath.startsWith('/') ? body.cancelPath : `/${locale}${localizePath('/vouchers', locale)}`;
   const origin = request.headers.get('origin') ?? process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
   try {

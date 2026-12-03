@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { useCart } from '@/context/CartContext';
+import { localizePath } from '@/i18n/localizedPaths';
 import { trackEvent } from '@/lib/analytics/events';
 import { trackPixel } from '@/lib/analytics/metaPixel';
 import { isBookingOpen, slotSpots, todayISO } from '@/lib/courses/timeslots';
@@ -10,7 +11,10 @@ import type { BookingCountMap, DateEntry, Locale } from '@/types';
 
 export interface BookableCourse {
   courseId: string;
+  /** The main slug: what bookings, sessions and the cart are keyed by. */
   courseSlug: string;
+  /** The page's app route in this language, e.g. '/courses/wok-basico'. */
+  pagePath: string;
   courseTitle: string;
   duration: number;
   maxParticipants: number;
@@ -229,7 +233,7 @@ export function CourseBookingProvider({
           items: [{ ...buildCartItem(), quantity: guests }],
           locale,
           newsletter: newsletterOptIn,
-          cancelPath: `/${locale}/courses/${course.courseSlug}?date=${selectedDate}&time=${selectedTime}`,
+          cancelPath: `/${locale}${localizePath(course.pagePath, locale)}?date=${selectedDate}&time=${selectedTime}`,
         }),
       });
       const data = await res.json();

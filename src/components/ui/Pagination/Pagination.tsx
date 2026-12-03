@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl';
+
 import { ChevronLeft, ChevronRight } from '@/components/ui/icons';
 
 import styles from './Pagination.module.scss';
@@ -28,19 +30,20 @@ function buildPages(current: number, total: number): (number | '…')[] {
   return pages;
 }
 
-export default function Pagination({ page, totalPages, onPageChange, ariaLabel = 'Pagination' }: PaginationProps) {
+export default function Pagination({ page, totalPages, onPageChange, ariaLabel }: PaginationProps) {
+  const t = useTranslations('common.a11y');
   if (totalPages <= 1) return null;
 
   const pages = buildPages(page, totalPages);
 
   return (
-    <nav className={styles.nav} aria-label={ariaLabel}>
+    <nav className={styles.nav} aria-label={ariaLabel ?? t('pagination')}>
       <button
         type="button"
         className={styles.arrow}
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
-        aria-label="Previous page"
+        aria-label={t('previousPage')}
       >
         <ChevronLeft size={16} />
       </button>
@@ -55,7 +58,7 @@ export default function Pagination({ page, totalPages, onPageChange, ariaLabel =
                 type="button"
                 className={`${styles.pageBtn} ${p === page ? styles.pageBtnActive : ''}`}
                 onClick={() => onPageChange(p)}
-                aria-label={`Page ${p}`}
+                aria-label={t('page', { page: p })}
                 aria-current={p === page ? 'page' : undefined}
               >
                 {p}
@@ -70,7 +73,7 @@ export default function Pagination({ page, totalPages, onPageChange, ariaLabel =
         className={styles.arrow}
         onClick={() => onPageChange(page + 1)}
         disabled={page === totalPages}
-        aria-label="Next page"
+        aria-label={t('nextPage')}
       >
         <ChevronRight size={16} />
       </button>

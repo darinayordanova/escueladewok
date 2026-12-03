@@ -25,6 +25,7 @@ import {
   SOCIAL_LINKS,
   STUDIO_ADDRESS,
   STUDIO_GEO,
+  LOCAL_BUSINESS_ID,
 } from '@/lib/seo';
 import type { ContactPage, Locale } from '@/types';
 
@@ -88,7 +89,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const localBusinessJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/#localbusiness`,
+    '@id': LOCAL_BUSINESS_ID,
     name: SITE_NAME,
     image: DEFAULT_OG_IMAGE,
     url: SITE_URL,

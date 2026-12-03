@@ -30,7 +30,7 @@ export async function GET() {
       pricePerPerson: course.price,
       currency: course.currency,
       maxParticipants: course.maxParticipants,
-      url: { en: courseUrl('en', course.slug.current), es: courseUrl('es', course.slug.current) },
+      url: { en: courseUrl('en', course), es: courseUrl('es', course) },
     })),
     classes: occurrences.map((occ) => ({
       course: occ.course.slug.current,

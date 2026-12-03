@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 import StatusDot from '@/components/ui/StatusDot/StatusDot';
+import { coursePath } from '@/lib/courses/coursePath';
 import { availabilityLevel, formatDate } from '@/lib/courses/timeslots';
 import { formatPrice } from '@/lib/format';
 import { portableTextToString } from '@/lib/portableTextToString';
@@ -34,7 +35,7 @@ interface CourseCardProps {
 export default function CourseCard({ course, locale, session, book = false }: CourseCardProps) {
   const t = useTranslations('courses');
   const tDetail = useTranslations('courseDetail');
-  const { title, slug, description, image, price, currency, duration, maxParticipants, cuisine } = course;
+  const { title, description, image, price, currency, duration, maxParticipants, cuisine } = course;
 
   const facts = [
     t('duration', { duration }),
@@ -75,8 +76,8 @@ export default function CourseCard({ course, locale, session, book = false }: Co
     <CourseCardLayout
       href={
         session
-          ? `/courses/${slug.current}?date=${session.date}&time=${session.startTime}`
-          : `/courses/${slug.current}${book ? '#book' : ''}`
+          ? `${coursePath(course, locale)}?date=${session.date}&time=${session.startTime}`
+          : `${coursePath(course, locale)}${book ? '#book' : ''}`
       }
       title={title[locale]}
       description={description?.[locale] ? portableTextToString(description[locale]) : undefined}

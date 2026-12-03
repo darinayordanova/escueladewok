@@ -56,7 +56,8 @@
       "korean": "Coreano",
       "japanese": "Japonés",
       "thai": "Tailandés",
-      "vietnamese": "Vietnamita"
+      "vietnamese": "Vietnamita",
+      "valentines": "Especial San Valentín"
     },
     "duration": "{duration} min",
     "spotsAvailable": "{spots} plazas disponibles",
@@ -220,7 +221,13 @@
       "accent": "respuestas."
     },
     "perPersonLabel": "por persona",
-    "metaTitle": "{title}: clase de cocina en Madrid"
+    "metaTitle": "{title}: clase de cocina en Madrid",
+    "related": {
+      "eyebrow": "Sigue cocinando",
+      "title": "Más clases en Wok Lab",
+      "viewAll": "Ver todas las clases",
+      "calendar": "Ver el calendario"
+    }
   },
   "voucherSuccess": {
     "title": "¡Tarjeta regalo comprada!",
@@ -315,7 +322,8 @@
       "korean": "Coreano",
       "japanese": "Japonés",
       "thai": "Tailandés",
-      "vietnamese": "Vietnamita"
+      "vietnamese": "Vietnamita",
+      "valentines": "Especial San Valentín"
     },
     "legendAvailable": "Disponible",
     "legendSelected": "Seleccionado",
@@ -338,7 +346,25 @@
   "common": {
     "loading": "Cargando...",
     "error": "Algo salió mal. Por favor, inténtalo de nuevo.",
-    "backToHome": "Volver al inicio"
+    "backToHome": "Volver al inicio",
+    "a11y": {
+      "homeLink": "Wok Lab — inicio",
+      "footerPages": "Pie de página — páginas",
+      "footerLegal": "Pie de página — legal",
+      "openCart": "Abrir carrito",
+      "closeCart": "Cerrar carrito",
+      "languageSwitcher": "Idioma",
+      "mobileNav": "Navegación móvil",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "closePanel": "Cerrar panel",
+      "pagination": "Paginación",
+      "previousPage": "Página anterior",
+      "nextPage": "Página siguiente",
+      "page": "Página {page}",
+      "decrease": "Disminuir",
+      "increase": "Aumentar"
+    }
   },
   "cta": {
     "headingLine1": "Tres horas.",

@@ -43,7 +43,7 @@ export async function GET() {
         .filter(Boolean)
         .join(', ');
       const summary = courseSummary(course, 'en');
-      return `- [${course.title.en}](${courseUrl('en', course.slug.current)}): ${facts}.${summary ? ` ${summary}` : ''}`;
+      return `- [${course.title.en}](${courseUrl('en', course)}): ${facts}.${summary ? ` ${summary}` : ''}`;
     }),
     '',
     '## Upcoming classes',

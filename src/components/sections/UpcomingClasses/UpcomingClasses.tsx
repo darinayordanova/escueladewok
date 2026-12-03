@@ -8,6 +8,7 @@ import Carousel from '@/components/ui/Carousel/Carousel';
 import InlineCalendar from '@/components/ui/InlineCalendar/InlineCalendar';
 import Link from '@/components/ui/Link/Link';
 import { ArrowRight } from '@/components/ui/icons';
+import { coursePath } from '@/lib/courses/coursePath';
 import { expandOccurrences } from '@/lib/courses/timeslots';
 import { urlFor } from '@/lib/sanity/image';
 import { portableTextToString } from '@/lib/portableTextToString';
@@ -79,13 +80,13 @@ export default function UpcomingClasses({ courses, locale }: UpcomingClassesProp
 function CourseRow({ occ, locale }: { occ: CourseOccurrence; locale: Locale }) {
   const t = useTranslations('courses');
   const { course, date, startTime, endTime } = occ;
-  const { title, slug, description, image } = course;
+  const { title, description, image } = course;
 
   const descriptionText = description?.[locale]
     ? portableTextToString(description[locale])
     : undefined;
 
-  const href = `/courses/${slug.current}?date=${date}&time=${startTime}`;
+  const href = `${coursePath(course, locale)}?date=${date}&time=${startTime}`;
 
   return (
     <Link href={href}>

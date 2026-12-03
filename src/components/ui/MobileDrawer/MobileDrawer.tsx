@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
 import { Close } from '@/components/ui/icons';
@@ -18,6 +19,7 @@ interface MobileDrawerProps {
 }
 
 export default function MobileDrawer({ barSlot, triggerLabel, drawerTitle, children }: MobileDrawerProps) {
+  const t = useTranslations('common.a11y');
   const [isOpen, setIsOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
@@ -76,7 +78,7 @@ export default function MobileDrawer({ barSlot, triggerLabel, drawerTitle, child
         type="button"
         onClick={close}
         className={`${styles.closeBtn} ${isOpen ? styles.closeBtnVisible : ''}`}
-        aria-label="Close panel"
+        aria-label={t('closePanel')}
       >
         <Close size={22} />
       </button>

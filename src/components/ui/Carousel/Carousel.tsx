@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 
 import { ChevronLeft, ChevronRight } from '@/components/ui/icons';
@@ -27,6 +28,7 @@ export default function Carousel<T>({
   showDots = true,
   align = 'center',
 }: CarouselProps<T>) {
+  const t = useTranslations('common.a11y');
   const [paused, setPaused] = useState(false);
   const [withTransition, setWithTransition] = useState(true);
 
@@ -131,7 +133,7 @@ export default function Carousel<T>({
             type="button"
             className={styles.btn}
             onClick={() => step(-1)}
-            aria-label="Previous"
+            aria-label={t('previous')}
           >
             <ChevronLeft size={18} />
           </button>
@@ -155,7 +157,7 @@ export default function Carousel<T>({
             type="button"
             className={styles.btn}
             onClick={() => step(1)}
-            aria-label="Next"
+            aria-label={t('next')}
           >
             <ChevronRight size={18} />
           </button>)}

@@ -1,6 +1,6 @@
 import type { CuisineType } from '@/types';
 
-export const CUISINES: CuisineType[] = ['chinese', 'korean', 'japanese', 'thai', 'vietnamese'];
+export const CUISINES: CuisineType[] = ['chinese', 'korean', 'japanese', 'thai', 'vietnamese', 'valentines'];
 
 export interface CourseFilters {
   q: string;

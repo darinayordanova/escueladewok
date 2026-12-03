@@ -37,6 +37,28 @@ export const course = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'slugEs',
+      title: 'Slug (Spanish)',
+      type: 'slug',
+      group: 'details',
+      description:
+        'The address of the Spanish page: woklab.es/es/cursos/<this>. Click Generate to make it from the Spanish title. Leave blank to use the slug above. Once set, avoid changing it: links to the old address will stop working.',
+      options: {
+        source: 'title.es',
+        maxLength: 96,
+        // Unique across both slug fields of every course, so one address never means two classes
+        isUnique: async (value, context) => {
+          const id = context.document?._id.replace(/^drafts\./, '') ?? '';
+          const client = context.getClient({ apiVersion: '2024-01-01' });
+          const clashes = await client.fetch<number>(
+            'count(*[_type == "course" && !(_id in [$id, $draft]) && (slug.current == $slug || slugEs.current == $slug)])',
+            { id, draft: `drafts.${id}`, slug: value },
+          );
+          return clashes === 0;
+        },
+      },
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'localeBlockContent',
@@ -95,6 +117,7 @@ export const course = defineType({
           { title: 'Japanese', value: 'japanese' },
           { title: 'Thai', value: 'thai' },
           { title: 'Vietnamese', value: 'vietnamese' },
+          { title: "Valentine's special", value: 'valentines' },
         ],
         layout: 'radio',
       },

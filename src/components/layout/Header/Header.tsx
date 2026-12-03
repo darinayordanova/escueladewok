@@ -25,6 +25,7 @@ const DESKTOP_NAV = [
 
 export default function Header() {
   const t = useTranslations('navigation');
+  const tA11y = useTranslations('common.a11y');
   const pathname = usePathname();
   const { totalItems, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
@@ -71,7 +72,7 @@ export default function Header() {
         </div>
 
         {/* Cart — always visible; right on mobile, after lang on desktop */}
-        <button type="button" className={styles.cartBtn} onClick={openCart} aria-label="Open cart">
+        <button type="button" className={styles.cartBtn} onClick={openCart} aria-label={tA11y('openCart')}>
           <ShoppingCart size={22} />
           {totalItems > 0 && <span className={styles.cartBadge}>{totalItems}</span>}
         </button>

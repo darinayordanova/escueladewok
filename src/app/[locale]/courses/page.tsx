@@ -5,6 +5,7 @@ import CtaBanner from '@/components/sections/CtaBanner/CtaBanner';
 import { parseCourseFilters } from '@/components/sections/FilteredCourseGrid/courseFilters';
 import FilteredCourseGrid from '@/components/sections/FilteredCourseGrid/FilteredCourseGrid';
 import PageHeader from '@/components/sections/PageHeader/PageHeader';
+import { coursePath } from '@/lib/courses/coursePath';
 import { expandOccurrences, withAvailability } from '@/lib/courses/timeslots';
 import { sanityClient } from '@/lib/sanity/client';
 import { allBookingCountsQuery, allCoursesQuery } from '@/lib/sanity/queries';
@@ -59,7 +60,7 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
     '@type': 'ItemList',
     name: t('pageTitle'),
     itemListElement: (courses ?? []).map((course, i) => {
-      const url = `${SITE_URL}${localePath(locale, `/courses/${course.slug.current}`)}`;
+      const url = `${SITE_URL}${localePath(locale, coursePath(course, locale))}`;
       return {
         '@type': 'ListItem',
         position: i + 1,

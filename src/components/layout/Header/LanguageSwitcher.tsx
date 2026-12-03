@@ -1,8 +1,7 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
-import { localizePath, routePath } from '@/i18n/localizedPaths';
 import { Link, usePathname } from '@/i18n/navigation';
 
 import styles from './Header.module.scss';
@@ -14,15 +13,16 @@ const LOCALES = [
 
 export default function LanguageSwitcher() {
   const locale = useLocale();
-  // The same page in the other language, with its own slug where it has one (/christmas ↔ /navidad)
-  const route = routePath(usePathname(), locale);
+  const t = useTranslations('common.a11y');
+  // The same page in the other language; Link writes it with that language's slug (/christmas ↔ /navidad)
+  const route = usePathname();
 
   return (
-    <div className={styles.languageSwitcher} aria-label="Language switcher">
+    <div className={styles.languageSwitcher} aria-label={t('languageSwitcher')}>
       {LOCALES.map(({ code, label }) => (
         <Link
           key={code}
-          href={localizePath(route, code)}
+          href={route}
           locale={code}
           className={[styles.langButton, locale === code ? styles.langButtonActive : '']
             .filter(Boolean)

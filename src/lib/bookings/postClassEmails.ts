@@ -1,7 +1,8 @@
+import { coursePath } from '@/lib/courses/coursePath';
 import { expandOccurrences, toMadridISOString, withAvailability } from '@/lib/courses/timeslots';
 import { type NextClass, sendPostClassEmail } from '@/lib/email';
 import { sanityWriteClient } from '@/lib/sanity/writeClient';
-import { GOOGLE_REVIEW_URL, SITE_URL } from '@/lib/seo';
+import { GOOGLE_REVIEW_URL, localePath, SITE_URL } from '@/lib/seo';
 import { getStripe } from '@/lib/stripe/client';
 import type { Course, Locale } from '@/types';
 
@@ -52,7 +53,7 @@ async function localeFromStripe(stripeSessionId?: string): Promise<Locale> {
 async function upcomingClasses() {
   const [courses, counts] = await Promise.all([
     sanityWriteClient.fetch<Course[]>(
-      `*[_type == "course" && corporateEvent != true] { _id, title, slug, duration, maxParticipants, "timeSlots": timeSlots[] { _key, startTime, "dates": dates[] | order(@) } }`,
+      `*[_type == "course" && corporateEvent != true] { _id, title, slug, slugEs, duration, maxParticipants, "timeSlots": timeSlots[] { _key, startTime, "dates": dates[] | order(@) } }`,
     ),
     sanityWriteClient.fetch<{ courseSlug: string; date: string; startTime: string; confirmedCount: number }[]>(
       `*[_type == "courseSession"] { courseSlug, date, startTime, "confirmedCount": count(attendees[status == "confirmed"]) }`,
@@ -73,7 +74,7 @@ function nextClassesFor(courseSlug: string | undefined, upcoming: Awaited<Return
       courseName: o.course.title[locale] || o.course.title.en,
       date: o.date,
       startTime: o.startTime,
-      url: `${SITE_URL}/${locale}/courses/${slug}`,
+      url: `${SITE_URL}${localePath(locale, coursePath(o.course, locale))}`,
     });
     if (picked.length === NEXT_CLASSES) break;
   }

@@ -3,7 +3,14 @@ import path from 'path';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+import { LOCALIZED_PATHS } from './src/i18n/localizedPaths';
+
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+/** Every (language, route, slug) with its own slug, e.g. ('es', '/courses', '/cursos'). */
+const localizedEntries = Object.entries(LOCALIZED_PATHS).flatMap(([route, slugs]) =>
+  Object.entries(slugs).flatMap(([locale, slug]) => (slug ? [{ locale, route, slug }] : [])),
+);
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options',    value: 'nosniff' },
@@ -32,10 +39,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // /es/navidad is the Spanish Christmas page (served by the rewrite below); English keeps /christmas
-      { source: '/es/christmas', destination: '/es/navidad', permanent: true },
-      { source: '/en/navidad', destination: '/en/christmas', permanent: false },
-      { source: '/:locale(en|es)/san-valentin', destination: '/:locale/valentines', permanent: false },
+      // A route's own URL in a language with its own slug moves there for good: /es/courses/x → /es/cursos/x
+      ...localizedEntries.flatMap(({ locale, route, slug }) => [
+        { source: `/${locale}${route}`, destination: `/${locale}${slug}`, permanent: true },
+        { source: `/${locale}${route}/:rest*`, destination: `/${locale}${slug}/:rest*`, permanent: true },
+      ]),
+      // A slug typed in the wrong language (/en/navidad) goes to that language's page
+      ...localizedEntries.flatMap(({ locale, route, slug }) =>
+        ['en', 'es']
+          .filter((other) => other !== locale && LOCALIZED_PATHS[route][other] !== slug)
+          .map((other) => ({ source: `/${other}${slug}`, destination: `/${other}${LOCALIZED_PATHS[route][other] ?? route}`, permanent: false })),
+      ),
       // Instagram bio link for the Christmas gift cards
       {
         source: '/regalo',
@@ -48,7 +62,10 @@ const nextConfig: NextConfig = {
     return {
       // Localised slugs (src/i18n/localizedPaths.ts): the address stays, the route renders it.
       // beforeFiles runs after the next-intl middleware, which leaves /es/… paths as they are.
-      beforeFiles: [{ source: '/es/navidad', destination: '/es/christmas' }],
+      beforeFiles: localizedEntries.flatMap(({ locale, route, slug }) => [
+        { source: `/${locale}${slug}`, destination: `/${locale}${route}` },
+        { source: `/${locale}${slug}/:rest*`, destination: `/${locale}${route}/:rest*` },
+      ]),
       afterFiles: [],
       fallback: [],
     };
