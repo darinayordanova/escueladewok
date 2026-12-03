@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 
 import { ChevronLeft, ChevronRight } from '@/components/ui/icons';
 import { Link } from '@/i18n/navigation';
-import { CUISINE_BG, CUISINE_COLOR, CUISINE_FALLBACK_BG, CUISINE_FALLBACK_COLOR } from '@/lib/cuisine';
+import { CUISINE_BG, CUISINE_COLOR, CUISINE_FALLBACK_BG, CUISINE_FALLBACK_COLOR, SEASONAL_CUISINES } from '@/lib/cuisine';
 import { coursePath } from '@/lib/courses/coursePath';
 import { todayISO } from '@/lib/courses/timeslots';
 import type { CourseOccurrence, CuisineType, Locale } from '@/types';
@@ -37,6 +37,14 @@ export default function CalendarView({ occurrences, locale }: CalendarViewProps)
       }, {}),
     [occurrences],
   );
+
+  // ── Legend: every regular cuisine, seasonal ones only while scheduled ──────
+  const legendCuisines = useMemo(() => {
+    const scheduled = new Set(occurrences.map((occ) => occ.course.cuisine));
+    return (Object.keys(CUISINE_COLOR) as CuisineType[]).filter(
+      (c) => !SEASONAL_CUISINES.has(c) || scheduled.has(c),
+    );
+  }, [occurrences]);
 
   // ── Calendar grid cells ─────────────────────────────────────────────────────
   const cells = useMemo(() => {
@@ -92,7 +100,7 @@ export default function CalendarView({ occurrences, locale }: CalendarViewProps)
     <div className={styles.wrapper}>
       {/* ── Cuisine legend ──────────────────────────────────────────────────── */}
       <div className={styles.legend}>
-        {(Object.keys(CUISINE_COLOR) as CuisineType[]).map((c) => (
+        {legendCuisines.map((c) => (
           <span key={c} className={styles.legendItem}>
             <span
               className={styles.legendDot}

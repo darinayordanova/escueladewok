@@ -24,5 +24,8 @@ export const CUISINE_BG: Record<CuisineType | string, string> = {
  */
 export const LIGHT_PILL_CUISINES: ReadonlySet<string> = new Set(['valentines']);
 
+/** Seasonal cuisines: listed in the calendar legend only while some class uses them. */
+export const SEASONAL_CUISINES: ReadonlySet<string> = new Set(['valentines']);
+
 export const CUISINE_FALLBACK_COLOR = '#7A5C5C';
 export const CUISINE_FALLBACK_BG = '#F5F0F0';
