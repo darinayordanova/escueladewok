@@ -17,9 +17,9 @@ export default function CuisinePill({ cuisine, label, className }: CuisinePillPr
     <span
       className={[styles.pill, className ?? ''].filter(Boolean).join(' ')}
       style={
-        (light
-          ? { '--pill-bg': CUISINE_BG[cuisine], '--pill-fg': color }
-          : { '--pill-bg': color }) as React.CSSProperties
+        light
+          ? ({ '--pill-bg': CUISINE_BG[cuisine], '--pill-fg': color } as React.CSSProperties)
+          : ({ '--pill-bg': color } as React.CSSProperties)
       }
     >
       {label}
