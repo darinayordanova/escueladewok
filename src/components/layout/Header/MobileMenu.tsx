@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
 import { Link, usePathname } from '@/i18n/navigation';
+import { lockScroll } from '@/lib/scrollLock';
 
 import styles from './Header.module.scss';
 import { isActivePath } from './isActivePath';
@@ -21,32 +22,29 @@ const NAV_LINKS = [
 ] as const;
 
 export default function MobileMenu() {
-  const [open, setOpen] = useState(false);
   const t = useTranslations('navigation');
   const tA11y = useTranslations('common.a11y');
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Close on route change
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  // The page the menu was opened on: navigating anywhere else closes it
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean | ((was: boolean) => boolean)) =>
+    setOpenOn((typeof next === 'function' ? next(open) : next) ? pathname : null);
 
   // Close on Escape
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') setOpenOn(null);
     }
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
   // Prevent body scroll when open
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [open]);
+  useEffect(() => (open ? lockScroll() : undefined), [open]);
 
   return (
     <>

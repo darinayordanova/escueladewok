@@ -15,7 +15,8 @@
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: $z-sticky;
+  // Below the header's menu backdrop and the cart's backdrop
+  z-index: $z-sticky - 2;
   background-color: $color-background;
   border-top: 1px solid $color-border;
   box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);

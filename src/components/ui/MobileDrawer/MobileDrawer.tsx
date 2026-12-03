@@ -4,9 +4,11 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
 import { Close } from '@/components/ui/icons';
+import { lockScroll } from '@/lib/scrollLock';
+
+import Button from '../Button/Button';
 
 import styles from './MobileDrawer.module.scss';
-import Button from '../Button/Button';
 
 interface MobileDrawerProps {
   /** Content rendered in the fixed bottom bar beside the trigger button */
@@ -24,27 +26,26 @@ export default function MobileDrawer({ barSlot, triggerLabel, drawerTitle, child
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
 
+  function open() { setIsOpen(true); }
+  function close() { setIsOpen(false); openRef.current?.focus(); }
+
   useEffect(() => {
     if (!isOpen) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        openRef.current?.focus();
+      }
     }
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [isOpen]);
+  useEffect(() => (isOpen ? lockScroll() : undefined), [isOpen]);
 
   useEffect(() => {
     if (isOpen) closeRef.current?.focus();
   }, [isOpen]);
-
-  function open() { setIsOpen(true); }
-  function close() { setIsOpen(false); openRef.current?.focus(); }
 
   return (
     <div className={styles.root}>

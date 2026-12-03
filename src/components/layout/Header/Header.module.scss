@@ -11,6 +11,11 @@
     background-color: $color-background;
     box-shadow: $shadow-sm;
   }
+
+  // Menu open at the top of a page: the bar and the menu read as one white panel
+  &:has(.mobileMenuOpen) {
+    background-color: $color-background;
+  }
 }
 
 .container {
@@ -211,7 +216,7 @@
 .mobileOverlay {
   position: fixed;
   inset: 0;
-  top: 64px;
+  top: $header-height-sm; // starts right under the bar, no strip of page between
   background-color: rgba(0, 0, 0, 0.4);
   z-index: $z-sticky - 1;
 
@@ -240,7 +245,11 @@
 }
 
 .mobileMenuOpen {
-  max-height: 470px;
+  // Up to the bottom of the screen; scrolls inside on a short screen (phone sideways)
+  max-height: calc(100dvh - #{$header-height-sm});
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: $shadow-md;
   pointer-events: auto;
 }
 

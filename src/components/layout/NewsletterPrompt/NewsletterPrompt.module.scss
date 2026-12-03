@@ -20,7 +20,8 @@ $flower-bold: url('/images/flower-bold.svg'); // same flower, heavier lines, leg
   position: fixed;
   left: $spacing-3;
   bottom: $spacing-3;
-  z-index: $z-sticky;
+  // The pill sits under the header's menu backdrop and the cart's; opened (.open) it rises above
+  z-index: $z-sticky - 2;
   width: $pill-width;
   max-width: calc(100vw - #{$spacing-6});
   max-height: calc(100dvh - #{$spacing-6});
@@ -56,6 +57,7 @@ $flower-bold: url('/images/flower-bold.svg'); // same flower, heavier lines, leg
 }
 
 .open {
+  z-index: $z-sticky;
   width: $open-width;
   border-radius: $radius-xl;
   // The stub is white: the card's own red only shows behind the pill and the face

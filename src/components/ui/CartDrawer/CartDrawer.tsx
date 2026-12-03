@@ -12,6 +12,7 @@ import { localizePath } from '@/i18n/localizedPaths';
 import { Link } from '@/i18n/navigation';
 import { trackEvent } from '@/lib/analytics/events';
 import { trackPixel } from '@/lib/analytics/metaPixel';
+import { lockScroll } from '@/lib/scrollLock';
 import type { CartItem } from '@/types';
 
 import styles from './CartDrawer.module.scss';
@@ -30,10 +31,10 @@ export default function CartDrawer() {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeCart(); };
     document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
+    const unlock = lockScroll();
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      unlock();
     };
   }, [isOpen, closeCart]);
 
