@@ -12,8 +12,9 @@ import styles from './NewsletterPrompt.module.scss';
 import { isPromptDone, markPromptDone, PROMPT_DONE_EVENT } from './promptStorage';
 
 // Pages where it would get in the way: after checkout, the subscribe confirmation itself,
-// and the legal pages people come to read. (On course pages it sits above the booking bar.)
-const HIDDEN_ON = [/^\/booking/, /^\/subscribe/, /^\/privacy/, /^\/terms/];
+// the after-class page (its own 10% offer), and the legal pages people come to read.
+// (On course pages it sits above the booking bar.)
+const HIDDEN_ON = [/^\/booking/, /^\/subscribe/, /^\/thank-you/, /^\/privacy/, /^\/terms/];
 
 /**
  * Show after this much time on the site. Counted per browser tab in sessionStorage,

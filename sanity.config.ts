@@ -51,6 +51,7 @@ export default defineConfig({
               .child(S.document().schemaType('courseFaqDefaults').documentId('courseFaqDefaults')),
             S.documentTypeListItem('courseSession').title('Bookings'),
             S.documentTypeListItem('subscriber').title('Subscribers'),
+            S.documentTypeListItem('returnCode').title('Return codes (after-class QR)'),
           ]),
     }),
     visionTool({ defaultApiVersion: '2025-01-01' }),
@@ -67,6 +68,6 @@ export default defineConfig({
     types: schemaTypes,
     // Hide singleton types from the "create new document" menu
     templates: (prev) =>
-      prev.filter((template) => !singletons.has(template.schemaType) && template.schemaType !== 'subscriber'),
+      prev.filter((template) => !singletons.has(template.schemaType) && !['subscriber', 'returnCode'].includes(template.schemaType)),
   },
 });

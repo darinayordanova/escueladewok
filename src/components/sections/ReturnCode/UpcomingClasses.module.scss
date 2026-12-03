@@ -1,0 +1,160 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// The next classes, set like a short menu: hairline rows, a small photo, the date in red.
+
+// Fills the linen card it sits in (ReturnCode's .upcoming)
+.panel {
+  width: 100%;
+}
+
+.title {
+  margin: 0;
+  font-family: $font-heading;
+  font-weight: $font-weight-medium;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); // 28px → 40px
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: $color-text;
+}
+
+.note {
+  margin: $spacing-2 0 0;
+  font-size: $font-size-base;
+  color: $color-text-light;
+}
+
+.list {
+  margin: $spacing-6 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid $color-border-subtle;
+
+  li {
+    border-bottom: 1px solid $color-border-subtle;
+  }
+}
+
+// One link per row: photo · text · price
+.row {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $spacing-3;
+  margin-inline: (-$spacing-3);
+  padding: $spacing-4 $spacing-3;
+  border-radius: $radius-lg;
+  color: inherit;
+  text-decoration: none;
+
+  @include respond-to('sm') {
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    gap: $spacing-4;
+  }
+
+  @include motion {
+    transition: background-color $transition-base;
+  }
+
+  &:hover {
+    background-color: rgba($color-background, 0.75);
+  }
+
+  @include focus-ring;
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: $radius-md;
+  background-color: rgba($color-primary, 0.08);
+}
+
+.thumbImg {
+  object-fit: cover;
+
+  @include motion {
+    transition: transform 600ms $ease-out;
+  }
+
+  .row:hover & {
+    transform: scale(1.06);
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.date {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.name {
+  font-family: $font-heading;
+  font-size: $font-size-lg;
+  line-height: $line-height-tight;
+  color: $color-text;
+  text-wrap: pretty;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-1 $spacing-3;
+  margin-top: $spacing-1;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $spacing-2;
+}
+
+.price {
+  font-family: $font-heading;
+  font-size: $font-size-lg;
+  color: $color-text;
+  white-space: nowrap;
+}
+
+.arrow {
+  color: $color-primary;
+
+  @include motion {
+    transition: transform $transition-base;
+  }
+
+  .row:hover & {
+    transform: translateX(3px);
+  }
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  margin-top: $spacing-6;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @include focus-ring;
+}

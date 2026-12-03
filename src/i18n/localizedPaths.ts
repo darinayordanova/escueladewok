@@ -19,6 +19,7 @@ export const LOCALIZED_PATHS: Record<string, Partial<Record<string, string>>> = 
   '/contact':    { es: '/contacto' },
   '/privacy':    { es: '/privacidad' },
   '/terms':      { es: '/terminos' },
+  '/thank-you':  { es: '/gracias' },
 };
 
 /** Splits '/christmas?amount=x#make' into the path and what follows it. */

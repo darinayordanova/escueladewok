@@ -7,6 +7,7 @@ import { courseFaqDefaults } from './courseFaqDefaults';
 import { courseSession } from './courseSession';
 import { homepage } from './homepage';
 import { privacyPage } from './privacyPage';
+import { returnCode } from './returnCode';
 import { subscriber } from './subscriber';
 import { termsPage } from './termsPage';
 import { localeBlockContent } from './objects/localeBlockContent';
@@ -58,4 +59,5 @@ export const schemaTypes = [
   courseSession,
   giftVoucher,
   subscriber,
+  returnCode,
 ];
