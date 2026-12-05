@@ -287,8 +287,11 @@ export interface Homepage {
 // ─── Course sessions & bookings ───────────────────────────────────────────────
 export type AttendeeStatus = 'pending' | 'confirmed' | 'cancelled';
 
+/** One booking in a course session (the field is still called `attendees`) */
 export interface Attendee {
   _key: string;
+  /** How many people the booking is for. Missing on entries saved before it existed: one each. */
+  guests?: number;
   customerName: string;
   customerEmail: string;
   customerPhone: string;

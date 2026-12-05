@@ -1,3 +1,4 @@
+import { guestsOf } from '@/lib/bookings/seats';
 import { toMadridISOString } from '@/lib/courses/timeslots';
 import { cancelScheduledEmail, sendPreClassEmail } from '@/lib/email';
 import { sanityWriteClient } from '@/lib/sanity/writeClient';
@@ -20,6 +21,7 @@ const WINDOW_HOURS = 50;
 
 interface PendingAttendee {
   _key: string;
+  guests?: number;
   customerName?: string;
   customerEmail?: string;
   dietaryRestrictions?: string;
@@ -64,7 +66,7 @@ export async function schedulePreClassEmails({ stripeSessionId }: { stripeSessio
       _id, date, startTime, endTime, courseTitle,
       "title": course->title,
       "attendees": attendees[status == "confirmed" && !defined(preClassEmailAt) && ($sid == null || stripeSessionId == $sid)] {
-        _key, customerName, customerEmail, dietaryRestrictions, stripeSessionId, locale
+        _key, guests, customerName, customerEmail, dietaryRestrictions, stripeSessionId, locale
       }
     }`,
     { from: madridDate(now), until: madridDate(now + WINDOW_HOURS * HOUR), sid: stripeSessionId ?? null },
@@ -101,8 +103,9 @@ export async function schedulePreClassEmails({ stripeSessionId }: { stripeSessio
           courseName: s.title?.[locale] || s.title?.en || s.courseTitle || '',
           courseDate: s.date,
           timeRange: s.endTime ? `${s.startTime} – ${s.endTime}` : s.startTime,
-          quantity: guests.length,
-          dietaryRestrictions: guests.map((g) => g.dietaryRestrictions?.trim()).filter(Boolean).join('; '),
+          quantity: guests.reduce((sum, g) => sum + guestsOf(g), 0),
+          // Entries of one checkout repeat the same answer: say it once
+          dietaryRestrictions: [...new Set(guests.map((g) => g.dietaryRestrictions?.trim()).filter(Boolean))].join('; '),
           when,
           locale,
           sendAt,

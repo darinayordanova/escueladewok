@@ -44,19 +44,29 @@ export const courseSession = defineType({
       type: 'string',
       readOnly: true,
     }),
-    // ─── Attendees ───────────────────────────────────────────────────────────
+    // ─── Bookings ────────────────────────────────────────────────────────────
     defineField({
       name: 'attendees',
-      title: 'Attendees',
+      title: 'Bookings',
+      description: 'One entry per booking. To move a booking to another class, use "Move booking" in the menu below.',
       type: 'array',
       of: [
         {
           type: 'object',
+          title: 'Booking',
           fields: [
             defineField({
               name: 'customerName',
               title: 'Name',
               type: 'string',
+            }),
+            defineField({
+              name: 'guests',
+              title: 'Number of people',
+              description: 'How many places this booking takes',
+              type: 'number',
+              initialValue: 1,
+              validation: (rule) => rule.required().integer().min(1),
             }),
             defineField({
               name: 'customerEmail',
@@ -102,7 +112,7 @@ export const courseSession = defineType({
             }),
             defineField({
               name: 'amount',
-              title: 'Amount Paid',
+              title: 'Price per person',
               type: 'number',
               readOnly: true,
             }),
@@ -167,11 +177,13 @@ export const courseSession = defineType({
               name: 'customerName',
               email: 'customerEmail',
               status: 'status',
+              guests: 'guests',
             },
-            prepare({ name, email, status }) {
+            prepare({ name, email, status, guests }) {
               const icon = status === 'confirmed' ? '✅' : status === 'cancelled' ? '❌' : '⏳';
+              const people = guests ?? 1;
               return {
-                title: `${icon} ${name ?? 'Unknown'}`,
+                title: `${icon} ${name ?? 'Unknown'} · ${people} ${people === 1 ? 'person' : 'people'}`,
                 subtitle: email ?? '—',
               };
             },
@@ -199,11 +211,11 @@ export const courseSession = defineType({
       attendees: 'attendees',
     },
     prepare({ courseTitle, date, startTime, endTime, attendees }) {
-      const confirmed = (attendees ?? []).filter((a: { status: string }) => a.status === 'confirmed').length;
-      const total = (attendees ?? []).length;
+      const confirmed = ((attendees ?? []) as { status?: string; guests?: number }[]).filter((a) => a.status === 'confirmed');
+      const people = confirmed.reduce((sum, a) => sum + (a.guests ?? 1), 0);
       return {
         title: `${courseTitle ?? 'Course'} — ${date ?? '?'}`,
-        subtitle: `${startTime} – ${endTime} · ${confirmed}/${total} confirmed`,
+        subtitle: `${startTime} – ${endTime} · ${people} ${people === 1 ? 'person' : 'people'} (${confirmed.length} ${confirmed.length === 1 ? 'booking' : 'bookings'})`,
       };
     },
   },

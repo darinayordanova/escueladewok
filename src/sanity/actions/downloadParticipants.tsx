@@ -1,5 +1,5 @@
 import { DownloadIcon } from '@sanity/icons';
-import { useDocumentOperation, useEditState } from 'sanity';
+import { useEditState } from 'sanity';
 
 interface Attendee {
   customerName?: string;
@@ -7,6 +7,7 @@ interface Attendee {
   customerPhone?: string;
   dietaryRestrictions?: string;
   status?: string;
+  guests?: number;
 }
 
 interface CourseSessionDoc {
@@ -28,15 +29,18 @@ export function DownloadParticipantsAction(props: { id: string; type: string }) 
       if (!doc) return;
 
       const confirmed = (doc.attendees ?? []).filter((a) => a.status === 'confirmed');
+      const people = confirmed.reduce((sum, a) => sum + (a.guests ?? 1), 0);
 
       const rows = [
         ['Course', doc.courseTitle ?? ''],
         ['Date', doc.date ?? ''],
         ['Time', `${doc.startTime ?? ''} – ${doc.endTime ?? ''}`],
+        ['People', String(people)],
         [],
-        ['Name', 'Email', 'Phone', 'Dietary restrictions'],
+        ['Name', 'People', 'Email', 'Phone', 'Dietary restrictions'],
         ...confirmed.map((a) => [
           a.customerName ?? '',
+          String(a.guests ?? 1),
           a.customerEmail ?? '',
           a.customerPhone ?? '',
           a.dietaryRestrictions ?? '',

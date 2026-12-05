@@ -1,3 +1,4 @@
+import { CONFIRMED_SEATS } from '@/lib/bookings/seats';
 import { coursePath } from '@/lib/courses/coursePath';
 import { expandOccurrences, toMadridISOString, withAvailability } from '@/lib/courses/timeslots';
 import { type NextClass, sendPostClassEmail } from '@/lib/email';
@@ -56,7 +57,7 @@ async function upcomingClasses() {
       `*[_type == "course"] { _id, title, slug, slugEs, duration, maxParticipants, "timeSlots": timeSlots[] { _key, startTime, "dates": dates[] | order(@) } }`,
     ),
     sanityWriteClient.fetch<{ courseSlug: string; date: string; startTime: string; confirmedCount: number }[]>(
-      `*[_type == "courseSession"] { courseSlug, date, startTime, "confirmedCount": count(attendees[status == "confirmed"]) }`,
+      `*[_type == "courseSession"] { courseSlug, date, startTime, "confirmedCount": ${CONFIRMED_SEATS} }`,
     ),
   ]);
   const bookingCounts = Object.fromEntries(counts.map((r) => [`${r.courseSlug}|${r.date}|${r.startTime}`, r.confirmedCount]));

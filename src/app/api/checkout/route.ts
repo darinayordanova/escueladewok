@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 
 import { NextResponse } from 'next/server';
 
+import { CONFIRMED_SEATS, seatsWhere } from '@/lib/bookings/seats';
 import { addMinutesToTime, isBookingOpen } from '@/lib/courses/timeslots';
 import { privateId } from '@/lib/sanity/privateId';
 import { sanityWriteClient } from '@/lib/sanity/writeClient';
@@ -59,8 +60,8 @@ export async function POST(request: Request) {
         recentPendingCount: number;
       } | null>(
         `*[_type == "courseSession" && courseSlug == $courseSlug && date == $date && startTime == $startTime][0] {
-          "confirmedCount": count(attendees[status == "confirmed"]),
-          "recentPendingCount": count(attendees[status == "pending" && bookedAt > $since])
+          "confirmedCount": ${CONFIRMED_SEATS},
+          "recentPendingCount": ${seatsWhere('status == "pending" && bookedAt > $since')}
         }`,
         { courseSlug: item.courseSlug, date: item.date, startTime: item.startTime, since: thirtyMinutesAgo },
       );
@@ -138,18 +139,20 @@ export async function POST(request: Request) {
     // Test-mode checkouts (cs_test_…) are never saved, so they can't clutter the live sessions
     if (!stripeSession.livemode) return NextResponse.json({ url: stripeSession.url });
 
-    // ── Create pending attendees in Sanity ────────────────────────────────────
+    // ── Create the pending booking in Sanity: one entry, however many guests ──
     for (const item of items) {
       const endTime = item.endTime || addMinutesToTime(item.startTime, item.duration);
-      const bookedAt = new Date().toISOString();
-      const attendees = Array.from({ length: item.quantity }, () => ({
-        _key: randomUUID(),
-        status: 'pending',
-        stripeSessionId: stripeSession.id,
-        amount: item.price,
-        currency: item.currency,
-        bookedAt,
-      }));
+      const attendees = [
+        {
+          _key: randomUUID(),
+          status: 'pending',
+          guests: item.quantity,
+          stripeSessionId: stripeSession.id,
+          amount: item.price, // per person
+          currency: item.currency,
+          bookedAt: new Date().toISOString(),
+        },
+      ];
 
       const existing = await sanityWriteClient.fetch<{ _id: string } | null>(
         `*[_type == "courseSession" && courseSlug == $courseSlug && date == $date && startTime == $startTime][0] { _id }`,

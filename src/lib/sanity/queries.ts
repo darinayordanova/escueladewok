@@ -1,5 +1,7 @@
 import { groq } from 'next-sanity';
 
+import { CONFIRMED_SEATS } from '@/lib/bookings/seats';
+
 export const homepageQuery = groq`
   *[_type == "homepage" && _id == "homepage"][0] {
     _id,
@@ -149,7 +151,7 @@ export const confirmedBookingsForCourseQuery = groq`
   *[_type == "courseSession" && courseSlug == $courseSlug] {
     date,
     startTime,
-    "confirmedCount": count(attendees[status == "confirmed"])
+    "confirmedCount": ${CONFIRMED_SEATS}
   }
 `;
 
@@ -162,7 +164,7 @@ export const allBookingCountsQuery = groq`
     courseSlug,
     date,
     startTime,
-    "confirmedCount": count(attendees[status == "confirmed"])
+    "confirmedCount": ${CONFIRMED_SEATS}
   }
 `;
 

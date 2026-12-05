@@ -2,8 +2,9 @@ import { visionTool } from '@sanity/vision';
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 
-import { schemaTypes } from './src/sanity/schemaTypes';
 import { DownloadParticipantsAction } from './src/sanity/actions/downloadParticipants';
+import { MoveBookingAction } from './src/sanity/actions/moveBooking';
+import { schemaTypes } from './src/sanity/schemaTypes';
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production';
@@ -59,7 +60,7 @@ export default defineConfig({
   document: {
     actions: (prev, { schemaType }) => {
       if (schemaType === 'courseSession') {
-        return [...prev, DownloadParticipantsAction];
+        return [...prev, MoveBookingAction, DownloadParticipantsAction];
       }
       return prev;
     },
