@@ -1,6 +1,8 @@
 import { revalidatePath } from 'next/cache';
 import { type NextRequest, NextResponse } from 'next/server';
 
+import { syncCalendar } from '@/lib/googleCalendar/sync';
+
 export async function POST(request: NextRequest) {
   const secret = request.headers.get('x-revalidate-secret');
 
@@ -26,6 +28,11 @@ export async function POST(request: NextRequest) {
 
   // Revalidate the root layout — this clears cached data for every page at once
   revalidatePath('/', 'layout');
+
+  // A course changed (dates added or removed, title, colour): update the bookings calendar
+  if (!type || type === 'course') {
+    await syncCalendar().catch((err) => console.error('[revalidate] calendar sync:', err instanceof Error ? err.message : err));
+  }
 
   console.log('[revalidate] Done');
   return NextResponse.json({ revalidated: true, type: type ?? 'all' });

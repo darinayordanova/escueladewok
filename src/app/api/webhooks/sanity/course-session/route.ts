@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { sendPendingMoveEmails } from '@/lib/bookings/moveEmails';
 import { cancelStalePreClassEmails, schedulePreClassEmails } from '@/lib/bookings/preClassEmails';
+import { syncCalendar } from '@/lib/googleCalendar/sync';
 
 /**
  * Sanity webhook: a course session was changed or deleted in the Studio.
@@ -44,5 +45,10 @@ export async function POST(request: Request) {
   // A booking moved in the Studio: tell the guest. Looks at every class, not just this one: the
   // booking lands in the other class of the move, which may be brand new (creating one doesn't fire this)
   const moved = await sendPendingMoveEmails();
-  return NextResponse.json({ cancelled, scheduled, moveEmails: moved });
+  // Bookings changed in the Studio (cancelled, guests edited, moved): update the calendar
+  const calendar = await syncCalendar().catch((err) => {
+    console.error('[calendar sync]', err instanceof Error ? err.message : err);
+    return { failed: 1 };
+  });
+  return NextResponse.json({ cancelled, scheduled, moveEmails: moved, calendar });
 }

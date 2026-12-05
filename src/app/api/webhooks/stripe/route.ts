@@ -9,6 +9,7 @@ import {
   sendVoucherOwnerNotificationEmail,
   sendVoucherRecipientEmail,
 } from '@/lib/email';
+import { syncCalendar } from '@/lib/googleCalendar/sync';
 import { generateVoucherPdf } from '@/lib/pdf/voucherPdf';
 import { privateId } from '@/lib/sanity/privateId';
 import { sanityWriteClient } from '@/lib/sanity/writeClient';
@@ -204,6 +205,8 @@ async function handleSessionCompleted(session: Stripe.Checkout.Session) {
       discountAmount: voucherUsed ? discountAmountCents / 100 : undefined,
       locale,
     }).catch((err) => console.error('Failed to send owner notification email:', err)),
+    // The new booking onto the bookings Google Calendar
+    syncCalendar().catch((err) => console.error('Failed to sync the calendar:', err instanceof Error ? err.message : err)),
   ]);
 }
 

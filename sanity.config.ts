@@ -4,6 +4,7 @@ import { structureTool } from 'sanity/structure';
 
 import { DownloadParticipantsAction } from './src/sanity/actions/downloadParticipants';
 import { MoveBookingAction } from './src/sanity/actions/moveBooking';
+import { syncCalendarAfter } from './src/sanity/actions/syncCalendarAfter';
 import { PastSessionStyles } from './src/sanity/components/SessionPreview';
 import { schemaTypes } from './src/sanity/schemaTypes';
 
@@ -78,6 +79,12 @@ export default defineConfig({
       if (schemaType === 'courseSession') {
         // First = the big button. MoveBookingAction steps aside while there are unpublished edits, so Publish is
         return [MoveBookingAction, ...prev, DownloadParticipantsAction];
+      }
+      if (schemaType === 'course') {
+        // Dates added or removed: update the bookings Google Calendar straight away
+        return prev.map((action) =>
+          ['publish', 'unpublish', 'delete'].includes(action.action ?? '') ? syncCalendarAfter(action) : action,
+        );
       }
       return prev;
     },

@@ -107,6 +107,29 @@ export const course = defineType({
       validation: (rule) => rule.required().min(1),
     }),
     defineField({
+      name: 'calendarColor',
+      title: 'Calendar colour',
+      description: 'The colour of this course\'s classes in the bookings Google Calendar',
+      type: 'string',
+      group: 'details',
+      // Google Calendar's own event colours (its colorId)
+      options: {
+        list: [
+          { title: '🟥 Tomato', value: '11' },
+          { title: '🩷 Flamingo', value: '4' },
+          { title: '🟧 Tangerine', value: '6' },
+          { title: '🟨 Banana', value: '5' },
+          { title: '🟩 Sage', value: '2' },
+          { title: '🌿 Basil', value: '10' },
+          { title: '🩵 Peacock', value: '7' },
+          { title: '🟦 Blueberry', value: '9' },
+          { title: '🪻 Lavender', value: '1' },
+          { title: '🟪 Grape', value: '3' },
+          { title: '⬛ Graphite', value: '8' },
+        ],
+      },
+    }),
+    defineField({
       name: 'cuisine',
       title: 'Cuisine',
       type: 'string',
