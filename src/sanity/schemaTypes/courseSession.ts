@@ -1,5 +1,7 @@
 import { defineField, defineType } from 'sanity';
 
+import { madridToday, sessionIcon } from '../components/SessionPreview';
+
 export const courseSession = defineType({
   name: 'courseSession',
   title: 'Course Session',
@@ -220,7 +222,15 @@ export const courseSession = defineType({
   ],
   orderings: [
     {
-      title: 'Date (soonest first)',
+      title: 'Date (latest first)',
+      name: 'dateLatest',
+      by: [
+        { field: 'date', direction: 'desc' },
+        { field: 'startTime', direction: 'desc' },
+      ],
+    },
+    {
+      title: 'Date (earliest first)',
       name: 'dateSoonest',
       by: [
         { field: 'date', direction: 'asc' },
@@ -230,19 +240,27 @@ export const courseSession = defineType({
   ],
   preview: {
     select: {
+      // Always the English name, whatever language the first booking was made in
+      courseEn: 'course.title.en',
       courseTitle: 'courseTitle',
       date: 'date',
       startTime: 'startTime',
       endTime: 'endTime',
       attendees: 'attendees',
     },
-    prepare({ courseTitle, date, startTime, endTime, attendees }) {
+    prepare({ courseEn, courseTitle, date, startTime, endTime, attendees }) {
       const confirmed = ((attendees ?? []) as { status?: string; guests?: number }[]).filter((a) => a.status === 'confirmed');
       const people = confirmed.reduce((sum, a) => sum + (a.guests ?? 1), 0);
-      return {
-        title: `${courseTitle ?? 'Course'} — ${date ?? '?'}`,
-        subtitle: `${startTime} – ${endTime} · ${people} ${people === 1 ? 'person' : 'people'} (${confirmed.length} ${confirmed.length === 1 ? 'booking' : 'bookings'})`,
-      };
+      const day = date
+        ? new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+        : '?';
+      const past = Boolean(date) && date < madridToday();
+      const title = courseEn || courseTitle || 'Course';
+      const subtitle =
+        `${past ? 'Past · ' : ''}${day} · ${startTime ?? ''}–${endTime ?? ''} · ` +
+        `${people} ${people === 1 ? 'person' : 'people'} (${confirmed.length} ${confirmed.length === 1 ? 'booking' : 'bookings'})`;
+      // The icon marks past classes; a Studio style rule (PastSessionStyles) greys out their whole row
+      return { title, subtitle, media: sessionIcon(past) };
     },
   },
 });

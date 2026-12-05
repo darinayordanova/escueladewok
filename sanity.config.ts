@@ -4,6 +4,7 @@ import { structureTool } from 'sanity/structure';
 
 import { DownloadParticipantsAction } from './src/sanity/actions/downloadParticipants';
 import { MoveBookingAction } from './src/sanity/actions/moveBooking';
+import { PastSessionStyles } from './src/sanity/components/SessionPreview';
 import { schemaTypes } from './src/sanity/schemaTypes';
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!;
@@ -50,13 +51,28 @@ export default defineConfig({
             S.listItem()
               .title('Course FAQ (defaults)')
               .child(S.document().schemaType('courseFaqDefaults').documentId('courseFaqDefaults')),
-            S.documentTypeListItem('courseSession').title('Bookings'),
+            S.listItem()
+              .id('courseSession') // keeps the address (and old links) /studio/structure/courseSession
+              .title('Bookings')
+              .schemaType('courseSession')
+              .child(
+                S.documentTypeList('courseSession')
+                  .title('Bookings')
+                  // Newest class date first, then start time (past classes are faded, see SessionPreview)
+                  .defaultOrdering([
+                    { field: 'date', direction: 'desc' },
+                    { field: 'startTime', direction: 'desc' },
+                  ]),
+              ),
             S.documentTypeListItem('subscriber').title('Subscribers'),
             S.documentTypeListItem('returnCode').title('Return codes (after-class QR)'),
           ]),
     }),
     visionTool({ defaultApiVersion: '2025-01-01' }),
   ],
+  studio: {
+    components: { layout: PastSessionStyles },
+  },
   document: {
     actions: (prev, { schemaType }) => {
       if (schemaType === 'courseSession') {
