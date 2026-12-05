@@ -789,3 +789,118 @@ export async function sendPostClassEmail(data: PostClassEmailData) {
   if (error) throw new Error(`Failed to send post-class email: ${error.message}`);
   return result;
 }
+
+// ─── Booking moved to another class (from the Studio) ─────────────────────────
+
+export interface BookingMovedEmailData {
+  to: string;
+  recipientName: string;
+  courseName: string;
+  /** "YYYY-MM-DD" */
+  courseDate: string;
+  timeRange: string;
+  /** People moved */
+  quantity: number;
+  /** The class they were booked on before */
+  from: { courseName: string; date: string; startTime: string };
+  /** People of the same booking who stay on the old class (a partial move) */
+  stayed: number;
+  locale: Locale;
+}
+
+const MOVED_TEXT: Record<Locale, {
+  subject: (course: string, date: string) => string;
+  preheader: string;
+  eyebrow: string;
+  heading: (name: string) => string;
+  intro: string;
+  course: string;
+  date: string;
+  time: string;
+  guests: string;
+  before: string;
+  stayed: (n: number, date: string) => string;
+  where: string;
+  directions: string;
+  wrong: string;
+  signOff: string;
+}> = {
+  en: {
+    subject: (course, date) => `Your booking has moved: ${course}, ${date}`,
+    preheader: 'The new date and time of your class at Wok Lab.',
+    eyebrow: 'Booking updated',
+    heading: (name) => (name ? `Your class has a new date, ${name}` : 'Your class has a new date'),
+    intro: "We've moved your booking. Here are the new details:",
+    course: 'Class',
+    date: 'New date',
+    time: 'Time',
+    guests: 'Guests',
+    before: 'Before',
+    stayed: (n, date) => `The other ${n === 1 ? 'place' : `${n} places`} on this booking ${n === 1 ? 'stays' : 'stay'} on ${date}, as before.`,
+    where: 'Where',
+    directions: 'Get directions',
+    wrong: "Something not right? Just reply to this email and we'll sort it out.",
+    signOff: 'See you in the kitchen,<br />The Wok Lab team',
+  },
+  es: {
+    subject: (course, date) => `Tu reserva ha cambiado: ${course}, ${date}`,
+    preheader: 'La nueva fecha y hora de tu clase en Wok Lab.',
+    eyebrow: 'Reserva actualizada',
+    heading: (name) => (name ? `Tu clase tiene nueva fecha, ${name}` : 'Tu clase tiene nueva fecha'),
+    intro: 'Hemos cambiado tu reserva. Estos son los nuevos datos:',
+    course: 'Clase',
+    date: 'Nueva fecha',
+    time: 'Hora',
+    guests: 'Personas',
+    before: 'Antes',
+    stayed: (n, date) => `${n === 1 ? 'La otra plaza' : `Las otras ${n} plazas`} de esta reserva ${n === 1 ? 'sigue' : 'siguen'} el ${date}, como antes.`,
+    where: 'Dónde',
+    directions: 'Cómo llegar',
+    wrong: '¿Algo no cuadra? Responde a este email y lo solucionamos.',
+    signOff: 'Nos vemos en la cocina,<br />El equipo de Wok Lab',
+  },
+};
+
+export function buildBookingMovedEmail(data: Omit<BookingMovedEmailData, 'to'>) {
+  const locale: Locale = data.locale === 'es' ? 'es' : 'en';
+  const t = MOVED_TEXT[locale];
+  const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+  const before = `${capitalise(longDate(data.from.date, locale))}, ${data.from.startTime}`;
+  const otherCourse = data.from.courseName !== data.courseName;
+
+  const body = [
+    eyebrow(t.eyebrow),
+    heading(t.heading(escapeHtml(firstName(data.recipientName)))),
+    paragraph(t.intro),
+    detailsTable([
+      [t.course, escapeHtml(data.courseName)],
+      [t.date, `<strong>${capitalise(longDate(data.courseDate, locale))}</strong>`],
+      [t.time, data.timeRange],
+      [t.guests, String(data.quantity)],
+      [t.before, otherCourse ? `${escapeHtml(data.from.courseName)}<br />${before}` : before],
+    ]),
+    data.stayed > 0 ? paragraph(t.stayed(data.stayed, longDate(data.from.date, locale))) : '',
+    subheading(t.where),
+    paragraph(`<strong>Wok Lab</strong><br />${STUDIO_LINE}`),
+    button(t.directions, DIRECTIONS_URL),
+    note(t.wrong),
+    signOff(t.signOff),
+  ].join('');
+
+  return {
+    subject: t.subject(data.courseName, longDate(data.courseDate, locale)),
+    html: emailLayout({ locale, preheader: t.preheader, body }),
+  };
+}
+
+export async function sendBookingMovedEmail(data: BookingMovedEmailData) {
+  const { data: result, error } = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: data.to,
+    replyTo: REPLY_TO,
+    ...buildBookingMovedEmail(data),
+  });
+
+  if (error) throw new Error(`Failed to send booking moved email: ${error.message}`);
+  return result;
+}

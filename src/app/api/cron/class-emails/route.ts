@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { sendPendingMoveEmails } from '@/lib/bookings/moveEmails';
 import { schedulePostClassEmails } from '@/lib/bookings/postClassEmails';
 import { cancelStalePreClassEmails, schedulePreClassEmails } from '@/lib/bookings/preClassEmails';
 
@@ -17,6 +18,10 @@ export async function GET(request: Request) {
   const { cancelled } = await cancelStalePreClassEmails();
   const pre = await schedulePreClassEmails();
   const post = await schedulePostClassEmails();
-  if (pre.failed || post.failed) console.error(`[cron/class-emails] failed: ${pre.failed} pre-class, ${post.failed} post-class`);
-  return NextResponse.json({ preClass: { cancelled, ...pre }, postClass: post });
+  // "Your booking has moved" emails the Sanity webhook didn't get to
+  const moved = await sendPendingMoveEmails();
+  if (pre.failed || post.failed || moved.failed) {
+    console.error(`[cron/class-emails] failed: ${pre.failed} pre-class, ${post.failed} post-class, ${moved.failed} booking moved`);
+  }
+  return NextResponse.json({ preClass: { cancelled, ...pre }, postClass: post, moveEmails: moved });
 }

@@ -60,7 +60,8 @@ export default defineConfig({
   document: {
     actions: (prev, { schemaType }) => {
       if (schemaType === 'courseSession') {
-        return [...prev, MoveBookingAction, DownloadParticipantsAction];
+        // First = the big button. MoveBookingAction steps aside while there are unpublished edits, so Publish is
+        return [MoveBookingAction, ...prev, DownloadParticipantsAction];
       }
       return prev;
     },

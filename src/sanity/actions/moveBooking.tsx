@@ -16,8 +16,18 @@ import type { Attendee, Course, CourseSession } from '@/types';
  * of people.
  */
 
-// Reminder bookkeeping belongs to the class it was made for
-const EMAIL_FIELDS = ['preClassEmailAt', 'preClassEmailFor', 'preClassEmailId', 'postClassEmailAt', 'postClassEmailId'] as const;
+// Email bookkeeping belongs to the class it was made for (and to an earlier move)
+const EMAIL_FIELDS = [
+  'preClassEmailAt',
+  'preClassEmailFor',
+  'preClassEmailId',
+  'postClassEmailAt',
+  'postClassEmailId',
+  'movedFrom',
+  'moveEmailPending',
+  'moveEmailAt',
+  'moveEmailId',
+] as const;
 
 type Booking = Attendee & Record<string, unknown>;
 type SessionRow = Pick<CourseSession, '_id' | 'courseSlug' | 'date' | 'startTime'> & { seats: number; hasDraft: boolean };
@@ -35,6 +45,9 @@ function fresh(booking: Booking, guests: number): Booking {
 export function MoveBookingAction(props: DocumentActionProps) {
   const [open, setOpen] = useState(false);
   const doc = (props.published ?? props.draft) as CourseSession | null;
+
+  // Unpublished edits: leave the main button to Publish (moving waits until they're published anyway)
+  if (props.draft && !open) return null;
 
   return {
     label: 'Move booking',
@@ -63,6 +76,7 @@ function MoveBookingForm({ sessionId, onDone }: { sessionId: string; onDone: () 
   const [bookingKey, setBookingKey] = useState('');
   const [people, setPeople] = useState(1);
   const [allCourses, setAllCourses] = useState(false);
+  const [notify, setNotify] = useState(true);
   const [target, setTarget] = useState(''); // "courseId|date|startTime"
   const [status, setStatus] = useState<'idle' | 'moving' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState('');
@@ -121,7 +135,21 @@ function MoveBookingForm({ sessionId, onDone }: { sessionId: string; onDone: () 
     setStatus('moving');
     try {
       const { o, existing } = chosen;
-      const moved = fresh(booking, people);
+      const willEmail = notify && Boolean(booking.customerEmail) && booking.status === 'confirmed';
+      const moved: Booking = {
+        ...fresh(booking, people),
+        // Where it came from: shown in the Studio, and used by the "your booking has moved" email
+        movedFrom: {
+          courseTitle: source.courseTitle,
+          courseSlug: source.courseSlug,
+          date: source.date,
+          startTime: source.startTime,
+          stayed: bookingGuests - people,
+          movedAt: new Date().toISOString(),
+        },
+        // The server sends the email (see sendPendingMoveEmails) and clears this
+        ...(willEmail ? { moveEmailPending: true } : {}),
+      };
       const tx = client.transaction();
 
       // Out of the old class: all of it, or leave the rest behind as a fresh entry
@@ -150,7 +178,10 @@ function MoveBookingForm({ sessionId, onDone }: { sessionId: string; onDone: () 
 
       await tx.commit();
       setStatus('done');
-      setMessage(`Moved ${peopleText(people)} to ${o.course.title.en}, ${label(o.date)} at ${o.startTime}.`);
+      setMessage(
+        `Moved ${peopleText(people)} to ${o.course.title.en}, ${label(o.date)} at ${o.startTime}.` +
+          (willEmail ? ` ${booking.customerEmail} will get an email with the new date in a moment.` : ''),
+      );
     } catch (err) {
       setStatus('error');
       const text = err instanceof Error ? err.message : String(err);
@@ -170,8 +201,8 @@ function MoveBookingForm({ sessionId, onDone }: { sessionId: string; onDone: () 
       <div style={styles.stack}>
         <p style={styles.success}>✅ {message}</p>
         <p style={styles.muted}>
-          The reminder email follows the booking to its new class. The guest is not told about the change: let them
-          know yourself.
+          The reminder email follows the booking to its new class.
+          {!notify && ' The guest was not emailed about the change: let them know yourself.'}
         </p>
         <div>
           <button type="button" style={styles.primary} onClick={onDone}>
@@ -256,6 +287,17 @@ function MoveBookingForm({ sessionId, onDone }: { sessionId: string; onDone: () 
         />
         <span>Show other courses too</span>
       </label>
+
+      {booking?.customerEmail && booking.status === 'confirmed' ? (
+        <label style={styles.checkbox}>
+          <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+          <span>
+            Email {booking.customerName?.split(' ')[0] || 'the guest'} the new date ({booking.customerEmail})
+          </span>
+        </label>
+      ) : (
+        booking && <p style={styles.muted}>No email is sent: this booking isn&apos;t confirmed or has no email address.</p>
+      )}
 
       {overCapacity && chosen && (
         <p style={styles.warning}>

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { sendPendingMoveEmails } from '@/lib/bookings/moveEmails';
 import { cancelStalePreClassEmails, schedulePreClassEmails } from '@/lib/bookings/preClassEmails';
 
 /**
@@ -40,5 +41,8 @@ export async function POST(request: Request) {
 
   const { cancelled } = await cancelStalePreClassEmails({ sessionId: body.id, removedEmailIds });
   const { scheduled } = body.after ? await schedulePreClassEmails() : { scheduled: 0 };
-  return NextResponse.json({ cancelled, scheduled });
+  // A booking moved in the Studio: tell the guest. Looks at every class, not just this one: the
+  // booking lands in the other class of the move, which may be brand new (creating one doesn't fire this)
+  const moved = await sendPendingMoveEmails();
+  return NextResponse.json({ cancelled, scheduled, moveEmails: moved });
 }
