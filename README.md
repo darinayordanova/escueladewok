@@ -81,8 +81,7 @@ src/
 │   │   ├── webhooks/stripe/    # Payment confirmation → Sanity + email
 │   │   ├── contact/            # Contact form handler
 │   │   ├── corporate-enquiry/
-│   │   ├── waitlist/
-│   │   └── send-confirmation/
+│   │   └── waitlist/
 │   └── studio/                 # Embedded Sanity Studio
 ├── components/
 │   ├── layout/                 # Header, Footer, MobileMenu, ScrollToTop

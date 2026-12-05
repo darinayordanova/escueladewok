@@ -3,6 +3,7 @@ import { Resend } from 'resend';
 import { formatPrice } from '@/lib/format';
 import type { ConfirmationEmailData, Locale } from '@/types';
 
+import { calendarLinks, type ClassEvent, icsAttachment } from './calendar';
 import {
   button,
   codeBox,
@@ -29,6 +30,15 @@ const OWNER_EMAIL = process.env.OWNER_EMAIL ?? 'info@woklab.es';
 const REPLY_TO = OWNER_EMAIL;
 
 const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? '';
+
+/** A booked class, for the "add to calendar" links and invite */
+const classEvent = (item: { courseName: string; courseDate: string; timeRange: string; quantity: number }, locale: Locale): ClassEvent => ({
+  courseName: item.courseName,
+  date: item.courseDate,
+  timeRange: item.timeRange,
+  guests: item.quantity,
+  locale,
+});
 const money = (amount: number, currency: string, locale: Locale) => formatPrice(amount, currency.toUpperCase(), locale === 'es' ? 'es-ES' : 'en-GB');
 
 /** "2026-12-04" → "Friday, 4 December 2026" / "viernes, 4 de diciembre de 2026" */
@@ -479,15 +489,18 @@ export function buildConfirmationEmail(data: Omit<ConfirmationEmailData, 'to'>) 
     eyebrow(t.eyebrow),
     heading(t.heading(escapeHtml(firstName(data.recipientName)))),
     paragraph(t.intro),
-    ...data.items.map((item) =>
-      detailsTable(
-        [
-          [t.date, capitalise(longDate(item.courseDate, locale))],
-          [t.time, item.timeRange],
-          [t.guests, String(item.quantity)],
-        ],
-        escapeHtml(item.courseName),
-      ),
+    ...data.items.map(
+      (item, i) =>
+        detailsTable(
+          [
+            [t.date, capitalise(longDate(item.courseDate, locale))],
+            [t.time, item.timeRange],
+            [t.guests, String(item.quantity)],
+          ],
+          escapeHtml(item.courseName),
+        ) +
+        // The note about the attached invite once, under the last class
+        calendarLinks(classEvent(item, locale), { withNote: i === data.items.length - 1 }),
     ),
     subheading(t.where),
     paragraph(`<strong>Wok Lab</strong><br />${STUDIO_LINE}`),
@@ -505,10 +518,12 @@ export function buildConfirmationEmail(data: Omit<ConfirmationEmailData, 'to'>) 
 }
 
 export async function sendConfirmationEmail(data: ConfirmationEmailData) {
+  const locale: Locale = data.locale === 'es' ? 'es' : 'en';
   const { data: result, error } = await resend.emails.send({
     from: FROM_EMAIL,
     to: data.to,
     replyTo: REPLY_TO,
+    attachments: [icsAttachment(data.items.map((item) => classEvent(item, locale)))],
     ...buildConfirmationEmail(data),
   });
 
@@ -820,6 +835,7 @@ const MOVED_TEXT: Record<Locale, {
   guests: string;
   before: string;
   stayed: (n: number, date: string) => string;
+  oldDate: string;
   where: string;
   directions: string;
   wrong: string;
@@ -837,9 +853,10 @@ const MOVED_TEXT: Record<Locale, {
     guests: 'Guests',
     before: 'Before',
     stayed: (n, date) => `The other ${n === 1 ? 'place' : `${n} places`} on this booking ${n === 1 ? 'stays' : 'stay'} on ${date}, as before.`,
+    oldDate: 'Already had the old date in your calendar? Remember to delete it.',
     where: 'Where',
     directions: 'Get directions',
-    wrong: "Something not right? Just reply to this email and we'll sort it out.",
+    wrong:"Something not right? Just reply to this email and we'll sort it out.",
     signOff: 'See you in the kitchen,<br />The Wok Lab team',
   },
   es: {
@@ -854,9 +871,10 @@ const MOVED_TEXT: Record<Locale, {
     guests: 'Personas',
     before: 'Antes',
     stayed: (n, date) => `${n === 1 ? 'La otra plaza' : `Las otras ${n} plazas`} de esta reserva ${n === 1 ? 'sigue' : 'siguen'} el ${date}, como antes.`,
+    oldDate: '¿Tenías la fecha anterior en tu calendario? Acuérdate de borrarla.',
     where: 'Dónde',
     directions: 'Cómo llegar',
-    wrong: '¿Algo no cuadra? Responde a este email y lo solucionamos.',
+    wrong:'¿Algo no cuadra? Responde a este email y lo solucionamos.',
     signOff: 'Nos vemos en la cocina,<br />El equipo de Wok Lab',
   },
 };
@@ -880,6 +898,9 @@ export function buildBookingMovedEmail(data: Omit<BookingMovedEmailData, 'to'>) 
       [t.before, otherCourse ? `${escapeHtml(data.from.courseName)}<br />${before}` : before],
     ]),
     data.stayed > 0 ? paragraph(t.stayed(data.stayed, longDate(data.from.date, locale))) : '',
+    calendarLinks(classEvent(data, locale)),
+    // An invite can't take the old date out of their calendar for them
+    note(t.oldDate),
     subheading(t.where),
     paragraph(`<strong>Wok Lab</strong><br />${STUDIO_LINE}`),
     button(t.directions, DIRECTIONS_URL),
@@ -898,6 +919,7 @@ export async function sendBookingMovedEmail(data: BookingMovedEmailData) {
     from: FROM_EMAIL,
     to: data.to,
     replyTo: REPLY_TO,
+    attachments: [icsAttachment([classEvent(data, data.locale === 'es' ? 'es' : 'en')])],
     ...buildBookingMovedEmail(data),
   });
 

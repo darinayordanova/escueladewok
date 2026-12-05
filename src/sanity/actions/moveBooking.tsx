@@ -177,10 +177,25 @@ function MoveBookingForm({ sessionId, onDone }: { sessionId: string; onDone: () 
       }
 
       await tx.commit();
+      const done = `Moved ${peopleText(people)} to ${o.course.title.en}, ${label(o.date)} at ${o.startTime}.`;
+      if (!willEmail) {
+        setStatus('done');
+        setMessage(done);
+        return;
+      }
+
+      // Send the "your booking has moved" email now (the Studio runs on the site, so this is same-origin)
+      setMessage(`${done} Sending the email…`);
+      const emailed = await fetch('/api/bookings/move-emails', { method: 'POST' })
+        .then((r) => r.json() as Promise<{ sent: number; failed: number }>)
+        .catch(() => ({ sent: 0, failed: 1 }));
       setStatus('done');
       setMessage(
-        `Moved ${peopleText(people)} to ${o.course.title.en}, ${label(o.date)} at ${o.startTime}.` +
-          (willEmail ? ` ${booking.customerEmail} will get an email with the new date in a moment.` : ''),
+        emailed.sent > 0
+          ? `${done} ✉️ Email sent to ${booking.customerEmail}.`
+          : emailed.failed > 0
+            ? `${done} ⚠️ The email could not be sent just now: it will be retried automatically (at the latest with tomorrow's daily emails).`
+            : `${done} ✉️ The email to ${booking.customerEmail} is on its way.`, // already picked up by the webhook
       );
     } catch (err) {
       setStatus('error');
