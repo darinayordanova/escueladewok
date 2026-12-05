@@ -47,10 +47,12 @@ interface ChristmasLandingProps {
   locale: Locale;
   /** Choices carried in the URL: the amount picked from the envelope, a send date. */
   initial: { voucherKey?: VoucherKey; sendDate?: string };
+  /** Phones and Instagram: no scroll-driven envelope, the price cards show straight away. */
+  skipIntro?: boolean;
 }
 
 /** Christmas gift-voucher page: the offer, both formats, and the voucher builder itself. */
-export default async function ChristmasLanding({ courses, locale, initial }: ChristmasLandingProps) {
+export default async function ChristmasLanding({ courses, locale, initial, skipIntro = false }: ChristmasLandingProps) {
   const t = await getTranslations({ locale, namespace: 'christmas' });
   const dates = christmasDates();
   const price = (value: number) => formatPrice(value, 'EUR', locale);
@@ -114,6 +116,7 @@ export default async function ChristmasLanding({ courses, locale, initial }: Chr
 
       {/* ─── Envelope: the four vouchers ──────────────────────────────────── */}
       <EnvelopeScene
+        settled={skipIntro}
         scrollPrompt={t('scene.prompt')}
         eyebrow={t('scene.eyebrow')}
         title={t('scene.title')}

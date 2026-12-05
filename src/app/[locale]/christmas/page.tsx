@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 
 import ChristmasLanding from '@/components/sections/ChristmasLanding/ChristmasLanding';
@@ -9,6 +10,9 @@ import { isVoucherKey, sendDateFromLink } from '@/lib/vouchers';
 import type { Course, Locale } from '@/types';
 
 // Christmas gift vouchers — linked from the homepage in season and shared in ads (served at /es/navidad in Spanish: see src/i18n/localizedPaths.ts)
+
+/** Mobile browsers, and Instagram's in-app browser on any device. */
+const SKIP_INTRO_AGENTS = /Instagram|Mobi|Android|iPhone|iPod/i;
 
 interface ChristmasPageProps {
   params: Promise<{ locale: string }>;
@@ -33,10 +37,13 @@ export async function generateMetadata({ params }: ChristmasPageProps): Promise<
 export default async function ChristmasPage({ params, searchParams }: ChristmasPageProps) {
   const { locale } = await params;
   const { amount, send } = await searchParams;
-  const courses = await sanityClient.fetch<Course[]>(allCoursesQuery).catch(() => []);
+  const [courses, requestHeaders] = await Promise.all([sanityClient.fetch<Course[]>(allCoursesQuery).catch(() => []), headers()]);
   const initial = {
     voucherKey: isVoucherKey(amount) ? amount : undefined,
     sendDate: sendDateFromLink(send),
   };
-  return <ChristmasLanding courses={courses} locale={locale as Locale} initial={initial} />;
+  // Phones and Instagram's in-app browser (where the ads land) skip the scroll-driven envelope:
+  // the price cards show straight under the hero
+  const skipIntro = SKIP_INTRO_AGENTS.test(requestHeaders.get('user-agent') ?? '');
+  return <ChristmasLanding courses={courses} locale={locale as Locale} initial={initial} skipIntro={skipIntro} />;
 }

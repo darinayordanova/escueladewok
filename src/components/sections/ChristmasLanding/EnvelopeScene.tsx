@@ -20,6 +20,8 @@ export interface SceneCard {
 }
 
 interface EnvelopeSceneProps {
+  /** Skip the scroll-driven opening: the cards are already out, laid out in a grid (phones, Instagram). */
+  settled?: boolean;
   cards: SceneCard[];
   scrollPrompt: string;
   eyebrow: string;
@@ -70,7 +72,7 @@ const through = (a: number, b: number, c: number, t: number) => {
 };
 
 /** Pinned scroll scene: a red envelope opens and the four voucher cards come out of it. */
-export default function EnvelopeScene({ cards, scrollPrompt, eyebrow, title, sub, hint }: EnvelopeSceneProps) {
+export default function EnvelopeScene({ settled = false, cards, scrollPrompt, eyebrow, title, sub, hint }: EnvelopeSceneProps) {
   const sceneRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -182,7 +184,37 @@ export default function EnvelopeScene({ cards, scrollPrompt, eyebrow, title, sub
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
     };
-  }, []);
+  }, [settled]);
+
+  const stars = STARS.map(([left, top, size, delay], i) => (
+    <Star
+      key={i}
+      className={styles.star}
+      style={{ left: `${left}%`, top: `${top}%`, width: size, '--delay': `${delay}s` } as CSSProperties}
+    />
+  ));
+  const cardLink = (card: SceneCard, className: string) => (
+    <Link key={card.voucherKey} href={card.href} className={className} data-part="card" aria-label={card.label}
+      data-track="voucher_select" data-track-amount={card.amount} data-track-source="envelope"
+    >
+      <PriceCard voucherKey={card.voucherKey} amount={card.amount} theme={card.theme} copy={card.copy} />
+    </Link>
+  );
+
+  // No script needed: plain layout, visible from the first paint
+  if (settled) {
+    return (
+      <section className={styles.settled} aria-labelledby="christmas-cards-title">
+        {stars}
+        <div className={styles.settledHeading}>
+          <p className={styles.eyebrow}>{eyebrow}</p>
+          <h2 id="christmas-cards-title" className={styles.title}>{title}</h2>
+          <p className={styles.sub}>{sub}</p>
+        </div>
+        <div className={styles.grid}>{cards.map((card) => cardLink(card, styles.gridCard))}</div>
+      </section>
+    );
+  }
 
   return (
     <section ref={sceneRef} className={styles.scene} aria-labelledby="christmas-cards-title">
@@ -195,25 +227,13 @@ export default function EnvelopeScene({ cards, scrollPrompt, eyebrow, title, sub
             <p className={styles.sub}>{sub}</p>
           </div>
 
-          {STARS.map(([left, top, size, delay], i) => (
-            <Star
-              key={i}
-              className={styles.star}
-              style={{ left: `${left}%`, top: `${top}%`, width: size, '--delay': `${delay}s` } as CSSProperties}
-            />
-          ))}
+          {stars}
 
           <div className={styles.back} data-part="back" />
           <div className={styles.front} data-part="front"><EnvelopePocket className={styles.fill} /></div>
           <div className={styles.flap} data-part="flap" data-side="outside"><EnvelopeFlap className={styles.fill} /></div>
 
-          {cards.map((card) => (
-            <Link key={card.voucherKey} href={card.href} className={styles.card} data-part="card" aria-label={card.label}
-              data-track="voucher_select" data-track-amount={card.amount} data-track-source="envelope"
-            >
-              <PriceCard voucherKey={card.voucherKey} amount={card.amount} theme={card.theme} copy={card.copy} />
-            </Link>
-          ))}
+          {cards.map((card) => cardLink(card, styles.card))}
 
           <p className={styles.cue} data-part="cue" aria-hidden="true">
             {hint}
