@@ -27,6 +27,10 @@
   }
 }
 
+.controlError {
+  @include control-error;
+}
+
 .icon {
   @include control-icon;
 }

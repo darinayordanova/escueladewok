@@ -8,6 +8,7 @@
     "courses": "Cursos",
     "calendar": "Calendario",
     "corporate": "Eventos Corporativos",
+    "atHome": "Chef a Domicilio",
     "vouchers": "Tarjetas Regalo",
     "about": "Nosotros",
     "contact": "Contacto",
@@ -326,6 +327,13 @@
       "page": "Página {page}",
       "decrease": "Disminuir",
       "increase": "Aumentar"
+    },
+    "formSteps": {
+      "label": "Pasos del formulario",
+      "stepOf": "Paso {current} de {total}",
+      "completed": "completado",
+      "back": "Atrás",
+      "next": "Siguiente"
     }
   },
   "cta": {
@@ -1023,6 +1031,7 @@
           "details": "Detalles",
           "you": "Tus datos"
         },
+        "detailsHint": "Todo opcional. Rellena lo que sepas o pasa al último paso.",
         "language": "Idioma de la clase",
         "languages": {
           "en": "Inglés",
@@ -1085,6 +1094,294 @@
       },
       "eyebrow": "Eventos de empresa",
       "accent": "respuestas."
+    }
+  },
+  "atHomePage": {
+    "meta": {
+      "title": "Clase de cocina a domicilio en Madrid para cumpleaños y fiestas",
+      "description": "Un chef privado lleva una clase de cocina asiática a tu casa en Madrid: un plan original para un cumpleaños, una despedida o una cena con amigos. Ingredientes y limpieza incluidos, desde {price}.",
+      "alternateNames": "Chef a domicilio en Madrid | Clase de cocina para cumpleaños | Despedida de soltera con clase de cocina | Taller de cocina en casa",
+      "serviceType": "Clase de cocina privada a domicilio"
+    },
+    "hero": {
+      "titleYours": "Tu cocina.",
+      "titleOurs": "Nuestro chef.",
+      "sub": "Una clase privada de cocina asiática en tu casa en Madrid, para un cumpleaños, una despedida o una cena con amigos. Llevamos los ingredientes, el wok y las recetas. Tú y tus invitados cocináis y luego os sentáis a comer lo que habéis hecho.",
+      "book": "Reserva tu clase",
+      "how": "Cómo es la velada",
+      "facts": {
+        "duration": "Unas 3 horas",
+        "language": "En español o en inglés"
+      },
+      "photoAlt": "Un chef cortando pepino junto a un wok sobre un fogón portátil"
+    },
+    "bag": {
+      "eyebrow": "Lo que trae cada uno",
+      "title": "Nosotros llevamos la cocina. <mark>Tú pones la mesa.</mark>",
+      "ours": {
+        "title": "En la bolsa del chef",
+        "items": {
+          "ingredients": {
+            "name": "Todos los ingredientes",
+            "text": "Medidos para tu menú, de las salsas a las hierbas."
+          },
+          "kit": {
+            "name": "Woks, fogones y cuchillos",
+            "text": "Llevamos fogones portátiles, así que vale cualquier cocina."
+          },
+          "recipes": {
+            "name": "Fichas de recetas",
+            "text": "Para que te las quedes y lo vuelvas a cocinar."
+          },
+          "aprons": {
+            "name": "Delantales para todos",
+            "text": "Para usar durante la velada."
+          },
+          "cleanUp": {
+            "name": "La limpieza",
+            "text": "Fregamos y dejamos tu cocina como la encontramos."
+          }
+        }
+      },
+      "yours": {
+        "title": "En la tuya",
+        "items": {
+          "table": "Una mesa para cenar",
+          "guests": "Invitados con hambre",
+          "drinks": "Bebidas, si te apetece"
+        },
+        "foot": "No hace falta ningún equipo especial. Basta con una encimera y un fregadero."
+      },
+      "photoAlt": "Un wok con verduras salteándose a fuego vivo"
+    },
+    "evening": {
+      "eyebrow": "La velada",
+      "title": "Tres horas, de los fogones a la cena",
+      "lead": "Tú eliges el día y la hora. El chef se ocupa de todo lo demás.",
+      "photoAlt": "Amigos alrededor de una mesa cerrando dumplings, con cuencos de relleno y salsa",
+      "steps": {
+        "arrive": {
+          "time": "30 min antes",
+          "title": "El chef llega y lo prepara todo",
+          "text": "Puestos, ingredientes y woks listos antes de que llegue tu primer invitado."
+        },
+        "cook": {
+          "time": "Las 2 primeras horas",
+          "title": "Todos cocinan",
+          "text": "Cerrar, cortar, saltear en el wok. El chef enseña cada paso y ayuda a cada par de manos."
+        },
+        "eat": {
+          "time": "La última hora",
+          "title": "A la mesa",
+          "text": "La cena son los platos que acabáis de preparar, servidos en tu propia mesa."
+        },
+        "leave": {
+          "time": "Después de cenar",
+          "title": "Recogemos y nos vamos",
+          "text": "La cocina queda fregada y limpia. Solo quedan las sobras."
+        }
+      },
+      "book": "Reserva tu velada"
+    },
+    "menus": {
+      "eyebrow": "Los menús",
+      "title": "Elige tu <mark>menú.</mark>",
+      "lead": "Cuatro platos cada uno, que cocináis y coméis juntos. ¿Quieres aprender otra cosa? Dínoslo en el formulario y lo cambiamos por uno de los platos.",
+      "courses": {
+        "starter": "Entrante",
+        "main": "Principal, con las manos",
+        "second": "Segundo principal",
+        "dessert": "Postre"
+      },
+      "book": "Reservar este menú",
+      "items": {
+        "dumplings": {
+          "name": "Noche de Dumplings",
+          "tag": "Nuestro clásico",
+          "starter": "Ensalada de pepino machacado",
+          "main": "Jiaozi de cerdo y col, y de verduras",
+          "second": "Fideos salteados",
+          "dessert": "Mochi de boba con azúcar moreno"
+        },
+        "sushi": {
+          "name": "Sushi y Rolls",
+          "tag": "El que menos fuego pide",
+          "starter": "Rollitos vietnamitas de verano",
+          "main": "Maki y temaki",
+          "second": "Sopa de miso",
+          "dessert": "Mochi de mango"
+        },
+        "korean": {
+          "name": "Noche Coreana",
+          "tag": "Con un toque picante",
+          "starter": "Pepino rápido estilo kimchi",
+          "main": "Kimbap",
+          "second": "Tteokbokki rosé",
+          "dessert": "Mochi de boba con azúcar moreno"
+        }
+      }
+    },
+    "occasions": {
+      "eyebrow": "Para celebrar",
+      "title": "La fiesta es <mark>cocinar.</mark>",
+      "lead": "¿Buscas un plan para la próxima celebración? Todos se ponen manos a la obra y la cena es lo que habéis cocinado juntos.",
+      "items": {
+        "birthday": {
+          "name": "Cumpleaños",
+          "text": "Una actividad de cumpleaños en la que participa toda la mesa, con la cena al final. Sin reservar restaurante y sin que nadie se quede solo en la cocina."
+        },
+        "hen": {
+          "name": "Despedidas de soltera y soltero",
+          "text": "Dumplings y sushi antes de salir de fiesta. Vosotros ponéis las bebidas y nosotros el resto."
+        },
+        "friends": {
+          "name": "Cena con amigos",
+          "text": "Organiza una cena sin cocinar tú para todos: la cocináis entre todos."
+        },
+        "family": {
+          "name": "Reuniones familiares",
+          "text": "Niños, padres y abuelos en la misma mesa, con una tarea para cada edad."
+        },
+        "date": {
+          "name": "Cita en pareja",
+          "text": "Vosotros dos y un chef. El precio mínimo ya cubre a dos personas."
+        }
+      },
+      "book": "Resérvalo para tu ocasión"
+    },
+    "booking": {
+      "eyebrow": "Reserva una clase",
+      "title": "Elige una noche. <mark>Nosotros llevamos la cena.</mark>",
+      "lead": "Envíanos tus días preferidos y cuántos sois. No pagas nada hasta que confirmemos.",
+      "next": {
+        "send": "Envía la solicitud, sin pagar nada",
+        "confirm": "Te confirmamos. Una señal del 50% reserva tu fecha",
+        "cook": "El otro 50% se paga 24 horas antes. Y llevamos el wok"
+      },
+      "form": {
+        "groups": {
+          "event": "El evento",
+          "table": "En la mesa",
+          "you": "Tus datos y tu precio"
+        },
+        "sections": {
+          "diets": "Dietas y alergias",
+          "kitchen": "Tu cocina",
+          "details": "Tus datos",
+          "price": "Tu precio"
+        },
+        "tableHint": "Todo opcional. Ayuda al chef a prepararlo y puedes saltártelo.",
+        "date": "Fecha(s) preferida(s)",
+        "datePick": "Elige días",
+        "datesChosen": "{count, plural, one {# día elegido} other {# días elegidos}}",
+        "limited": "Disponibilidad limitada",
+        "datesDone": "Listo",
+        "removeDate": "Quitar {date}",
+        "menu": "Menú",
+        "swap": "¿Algo más que quieras aprender?",
+        "swapHint": "Opcional. Lo cambiamos por uno de los platos.",
+        "swapPlaceholder": "Por ejemplo: bao, pad thai",
+        "guests": "Invitados",
+        "fewer": "Un invitado menos",
+        "more": "Un invitado más",
+        "peoplePrice": "{count, plural, one {# persona} other {# personas}} · {price}",
+        "postcode": "Código postal",
+        "postcodeHint": "Donde será la clase. La dirección completa te la pedimos después.",
+        "coverage": {
+          "inside": "Dentro de la M-40: vamos a tu casa.",
+          "confirm": "Parece que está fuera de la M-40. Envía tu solicitud igualmente: te confirmamos si podemos ir antes de reservar nada."
+        },
+        "photos": {
+          "label": "Fotos de tu cocina",
+          "hint": "Hasta {max}: la encimera, los fuegos y donde vais a cenar, para que el chef sepa qué llevar.",
+          "add": "Añadir fotos",
+          "addMore": "Añadir más",
+          "adding": "Añadiendo…",
+          "thumbAlt": "Foto de la cocina {number}",
+          "remove": "Quitar la foto {number}",
+          "tooMany": "Solo caben {max} fotos. Hemos guardado las primeras.",
+          "unreadable": "No hemos podido leer una de las fotos. Prueba con un JPG o PNG."
+        },
+        "estimate": {
+          "base": "Clase hasta {count} invitados",
+          "extra": "{count, plural, one {# invitado extra} other {# invitados extra}} × {price}",
+          "total": "Total",
+          "note": "Para todo el grupo, con ingredientes y limpieza incluidos. No pagas nada ahora: una señal del 50% cuando confirmemos tu fecha y el resto 24 horas antes."
+        },
+        "diets": "Dietas en la mesa",
+        "dietOptions": {
+          "vegetarian": "Vegetariana",
+          "vegan": "Vegana",
+          "glutenFree": "Sin gluten",
+          "dairyFree": "Sin lácteos",
+          "nutAllergy": "Alergia a frutos secos",
+          "shellfishAllergy": "Alergia al marisco",
+          "halal": "Halal",
+          "noPork": "Sin cerdo"
+        },
+        "notes": "Otras notas",
+        "notesHint": "Una alergia grave, un 4.º sin ascensor, un cumpleaños…",
+        "name": "Nombre completo",
+        "email": "Email",
+        "phone": "Teléfono",
+        "privacy": "Acepto la <link>política de privacidad</link> y que Wok Lab me contacte sobre esta solicitud.",
+        "submit": "Enviar solicitud de reserva",
+        "submitShort": "Enviar solicitud",
+        "sending": "Enviando",
+        "invalid": "{count, plural, one {Revisa un campo.} other {Revisa # campos.}}",
+        "failed": "No hemos podido enviar tu solicitud. Vuelve a intentarlo o escríbenos a {email}.",
+        "errors": {
+          "dates": "Elige al menos un día",
+          "postcode": "Escribe un código postal de 5 cifras",
+          "name": "Escribe tu nombre",
+          "email": "Escribe un email con @",
+          "phone": "Escribe un número de teléfono",
+          "privacy": "Marca la casilla para aceptar la política de privacidad"
+        },
+        "required": "* Obligatorio. No pagas nada hasta que confirmemos.",
+        "sentTitle": "Hemos recibido tu solicitud.",
+        "sentText": "Te escribimos a {email} para confirmar la fecha y el precio.",
+        "again": "Enviar otra solicitud"
+      }
+    },
+    "faq": {
+      "eyebrow": "Chef a domicilio",
+      "title": "Preguntas y",
+      "accent": "respuestas.",
+      "items": {
+        "price": {
+          "q": "¿Cuánto cuesta?",
+          "a": "{base} hasta {baseGuests} invitados, más {extra} por cada invitado adicional. El formulario de reserva calcula tu precio mientras lo rellenas."
+        },
+        "payment": {
+          "q": "¿Cómo se paga?",
+          "a": "No pagas nada al enviar la solicitud. Cuando confirmamos tu fecha, una señal del 50% la reserva. El otro 50% se paga 24 horas antes de la clase."
+        },
+        "birthday": {
+          "q": "¿Es buen plan para un cumpleaños?",
+          "a": "Sí. Es un plan en el que participan todos: cocináis juntos y luego os sentáis a comer lo que habéis hecho. Cuéntanos en las notas de quién es el cumpleaños y lo preparamos pensando en ello."
+        },
+        "kitchen": {
+          "q": "¿Qué necesita mi cocina?",
+          "a": "Una encimera, un fregadero y un enchufe. Llevamos fogones portátiles, así que funciona con cualquier cocina, o sin ella. Si quieres, añade unas fotos de tu cocina al reservar para que el chef sepa qué esperar."
+        },
+        "where": {
+          "q": "¿A dónde vais?",
+          "a": "A cualquier punto dentro de la M-40. Si estás más lejos, envía tu solicitud igualmente: el formulario comprueba tu código postal y te confirmamos si podemos ir antes de reservar nada."
+        },
+        "diets": {
+          "q": "¿Os adaptáis a alergias y dietas?",
+          "a": "Sí. Marca las dietas en el formulario y describe las alergias, y planificamos un menú que puedan comer todos."
+        },
+        "size": {
+          "q": "¿Cuántos invitados pueden participar?",
+          "a": "Cualquier tamaño, desde 1 persona. Si sois un grupo grande, indícalo en las notas para que planifiquemos la velada."
+        },
+        "experience": {
+          "q": "¿Hace falta saber cocinar?",
+          "a": "No. El chef guía cada paso, desde el primer corte hasta el plato."
+        }
+      }
     }
   },
   "faqPage": {

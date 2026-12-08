@@ -85,7 +85,7 @@ export default async function Footer() {
           </address>
         </div>
 
-        {/* ── Pages + legal, stacked in one column ───────────────────────── */}
+        {/* ── Pages ─────────────────────────────────────────────────────── */}
         <div className={styles.navs}>
           <nav aria-label={tA11y('footerPages')}>
             <p className={styles.colHeading}>{t('pages')}</p>
@@ -96,6 +96,7 @@ export default async function Footer() {
                   ['/courses', tNav('courses')],
                   ['/calendar', tNav('calendar')],
                   ['/corporate', tNav('corporate')],
+                  ['/at-home', tNav('atHome')],
                   ['/about', tNav('about')],
                   ['/faq', tNav('faq')],
                   ['/contact', tNav('contact')],
@@ -109,11 +110,27 @@ export default async function Footer() {
               ))}
             </ul>
           </nav>
+        </div>
 
-          {/* ── Legal nav ─────────────────────────────────────────────────── */}
-          <nav aria-label={tA11y('footerLegal')}>
-            <p className={styles.colHeading}>{t('legal')}</p>
-            <ul className={styles.linkList}>
+        {/* ── Newsletter, with the legal links in one row under it ─────────── */}
+        <div className={styles.newsletterCol}>
+          <section
+            className={styles.newsletter}
+            aria-labelledby="footer-newsletter-title"
+            data-newsletter-footer
+          >
+            <div className={styles.newsletterIntro}>
+              <h2 id="footer-newsletter-title" className={styles.newsletterTitle}>
+                {tNews('title')}
+              </h2>
+              <p className={styles.newsletterSub}>{tNews('sub')}</p>
+            </div>
+            <NewsletterForm source="footer" tone="dark" />
+          </section>
+
+          {/* The nav's name stands in for the old "Legal" heading */}
+          <nav aria-label={tA11y('footerLegal')} className={styles.legal}>
+            <ul className={styles.legalList}>
               <li>
                 <Link href="/terms" className={styles.link}>
                   {tLegal('terms')}
@@ -130,21 +147,6 @@ export default async function Footer() {
             </ul>
           </nav>
         </div>
-
-        {/* ── Newsletter ────────────────────────────────────────────────── */}
-        <section
-          className={styles.newsletter}
-          aria-labelledby="footer-newsletter-title"
-          data-newsletter-footer
-        >
-          <div className={styles.newsletterIntro}>
-            <h2 id="footer-newsletter-title" className={styles.newsletterTitle}>
-              {tNews('title')}
-            </h2>
-            <p className={styles.newsletterSub}>{tNews('sub')}</p>
-          </div>
-          <NewsletterForm source="footer" tone="dark" />
-        </section>
       </div>
 
       {/* ── Bottom bar ────────────────────────────────────────────────────── */}

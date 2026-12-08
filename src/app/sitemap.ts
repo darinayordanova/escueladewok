@@ -32,6 +32,7 @@ const STATIC_PAGES: {
   { path: '/courses',    priority: 0.9, changeFrequency: 'daily',   lastMod: 'courses'  },
   { path: '/calendar',   priority: 0.8, changeFrequency: 'daily',   lastMod: 'courses'  },
   { path: '/corporate',  priority: 0.8, changeFrequency: 'weekly'  },
+  { path: '/at-home',    priority: 0.8, changeFrequency: 'monthly' },
   { path: '/vouchers',   priority: 0.8, changeFrequency: 'monthly' },
   { path: '/christmas',  priority: 0.7, changeFrequency: 'weekly'  },
   { path: '/valentines', priority: 0.5, changeFrequency: 'monthly' },

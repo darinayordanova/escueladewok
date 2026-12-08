@@ -22,11 +22,26 @@ interface PreferredDatesProps {
   closedDates: string[];
   /** Days with a booked class or marked by the team: still selectable, marked "limited availability" */
   limitedDates: string[];
+  /** Where its words live: date, datePick, datesChosen, limited, datesDone, removeDate */
+  messages?: 'corporatePage.enquiry.form' | 'atHomePage.booking.form';
+  /** Shown under the control, which is then marked invalid */
+  error?: string;
+  required?: boolean;
 }
 
 /** Several preferred days from a calendar of the coming months; closed days are greyed out, busy days marked. */
-export default function PreferredDates({ id, value, onChange, lastDate, closedDates, limitedDates }: PreferredDatesProps) {
-  const t = useTranslations('corporatePage.enquiry.form');
+export default function PreferredDates({
+  id,
+  value,
+  onChange,
+  lastDate,
+  closedDates,
+  limitedDates,
+  messages = 'corporatePage.enquiry.form',
+  error,
+  required,
+}: PreferredDatesProps) {
+  const t = useTranslations(messages);
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [today] = useState(todayISO);
@@ -62,7 +77,7 @@ export default function PreferredDates({ id, value, onChange, lastDate, closedDa
   const format = (date: string) => short.format(new Date(`${date}T12:00:00`));
 
   return (
-    <Field label={t('date')} id={id}>
+    <Field label={t('date')} id={id} error={error} required={required}>
       {(control) => (
         <div ref={containerRef}>
           {/* The calendar opens under the control, over the chosen days */}
@@ -70,7 +85,7 @@ export default function PreferredDates({ id, value, onChange, lastDate, closedDa
           <button
             ref={triggerRef}
             type="button"
-            className={[styles.control, open ? styles.controlOpen : ''].filter(Boolean).join(' ')}
+            className={[styles.control, open ? styles.controlOpen : '', error ? styles.controlError : ''].filter(Boolean).join(' ')}
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-haspopup="dialog"

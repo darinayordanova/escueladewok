@@ -11,6 +11,7 @@ export const LOCALIZED_PATHS: Record<string, Partial<Record<string, string>>> = 
   '/courses':    { es: '/cursos' },
   '/calendar':   { es: '/calendario' },
   '/corporate':  { es: '/eventos-corporativos' },
+  '/at-home':    { es: '/chef-a-domicilio' },
   '/vouchers':   { es: '/tarjetas-regalo' },
   '/christmas':  { es: '/navidad' },
   '/valentines': { es: '/san-valentin' },

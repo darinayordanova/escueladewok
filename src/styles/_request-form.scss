@@ -1,0 +1,167 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// The request forms on the landing pages (corporate enquiry, at-home booking): a white card in
+// steps (ui/FormSteps), two-up rows, checklists, the privacy consent and the "sent" card.
+// A page module writes `@include request-form;` and the form component uses the classes from it.
+
+@mixin request-form {
+  .formCard {
+    display: grid;
+    gap: $spacing-8;
+    min-width: 0;
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: 24px;
+    background-color: #fff;
+    color: $color-text;
+  }
+
+  .formRow {
+    display: grid;
+    gap: $spacing-5;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  .field {
+    display: grid;
+    gap: $spacing-2;
+  }
+
+  .stepperRow {
+    display: flex;
+    align-items: center;
+    gap: $spacing-4;
+    min-height: $control-height;
+  }
+
+  .stepperText {
+    font-size: $font-size-base;
+    color: $color-text-light;
+  }
+
+  .checkList {
+    display: grid;
+    gap: $spacing-3;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      margin-bottom: $spacing-3;
+      padding: 0;
+    }
+  }
+
+  // "Show 3 more" under the first options
+  .moreButton {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: $spacing-1;
+    padding: $spacing-1 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+      border-radius: $radius-sm;
+    }
+
+    svg {
+      transition: transform $transition-fast;
+    }
+  }
+
+  .moreOpen {
+    transform: rotate(180deg);
+  }
+
+  .consents {
+    display: grid;
+    gap: $spacing-4;
+  }
+
+  .fieldError {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-error;
+  }
+
+  .privacyLink {
+    justify-self: start;
+    font-size: $font-size-sm;
+    color: $color-primary;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .requiredNote {
+    margin: 0;
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+
+  .formStatus {
+    margin: -$spacing-4 0 0;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .sentCard {
+    justify-items: start;
+    gap: $spacing-4;
+  }
+
+  .sentTick {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: $color-success-light;
+    color: $color-success-dark;
+  }
+
+  .sentTitle {
+    margin: 0;
+    font-family: $font-heading;
+    font-size: $font-size-h4;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-tight;
+  }
+
+  .sentText {
+    margin: 0;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+    color: $color-text-light;
+  }
+}

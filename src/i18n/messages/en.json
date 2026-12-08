@@ -8,6 +8,7 @@
     "courses": "Courses",
     "calendar": "Calendar",
     "corporate": "Corporate Events",
+    "atHome": "Chef at Home",
     "vouchers": "Gift Vouchers",
     "about": "About",
     "contact": "Contact",
@@ -326,6 +327,13 @@
       "page": "Page {page}",
       "decrease": "Decrease",
       "increase": "Increase"
+    },
+    "formSteps": {
+      "label": "Form steps",
+      "stepOf": "Step {current} of {total}",
+      "completed": "completed",
+      "back": "Back",
+      "next": "Next"
     }
   },
   "cta": {
@@ -1023,6 +1031,7 @@
           "details": "Details",
           "you": "You"
         },
+        "detailsHint": "All optional. Fill in what you know, or skip to the last step.",
         "language": "Class language",
         "languages": {
           "en": "English",
@@ -1085,6 +1094,294 @@
       },
       "eyebrow": "Team events",
       "accent": "answered."
+    }
+  },
+  "atHomePage": {
+    "meta": {
+      "title": "Cooking Class at Home in Madrid for Birthdays & Parties",
+      "description": "A private chef brings an Asian cooking class to your home in Madrid: a fun birthday, hen party or dinner party activity. Ingredients and clean-up included, from {price}.",
+      "alternateNames": "Private chef at home in Madrid | Birthday party cooking class | Hen party cooking class in Madrid | Cooking party at home",
+      "serviceType": "Private cooking class at home"
+    },
+    "hero": {
+      "titleYours": "Your kitchen.",
+      "titleOurs": "Our chef.",
+      "sub": "A private Asian cooking class at your home in Madrid, for a birthday, a hen party or dinner with friends. We bring the ingredients, the wok and the recipes. You and your guests cook, then sit down to eat what you made.",
+      "book": "Book your class",
+      "how": "How the evening runs",
+      "facts": {
+        "duration": "About 3 hours",
+        "language": "In English or Spanish"
+      },
+      "photoAlt": "A chef slicing cucumber beside a wok on a portable hob"
+    },
+    "bag": {
+      "eyebrow": "What everyone brings",
+      "title": "We pack the kitchen. <mark>You set the table.</mark>",
+      "ours": {
+        "title": "In the chef's bag",
+        "items": {
+          "ingredients": {
+            "name": "Every ingredient",
+            "text": "Measured out for your menu, from the sauces to the herbs."
+          },
+          "kit": {
+            "name": "Woks, hobs and knives",
+            "text": "Our own portable hobs, so any kitchen works."
+          },
+          "recipes": {
+            "name": "Recipe cards",
+            "text": "To keep, so you can cook it all again."
+          },
+          "aprons": {
+            "name": "Aprons for everyone",
+            "text": "Yours to wear for the evening."
+          },
+          "cleanUp": {
+            "name": "The clean-up",
+            "text": "We wash up and leave your kitchen as we found it."
+          }
+        }
+      },
+      "yours": {
+        "title": "In yours",
+        "items": {
+          "table": "A table to eat at",
+          "guests": "Hungry guests",
+          "drinks": "Drinks, if you like"
+        },
+        "foot": "No special equipment needed. A worktop and a sink are enough."
+      },
+      "photoAlt": "A wok of vegetables being tossed over a high flame"
+    },
+    "evening": {
+      "eyebrow": "The evening",
+      "title": "Three hours, start to dinner",
+      "lead": "You choose the day and the time. The chef handles everything around it.",
+      "photoAlt": "Friends around a table folding dumplings, with bowls of filling and dipping sauce",
+      "steps": {
+        "arrive": {
+          "time": "30 min before",
+          "title": "The chef arrives and sets up",
+          "text": "Stations, ingredients and woks laid out before your first guest rings the bell."
+        },
+        "cook": {
+          "time": "First 2 hours",
+          "title": "Everyone cooks",
+          "text": "Fold, chop, toss the wok. The chef shows each step and helps every pair of hands."
+        },
+        "eat": {
+          "time": "Last hour",
+          "title": "Sit down to eat",
+          "text": "Dinner is the dishes you just made, served at your own table."
+        },
+        "leave": {
+          "time": "After dinner",
+          "title": "We clean up and go",
+          "text": "The kitchen is washed and wiped. All that's left is the leftovers."
+        }
+      },
+      "book": "Book your evening"
+    },
+    "menus": {
+      "eyebrow": "The menus",
+      "title": "Pick your <mark>menu.</mark>",
+      "lead": "Four courses each, cooked together and eaten together. Want to learn something else? Tell us in the form and we swap it in for one of the dishes.",
+      "courses": {
+        "starter": "Starter",
+        "main": "Hands-on main",
+        "second": "Second main",
+        "dessert": "Dessert"
+      },
+      "book": "Book this menu",
+      "items": {
+        "dumplings": {
+          "name": "Dumpling Night",
+          "tag": "Our flagship",
+          "starter": "Smashed cucumber salad",
+          "main": "Pork & cabbage and veggie jiaozi",
+          "second": "Stir-fry noodles",
+          "dessert": "Brown sugar boba mochi"
+        },
+        "sushi": {
+          "name": "Sushi & Rolls",
+          "tag": "The least cooking",
+          "starter": "Vietnamese summer rolls",
+          "main": "Maki and temaki",
+          "second": "Miso soup",
+          "dessert": "Mango mochi"
+        },
+        "korean": {
+          "name": "Korean Night",
+          "tag": "A little heat",
+          "starter": "Quick kimchi-style cucumber",
+          "main": "Kimbap",
+          "second": "Rose tteokbokki",
+          "dessert": "Brown sugar boba mochi"
+        }
+      }
+    },
+    "occasions": {
+      "eyebrow": "Made for a get-together",
+      "title": "The party is <mark>the cooking.</mark>",
+      "lead": "Not sure what to do for the next celebration? Everyone gets hands-on, and dinner is what you made together.",
+      "items": {
+        "birthday": {
+          "name": "Birthday parties",
+          "text": "A birthday activity the whole table joins in, with dinner at the end. No restaurant booking, no one stuck in the kitchen alone."
+        },
+        "hen": {
+          "name": "Hen and stag parties",
+          "text": "Folding dumplings and rolling sushi before a night out. Bring the drinks, we bring the rest."
+        },
+        "friends": {
+          "name": "Dinner with friends",
+          "text": "Host a dinner party without cooking for everyone: you all cook it together."
+        },
+        "family": {
+          "name": "Family get-togethers",
+          "text": "Kids, parents and grandparents at one table, with a job for every age."
+        },
+        "date": {
+          "name": "Date night",
+          "text": "Just the two of you and a chef. The minimum price already covers two."
+        }
+      },
+      "book": "Book it for your occasion"
+    },
+    "booking": {
+      "eyebrow": "Book a class",
+      "title": "Pick a night. <mark>We'll bring dinner.</mark>",
+      "lead": "Send your preferred days and who’s coming. Nothing to pay until we confirm.",
+      "next": {
+        "send": "Send this request, with nothing to pay",
+        "confirm": "We confirm. A 50% deposit books your date",
+        "cook": "The other 50% is due 24 hours before. Then we bring the wok"
+      },
+      "form": {
+        "groups": {
+          "event": "The event",
+          "table": "At the table",
+          "you": "You and your price"
+        },
+        "sections": {
+          "diets": "Diets and allergies",
+          "kitchen": "Your kitchen",
+          "details": "Your details",
+          "price": "Your price"
+        },
+        "tableHint": "All optional. It helps the chef plan, and you can skip it.",
+        "date": "Preferred date(s)",
+        "datePick": "Choose days",
+        "datesChosen": "{count, plural, one {# day chosen} other {# days chosen}}",
+        "limited": "Limited availability",
+        "datesDone": "Done",
+        "removeDate": "Remove {date}",
+        "menu": "Menu",
+        "swap": "Anything else you’d like to learn?",
+        "swapHint": "Optional. We swap it in for one of the dishes.",
+        "swapPlaceholder": "For example: bao buns, pad thai",
+        "guests": "Guests",
+        "fewer": "One guest fewer",
+        "more": "One guest more",
+        "peoplePrice": "{count, plural, one {# person} other {# people}} · {price}",
+        "postcode": "Postcode",
+        "postcodeHint": "Where the class will be. We ask for the full address later.",
+        "coverage": {
+          "inside": "Inside the M-40: we come to you.",
+          "confirm": "This looks outside the M-40. Send your request anyway: we will confirm if we can come to you before anything is booked."
+        },
+        "photos": {
+          "label": "Photos of your kitchen",
+          "hint": "Up to {max}: the worktop, the hob and where you'd eat, so the chef knows what to bring.",
+          "add": "Add photos",
+          "addMore": "Add more",
+          "adding": "Adding…",
+          "thumbAlt": "Kitchen photo {number}",
+          "remove": "Remove photo {number}",
+          "tooMany": "Only {max} photos fit. We kept the first ones.",
+          "unreadable": "We couldn't read one of the photos. Try a JPG or PNG."
+        },
+        "estimate": {
+          "base": "Class for up to {count} guests",
+          "extra": "{count, plural, one {# extra guest} other {# extra guests}} × {price}",
+          "total": "Total",
+          "note": "For the whole group, ingredients and clean-up included. Nothing to pay now: a 50% deposit once we confirm your date, the rest 24 hours before."
+        },
+        "diets": "Diets at the table",
+        "dietOptions": {
+          "vegetarian": "Vegetarian",
+          "vegan": "Vegan",
+          "glutenFree": "Gluten-free",
+          "dairyFree": "Dairy-free",
+          "nutAllergy": "Nut allergy",
+          "shellfishAllergy": "Shellfish allergy",
+          "halal": "Halal",
+          "noPork": "No pork"
+        },
+        "notes": "Any other notes",
+        "notesHint": "A severe allergy, a 4th floor with no lift, a birthday…",
+        "name": "Full name",
+        "email": "Email",
+        "phone": "Phone",
+        "privacy": "I accept the <link>privacy policy</link> and agree to Wok Lab contacting me about this request.",
+        "submit": "Send booking request",
+        "submitShort": "Send request",
+        "sending": "Sending",
+        "invalid": "{count, plural, one {One field needs your attention.} other {# fields need your attention.}}",
+        "failed": "We couldn't send your request. Try again, or email {email}.",
+        "errors": {
+          "dates": "Choose at least one day",
+          "postcode": "Write a 5-digit postcode",
+          "name": "Write your name",
+          "email": "Write an email address with an @",
+          "phone": "Write a phone number",
+          "privacy": "Tick the box to agree to the privacy policy"
+        },
+        "required": "* Required. Nothing to pay until we confirm.",
+        "sentTitle": "Your request is in.",
+        "sentText": "We reply to {email} to confirm the date and the price.",
+        "again": "Send another request"
+      }
+    },
+    "faq": {
+      "eyebrow": "Chef at home",
+      "title": "Questions,",
+      "accent": "answered.",
+      "items": {
+        "price": {
+          "q": "How much does it cost?",
+          "a": "{base} for up to {baseGuests} guests, plus {extra} for each guest after that. The booking form works out your price as you fill it in."
+        },
+        "payment": {
+          "q": "How do I pay?",
+          "a": "Nothing when you send the request. Once we confirm your date, a 50% deposit books it. The other 50% is due 24 hours before the class."
+        },
+        "birthday": {
+          "q": "Is it a good idea for a birthday party?",
+          "a": "Yes. It gives everyone something to do together: you all cook, then sit down to eat what you made. Tell us whose birthday it is in the notes and we plan around it."
+        },
+        "kitchen": {
+          "q": "What does my kitchen need?",
+          "a": "A worktop, a sink and a plug. We bring portable hobs, so it works with any cooker, or none. Add a few photos of your kitchen when you book, so the chef knows what to expect."
+        },
+        "where": {
+          "q": "Where do you come?",
+          "a": "Anywhere inside the M-40. Further out, send a request anyway: the form checks your postcode, and we will confirm if we can come to you before anything is booked."
+        },
+        "diets": {
+          "q": "Can you cook for allergies and diets?",
+          "a": "Yes. Tick the diets in the form and describe any allergies, and we plan one menu everyone can eat."
+        },
+        "size": {
+          "q": "How many guests can join?",
+          "a": "Any size, from 1 guest up. For a big group, add a note so we can plan the evening."
+        },
+        "experience": {
+          "q": "Does anyone need to know how to cook?",
+          "a": "No. The chef guides every step, from the first chop to the plate."
+        }
+      }
     }
   },
   "faqPage": {

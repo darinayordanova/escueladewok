@@ -19,6 +19,8 @@ interface ChipGroupProps<T extends string> {
   name?: string;
   /** Tighter chips, for a filter row that has to fit several options. */
   size?: 'md' | 'sm';
+  /** Wrap onto more lines at every width, instead of one scrolling row on phones */
+  wrap?: boolean;
   className?: string;
 }
 
@@ -34,13 +36,14 @@ export default function ChipGroup<T extends string>({
   onChange,
   name,
   size = 'md',
+  wrap = false,
   className,
 }: ChipGroupProps<T>) {
   const generatedName = useId();
   const groupName = name ?? generatedName;
 
   return (
-    <fieldset className={[styles.group, styles[size], className ?? ''].filter(Boolean).join(' ')}>
+    <fieldset className={[styles.group, styles[size], wrap ? styles.wrap : '', className ?? ''].filter(Boolean).join(' ')}>
       <legend className={hideLegend ? 'sr-only' : styles.legend}>{legend}</legend>
       <div className={styles.chips}>
         {options.map((option) => (

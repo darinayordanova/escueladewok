@@ -169,7 +169,7 @@
   text-align: center;
 }
 
-// ─── Pages + legal column ─────────────────────────────────────────────────────
+// ─── Pages column ─────────────────────────────────────────────────────────────
 
 .navs {
   display: flex;
@@ -177,12 +177,12 @@
   gap: $spacing-10;
 }
 
-// ─── Newsletter column ────────────────────────────────────────────────────────
+// ─── Newsletter column: the form, then the legal links ────────────────────────
 
-.newsletter {
+.newsletterCol {
   display: flex;
   flex-direction: column;
-  gap: $spacing-6;
+  gap: $spacing-8;
   min-width: 0;
 
   // Two columns on a tablet: brand and links side by side, the newsletter across below
@@ -193,6 +193,28 @@
   @include respond-to('lg') {
     grid-column: auto;
   }
+}
+
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+  min-width: 0;
+}
+
+// Terms · Privacy · Cookies in one row, to the right
+.legal {
+  margin-top: auto;
+}
+
+.legalList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $spacing-2 $spacing-6;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .newsletterIntro {

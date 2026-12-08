@@ -1,12 +1,13 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 
 import Button from '@/components/ui/Button/Button';
 import Checkbox from '@/components/ui/Checkbox/Checkbox';
 import Dropdown from '@/components/ui/Dropdown/Dropdown';
 import fieldStyles from '@/components/ui/Field/Field.module.scss';
+import { FormStep, StepNav, StepProgress, useFormSteps } from '@/components/ui/FormSteps/FormSteps';
 import { ArrowRight, Check, ChevronDown } from '@/components/ui/icons';
 import Input from '@/components/ui/Input/Input';
 import QuantityStepper from '@/components/ui/QuantityStepper/QuantityStepper';
@@ -28,25 +29,20 @@ import { PREFILL_EVENT, type Prefill } from './prefill';
 
 type MenuChoice = MenuKey | 'help';
 type Required = 'name' | 'email' | 'phone' | 'privacy';
+type Errors = Partial<Record<Required, string>>;
 
 const CONTACT_EMAIL = 'info@woklab.es';
 /** Extras shown before "Show more" */
 const EXTRAS_SHOWN = 2;
+/** The steps' title keys (groups.*), in order: what they're planning first, who they are last */
+const STEPS = ['event', 'details', 'you'] as const;
+const EVENT_STEP = 0;
+const DETAILS_STEP = 1;
 
-/** One numbered part of the form: "1 · The event" */
-function Group({ number, title, children }: { number: number; title: string; children: ReactNode }) {
-  return (
-    <fieldset className={styles.group}>
-      <legend className={styles.groupLegend}>
-        <span className={styles.groupNumber} aria-hidden="true">{number}</span>
-        {title}
-      </legend>
-      <div className={styles.groupBody}>{children}</div>
-    </fieldset>
-  );
-}
-
-/** The enquiry form: it sends to /api/corporate-enquiry and shows the confirmation only once that answers. */
+/**
+ * The enquiry form in three steps: the event, the details, then who they are. Each step is checked
+ * before the next opens. It sends to /api/corporate-enquiry and shows the confirmation only once that answers.
+ */
 interface CorporateEventFormProps {
   initialFormat?: Format;
   initialExtras?: string[];
@@ -62,7 +58,7 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [], 
   const t = useTranslations('corporatePage.enquiry.form');
   const tMenus = useTranslations('corporatePage.menus');
   const locale = useLocale();
-  const formRef = useRef<HTMLFormElement>(null);
+  const { formRef, step, count, isLast, goTo } = useFormSteps(STEPS.length);
 
   const [format, setFormat] = useState<Format>(initialFormat ?? 'wokLab');
   const [language, setLanguage] = useState<string>(locale === 'es' ? 'es' : 'en');
@@ -72,14 +68,14 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [], 
   const [extras, setExtras] = useState<string[]>(initialExtras);
   const [allExtras, setAllExtras] = useState(false);
   const [privacy, setPrivacy] = useState(false);
-  const [errors, setErrors] = useState<Partial<Record<Required, string>>>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'failed' | 'invalid'>('idle');
   const [sentTo, setSentTo] = useState<string | null>(null);
 
   const toggleExtra = (key: string, on: boolean) => setExtras((list) => (on ? [...list, key] : list.filter((k) => k !== key)));
 
-  // A format card or "Add it to your request" elsewhere on the page: take the choice, then
-  // scroll to where it shows (the format dropdown, or the ticked extra) and flash it
+  // A format card or "Add it to your request" elsewhere on the page: take the choice, open the step
+  // that shows it (the format on The event, the extras on Details), scroll to it and flash it
   useEffect(() => {
     const take = (event: Event) => {
       const { format: picked, extra } = (event as CustomEvent<Prefill>).detail;
@@ -87,18 +83,16 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [], 
       if (extra) setExtras((list) => (list.includes(extra) ? list : [...list, extra]));
 
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // After React has drawn the new choice
-      requestAnimationFrame(() => {
-        const form = formRef.current;
-        const target = extra && form
+      // Once that step has rendered with the new choice
+      goTo(extra ? DETAILS_STEP : EVENT_STEP, (form) => {
+        const target = extra
           ? form.querySelector<HTMLInputElement>(`input[name="extras"][value="${extra}"]`)
-          : picked && form
+          : picked
             ? form.querySelector<HTMLButtonElement>('#ce-format')
             : null;
         if (extra && target) {
           target.closest('label')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
         } else if (target) {
-          // The format sits under the contact fields, so go to it rather than the top of the form
           target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
         } else {
           document.getElementById('enquire')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
@@ -116,26 +110,46 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [], 
     };
     window.addEventListener(PREFILL_EVENT, take);
     return () => window.removeEventListener(PREFILL_EVENT, take);
-  }, []);
+  }, [goTo]);
+
+  const text = (key: string) => String(new FormData(formRef.current ?? undefined).get(key) ?? '').trim();
+
+  /** What is missing on one step (only the last asks for anything) */
+  function check(index: number): Errors {
+    const found: Errors = {};
+    if (index === STEPS.length - 1) {
+      if (!text('name')) found.name = t('errors.name');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text('email'))) found.email = t('errors.email');
+      // At least 6 digits, ignoring spaces, dashes, brackets and a leading +
+      if (text('phone').replace(/\D/g, '').length < 6) found.phone = t('errors.phone');
+      if (!privacy) found.privacy = t('errors.privacy');
+    }
+    return found;
+  }
+
+  /** Shows the errors, on the step of the first one, with that field focused; false when there are none */
+  function flag(found: Errors, onStep: number) {
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    if (!first) {
+      setStatus('idle');
+      return false;
+    }
+    setStatus('invalid');
+    goTo(onStep, (form) => form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus());
+    return true;
+  }
+
+  function next() {
+    if (!flag(check(step), step)) goTo(step + 1);
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const text = (key: string) => String(data.get(key) ?? '').trim();
-
-    const found: Partial<Record<Required, string>> = {};
-    if (!text('name')) found.name = t('errors.name');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text('email'))) found.email = t('errors.email');
-    // At least 6 digits, ignoring spaces, dashes, brackets and a leading +
-    if (text('phone').replace(/\D/g, '').length < 6) found.phone = t('errors.phone');
-    if (!privacy) found.privacy = t('errors.privacy');
-    setErrors(found);
-
-    const failed = Object.keys(found);
-    if (failed.length) {
-      setStatus('invalid');
-      formRef.current?.querySelector<HTMLElement>(`[name="${failed[0]}"]`)?.focus();
-      return;
+    // Enter in a field on an earlier step means Next
+    if (!isLast) return next();
+    for (let i = 0; i < count; i++) {
+      if (flag(check(i), i)) return;
     }
 
     setStatus('sending');
@@ -175,25 +189,29 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [], 
         <span className={styles.sentTick} aria-hidden="true"><Check size={28} /></span>
         <p className={styles.sentTitle}>{t('sentTitle')}</p>
         <p className={styles.sentText}>{t('sentText', { email: sentTo })}</p>
-        <Button type="button" variant="outline" size="sm" onClick={() => setSentTo(null)}>{t('again')}</Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            setSentTo(null);
+            goTo(0);
+          }}
+        >
+          {t('again')}
+        </Button>
       </div>
     );
   }
 
-  const invalidCount = Object.keys(errors).length;
+  const invalidCount = Object.values(errors).filter(Boolean).length;
+  const stepProps = { current: step, count };
 
   return (
     <form ref={formRef} className={styles.formCard} onSubmit={submit} noValidate>
-      {/* Who they are first, then what they're planning, then the optional details */}
-      <Group number={1} title={t('groups.you')}>
-        <Input id="ce-name" name="name" label={t('name')} autoComplete="name" required error={errors.name} />
-        <div className={styles.formRow}>
-          <Input id="ce-email" name="email" type="email" label={t('email')} autoComplete="email" required error={errors.email} />
-          <Input id="ce-phone" name="phone" type="tel" label={t('phone')} autoComplete="tel" placeholder="+34" required error={errors.phone} />
-        </div>
-      </Group>
+      <StepProgress titles={STEPS.map((key) => t(`groups.${key}`))} current={step} onGoTo={goTo} />
 
-      <Group number={2} title={t('groups.event')}>
+      <FormStep index={EVENT_STEP} title={t('groups.event')} {...stepProps}>
         <div className={styles.formRow}>
           <Dropdown
             id="ce-format"
@@ -234,9 +252,9 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [], 
             ]}
           />
         </div>
-      </Group>
+      </FormStep>
 
-      <Group number={3} title={t('groups.details')}>
+      <FormStep index={DETAILS_STEP} title={t('groups.details')} hint={t('detailsHint')} {...stepProps}>
         <div className={styles.formRow}>
           <Dropdown
             id="ce-language"
@@ -269,37 +287,54 @@ export default function CorporateEventForm({ initialFormat, initialExtras = [], 
           )}
         </fieldset>
         <Textarea id="ce-message" name="message" label={t('message')} placeholder={t('messageHint')} rows={4} maxLength={3000} />
-      </Group>
+      </FormStep>
+
+      <FormStep index={2} title={t('groups.you')} {...stepProps}>
+        <Input id="ce-name" name="name" label={t('name')} autoComplete="name" required error={errors.name} />
+        <div className={styles.formRow}>
+          <Input id="ce-email" name="email" type="email" label={t('email')} autoComplete="email" required error={errors.email} />
+          <Input id="ce-phone" name="phone" type="tel" label={t('phone')} autoComplete="tel" placeholder="+34" required error={errors.phone} />
+        </div>
+        <div className={styles.consents}>
+          <div className={styles.field}>
+            <Checkbox
+              name="privacy"
+              label={t.rich('privacy', {
+                link: (chunks) => (
+                  <Link href="/privacy" target="_blank" className={styles.privacyLink}>
+                    {chunks}
+                  </Link>
+                ),
+              })}
+              checked={privacy}
+              onChange={(e) => setPrivacy(e.target.checked)}
+              aria-invalid={errors.privacy ? true : undefined}
+              aria-describedby={errors.privacy ? 'ce-privacy-error' : undefined}
+            />
+            {errors.privacy && <p id="ce-privacy-error" className={styles.fieldError}>{errors.privacy}</p>}
+          </div>
+        </div>
+      </FormStep>
 
       {/* Honeypot: hidden from people, filled in by bots */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />
 
-      <div className={styles.consents}>
-        <div className={styles.field}>
-          <Checkbox
-            name="privacy"
-            label={t.rich('privacy', {
-            link: (chunks) => (
-              <Link href="/privacy" target="_blank" className={styles.privacyLink}>
-                {chunks}
-              </Link>
-            ),
-          })}
-            checked={privacy}
-            onChange={(e) => setPrivacy(e.target.checked)}
-            aria-invalid={errors.privacy ? true : undefined}
-            aria-describedby={errors.privacy ? 'ce-privacy-error' : undefined}
-          />
-            {errors.privacy && <p id="ce-privacy-error" className={styles.fieldError}>{errors.privacy}</p>}
-        </div>
-      </div>
-
-      <div className={styles.submitRow}>
-        <p className={styles.requiredNote}>{t('required')}</p>
-        <Button type="submit" isLoading={status === 'sending'}>
-          {t('submit')} <ArrowRight size={18} />
-        </Button>
-      </div>
+      <StepNav
+        step={step}
+        isLast={isLast}
+        onBack={() => {
+          setErrors({});
+          setStatus('idle');
+          goTo(step - 1);
+        }}
+        onNext={next}
+        note={<p className={styles.requiredNote}>{t('required')}</p>}
+        submit={
+          <Button type="submit" isLoading={status === 'sending'}>
+            {t('submit')} <ArrowRight size={18} />
+          </Button>
+        }
+      />
       <p className={styles.formStatus} role="status">
         {status === 'sending' && t('sending')}
         {status === 'invalid' && invalidCount > 0 && t('invalid', { count: invalidCount })}

@@ -82,6 +82,18 @@
   @include visually-hidden;
 }
 
+// ChipChecklist: the tick on a chosen chip, before its label
+.chipTick {
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+
+// Wraps at every width (a long list in a form column)
+.wrap .chips {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
 // ─── Small ────────────────────────────────────────────────────────────────────
 
 .sm {

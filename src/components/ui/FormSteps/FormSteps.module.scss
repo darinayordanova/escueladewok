@@ -1,0 +1,245 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// A form in steps: numbered dots joined by a line, one step's fields at a time, Back and Next under them.
+
+// ─── Progress ─────────────────────────────────────────────────────────────────
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  margin: 0;
+  padding: 0 0 $spacing-6;
+  border-bottom: 1px solid $color-border-subtle;
+  list-style: none;
+}
+
+// Each step but the last stretches, with the joining line after its title
+.item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  min-width: 0;
+
+  &:not(:last-child) {
+    flex: 1;
+
+    &::after {
+      content: '';
+      flex: 1;
+      min-width: $spacing-4;
+      height: 2px;
+      border-radius: 1px;
+      background-color: $color-border-light;
+      transition: background-color $transition-base;
+    }
+  }
+
+  &[data-state='done']::after {
+    background-color: $color-primary;
+  }
+}
+
+.itemButton {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+button.itemButton {
+  border-radius: $radius-full;
+  cursor: pointer;
+
+  &:hover .title {
+    color: $color-primary;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @include focus-ring;
+}
+
+.dot {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid $color-border;
+  border-radius: 50%;
+  background-color: $color-background;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  transition: background-color $transition-base, border-color $transition-base, color $transition-base;
+
+  [data-state='current'] & {
+    border-color: $color-primary;
+    background-color: $color-primary;
+    color: #fff;
+    box-shadow: 0 0 0 4px rgba($color-primary, 0.12);
+  }
+
+  [data-state='done'] & {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+}
+
+.title {
+  @include text-truncate;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-muted;
+
+  [data-state='current'] & {
+    color: $color-text;
+  }
+
+  // Phones: only the current step's title; the dots say the rest
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    [data-state='done'] &,
+    [data-state='todo'] & {
+      @include visually-hidden;
+    }
+  }
+}
+
+// ─── A step ───────────────────────────────────────────────────────────────────
+
+.step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &:not([hidden]) {
+    @include motion {
+      animation: step-in 320ms $ease-out both;
+    }
+  }
+}
+
+.legend {
+  display: grid;
+  float: left; // a legend in normal flow, so the fields line up under it
+  gap: $spacing-1;
+  width: 100%;
+  margin-bottom: $spacing-6;
+  padding: 0;
+  font-family: $font-heading;
+  font-size: $font-size-h5;
+  font-weight: $font-weight-medium;
+  line-height: 1.1;
+  color: $color-text;
+
+  // Focused by script when the step opens; no ring for that
+  &:focus {
+    outline: none;
+  }
+}
+
+.legendCount {
+  @include eyebrow;
+  font-family: $font-paragraph;
+  color: $color-primary;
+}
+
+// "Everything here is optional": under the title, before the fields
+.hint {
+  clear: both;
+  margin: -$spacing-3 0 $spacing-6;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: $color-text-muted;
+}
+
+.body {
+  display: grid;
+  clear: both;
+  gap: $spacing-6;
+}
+
+// ─── Sections inside a step ───────────────────────────────────────────────────
+
+.section {
+  display: grid;
+  gap: $spacing-4;
+
+  & + & {
+    padding-top: $spacing-6;
+    border-top: 1px dashed $color-border-subtle;
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: $font-paragraph;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.sectionBody {
+  display: grid;
+  gap: $spacing-5;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ─── Back / Next ──────────────────────────────────────────────────────────────
+
+.nav {
+  display: grid;
+  gap: $spacing-3;
+  padding-top: $spacing-6;
+  border-top: 1px solid $color-border-subtle;
+}
+
+// Back on the left, Next or Send on the right (also when there is no Back)
+.navButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-4;
+
+  > :last-child {
+    margin-left: auto;
+  }
+
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    > :last-child {
+      flex: 1;
+    }
+  }
+}
+
+.back {
+  margin-left: -$spacing-3; // the ghost button's padding, so its text lines up with the fields
+}
+
+// The "* Required" line, under the buttons
+.navNote {
+  text-align: right;
+
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    text-align: center;
+  }
+}

@@ -1,0 +1,1074 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+@use '@/styles/request-form' as *;
+
+// At-home class page. The corporate page's language (photo corners, italic marks, the dark booking
+// band) with its own beats: a paper note pinned to the hero photo, the chef's bag against yours,
+// and the evening laid out on a clock.
+
+$photo-radius: 0 50px 0 50px; // CourseHero's photo corners
+$paper: #FDFBF8; // the polaroids' paper, for the occasion cards
+$step-pace: 300ms;
+
+.cover {
+  object-fit: cover;
+}
+
+// Highlighted words in italics, as on the Christmas and corporate pages
+.mark {
+  font-style: italic;
+}
+
+.eyebrow {
+  @include eyebrow;
+  margin: 0 0 $spacing-3;
+  color: $color-primary-light;
+}
+
+.eyebrowOnDark {
+  color: rgba(#fff, 0.72);
+}
+
+// ─── Section rhythm ───────────────────────────────────────────────────────────
+
+.section {
+  padding-block: $spacing-16;
+
+  @include respond-to('lg') {
+    padding-block: $spacing-24;
+  }
+}
+
+.alt {
+  background-color: $color-background-alt;
+}
+
+// Sections linked from buttons stop below the sticky header
+.anchor {
+  scroll-margin-top: $header-height-sm;
+
+  @include respond-to('md') {
+    scroll-margin-top: $header-height;
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: $font-weight-bold;
+  line-height: 1.05;
+  letter-spacing: $letter-spacing-heading;
+  color: $color-text;
+  text-wrap: balance;
+
+  .mark {
+    color: $color-primary;
+  }
+}
+
+.lede {
+  max-width: 34em;
+  margin: $spacing-4 0 0;
+  font-size: $font-size-lg;
+  line-height: $line-height-base;
+  color: $color-text-light;
+}
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+
+.hero {
+  padding-block: $spacing-12 $spacing-16;
+
+  @include respond-to('lg') {
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - #{$header-height});
+    padding-block: $spacing-12;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  gap: $spacing-12;
+  width: 100%;
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: $spacing-16;
+  }
+}
+
+.heroCopy {
+  @include motion {
+    animation: at-home-rise 700ms $ease-out both;
+  }
+
+  // Stacked above the photo (phones and tablets): on the centre line
+  @media (max-width: #{$breakpoint-lg - 1px}) {
+    text-align: center;
+
+    .heroSub {
+      margin-inline: auto;
+    }
+
+    .actions,
+    .pills {
+      justify-content: center;
+    }
+  }
+}
+
+.breadcrumbs {
+  margin-bottom: $spacing-6;
+}
+
+// "Your kitchen." / "Our chef." — one line each, the second in red italics
+.heroTitle {
+  margin: 0 0 $spacing-6;
+  font-family: $font-heading;
+  font-size: clamp(3rem, 1.4rem + 6vw, 6.5rem);
+  font-weight: $font-weight-medium;
+  line-height: 0.92;
+  letter-spacing: $letter-spacing-display;
+  color: $color-text;
+
+  .mark {
+    color: $color-primary;
+  }
+}
+
+.heroLine {
+  display: block;
+}
+
+.heroSub {
+  max-width: 30em;
+  margin: 0;
+  font-size: $font-size-lg;
+  line-height: $line-height-base;
+  color: $color-text-light;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-3;
+  margin-block: $spacing-8;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 7px 14px;
+    border-radius: $radius-full;
+    background-color: $color-background-alt;
+    color: $color-text;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.heroVisual {
+  position: relative;
+  width: min(100%, 460px);
+  margin-inline: auto;
+
+  @include motion {
+    animation: at-home-rise 700ms 120ms $ease-out both;
+  }
+
+  @include respond-to('lg') {
+    width: 100%;
+    padding-bottom: 0;
+  }
+}
+
+.heroPhoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: $photo-radius;
+  background-color: $color-background-alt;
+}
+
+@keyframes at-home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ─── The chef's bag vs. yours: a photograph beside a packing list ────────────
+
+.bagGrid {
+  display: grid;
+  gap: $spacing-10;
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: $spacing-16;
+    align-items: stretch;
+  }
+}
+
+// The photograph: no caption, a slow zoom on hover inside its frame
+// Phones skip it: the list is the content there
+.bagPhoto {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: $photo-radius;
+
+  @include respond-to('md') {
+    display: block;
+  }
+
+  @include respond-to('lg') {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  img {
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+
+    &:hover img {
+      transform: none;
+    }
+  }
+}
+
+.bagCopy {
+  display: flex;
+  flex-direction: column;
+}
+
+.bagListTitle {
+  @include eyebrow;
+  font-family: $font-paragraph;
+  margin: $spacing-10 0 $spacing-3;
+  color: $color-text-muted;
+}
+
+// The long list: one row per thing, name then what it means, hairlines between
+.bagList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid $color-border-subtle;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: $spacing-3;
+    row-gap: 2px;
+    padding-block: $spacing-4;
+    border-bottom: 1px solid $color-border-subtle;
+
+    @include respond-to('md') {
+      grid-template-columns: auto minmax(0, 2fr) minmax(0, 3fr);
+      align-items: baseline;
+      column-gap: $spacing-4;
+    }
+  }
+
+  strong {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+  }
+
+  // Under the name on phones, beside it from tablets up
+  span {
+    grid-column: 2;
+    font-size: $font-size-sm;
+    line-height: $line-height-base;
+    color: $color-text-light;
+
+    @include respond-to('md') {
+      grid-column: 3;
+    }
+  }
+}
+
+// On the first line's centre, however many lines the row wraps to
+.bagTick {
+  align-self: start;
+  margin-top: 2px;
+  color: $color-primary;
+}
+
+// The short list: a white card on the section's ground (the menus' card style), its three things
+// in equal cells side by side; stacked on phones
+.bagYours {
+  display: grid;
+  gap: $spacing-5;
+  margin-top: $spacing-10;
+  padding: $spacing-6;
+  border: 1px solid $color-border-subtle;
+  border-radius: 24px;
+  background-color: $color-background;
+}
+
+.bagYoursHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-1 $spacing-4;
+}
+
+.bagYoursTitle {
+  @include eyebrow;
+  margin: 0;
+  font-family: $font-paragraph;
+  color: $color-primary;
+}
+
+.bagYoursList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  li {
+    padding-block: $spacing-3;
+    font-family: $font-heading;
+    font-size: clamp(19px, 1.5vw, 21px);
+    font-weight: $font-weight-bold;
+    line-height: 1.2;
+    color: $color-text;
+    text-wrap: balance;
+
+    // Hairlines between cells: across on phones, upright side by side
+    + li {
+      border-top: 1px solid $color-border-subtle;
+    }
+
+    @include respond-to('md') {
+      padding: $spacing-2 $spacing-5;
+
+      &:first-child {
+        padding-left: 0;
+      }
+
+      + li {
+        border-top: 0;
+        border-left: 1px solid $color-border-subtle;
+      }
+    }
+  }
+}
+
+.bagFoot {
+  margin: 0;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: $color-text-muted;
+}
+// ─── The evening, on a clock ──────────────────────────────────────────────────
+
+.eveningGrid {
+  display: grid;
+  gap: $spacing-12;
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: $spacing-16;
+  }
+}
+
+.eveningPhoto {
+  position: relative;
+  display: none;
+  aspect-ratio: 9 / 7;
+  margin-top: $spacing-10;
+  overflow: hidden;
+  border-radius: $photo-radius;
+
+  @include respond-to('lg') {
+    display: block;
+  }
+}
+
+// A vertical line with a time stamp on each stop
+// The evening's button: centred on phones; from tablets up, lined up with the steps' text
+.eveningAction {
+  display: flex;
+  justify-content: center;
+  margin-top: $spacing-10;
+
+  @include respond-to('md') {
+    justify-content: flex-start;
+    padding-left: $spacing-8;
+  }
+}
+.timeline {
+  position: relative;
+  display: grid;
+  gap: $spacing-10;
+  margin: 0;
+  padding: 0 0 0 $spacing-8;
+  list-style: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, $color-primary 0 10px, transparent 10px 18px);
+    transform-origin: top;
+  }
+
+  @include motion {
+    &[data-inview='false']::before {
+      transform: scaleY(0);
+    }
+
+    &[data-inview='true']::before {
+      transition: transform calc(#{$step-pace} * 4) linear;
+    }
+  }
+}
+
+.timelineStep {
+  position: relative;
+
+  // The stop on the line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: calc(-1 * #{$spacing-8});
+    width: 16px;
+    height: 16px;
+    border: 3px solid $color-background;
+    border-radius: 50%;
+    background-color: $color-primary;
+    box-shadow: 0 0 0 2px $color-primary;
+  }
+}
+
+.timelineTime {
+  font-family: $font-heading;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: $color-primary;
+}
+
+.timelineTitle {
+  margin: $spacing-1 0 $spacing-2;
+  font-family: $font-heading;
+  font-size: $font-size-h5;
+  font-weight: $font-weight-medium;
+  line-height: 1.15;
+  color: $color-text;
+}
+
+.timelineText {
+  max-width: 28em;
+  margin: 0;
+  line-height: $line-height-base;
+  color: $color-text-light;
+}
+
+@include motion {
+  .timeline[data-inview='false'] .timelineStep {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .timeline[data-inview='true'] .timelineStep {
+    transition:
+      opacity 500ms ease calc(var(--i) * #{$step-pace}),
+      transform 500ms $ease-out calc(var(--i) * #{$step-pace});
+  }
+}
+
+// ─── Menus ────────────────────────────────────────────────────────────────────
+
+.menusHead {
+  max-width: 720px;
+  margin-bottom: $spacing-12;
+}
+
+.menuGrid {
+  display: grid;
+  gap: $spacing-5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.menuCard {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid $color-border-subtle;
+  border-radius: 24px;
+  background-color: $color-background;
+}
+
+// The flagship: the one card on dark, so it reads first
+.menuCardFlagship {
+  border-color: transparent;
+  background-color: $color-background-dark;
+  color: #fff;
+
+  .menuTag {
+    color: rgba(#fff, 0.72);
+  }
+
+  .menuName,
+  .menuCourses dd {
+    color: #fff;
+  }
+
+  .menuCourses {
+    border-color: rgba(#fff, 0.14);
+
+    > div + div {
+      border-color: rgba(#fff, 0.14);
+    }
+
+    dt {
+      color: rgba(#fff, 0.6);
+    }
+  }
+}
+
+.menuTag {
+  @include eyebrow;
+  margin: 0 0 $spacing-2;
+  color: $color-primary;
+}
+
+.menuName {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-weight: $font-weight-bold;
+  line-height: 1.1;
+  color: $color-text;
+}
+
+.menuCourses {
+  flex: 1;
+  margin: $spacing-6 0 $spacing-8;
+  border-top: 1px solid $color-border-subtle;
+
+  > div {
+    padding-block: $spacing-3;
+  }
+
+  > div + div {
+    border-top: 1px dashed $color-border-subtle;
+  }
+
+  dt {
+    margin-bottom: 2px;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  dd {
+    margin: 0;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+    color: $color-text;
+  }
+}
+
+.menuBook {
+  align-self: flex-start;
+}
+
+// ─── Occasions: five straight cards ───────────────────────────────────────────
+
+.occasions {
+  overflow: hidden; // the phone scroll row stays inside the band
+}
+
+.occasionsHead {
+  max-width: 640px;
+  margin: 0 auto $spacing-12;
+  text-align: center;
+
+  .lede {
+    margin-inline: auto;
+  }
+}
+
+// Phones and tablets: one row that scrolls sideways; desktop: five notes across, straight row
+.occasionNotes {
+  display: flex;
+  gap: $spacing-4;
+  margin: 0;
+  margin-inline: auto;
+  padding: $spacing-4 $container-padding-mobile $spacing-8;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: $container-padding-mobile;
+
+  @include respond-to('md') {
+    padding-inline: $container-padding;
+    scroll-padding-inline: $container-padding;
+  }
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include respond-to('xl') {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: $spacing-5;
+    max-width: $max-width;
+    overflow: visible;
+  }
+}
+
+// Straight cards, the same height, alternating paper and brand red. Not links, so no hover motion.
+.occasionNote {
+  flex: 0 0 min(260px, 72vw);
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  min-height: 220px;
+  padding: $spacing-6;
+  border: 1px solid $color-border-subtle;
+  border-radius: 20px;
+  background-color: $paper;
+  scroll-snap-align: start;
+
+  &:nth-child(even) {
+    border-color: transparent;
+    background-color: $color-primary;
+
+    .occasionName,
+    .occasionText {
+      color: #fff;
+    }
+
+    .occasionText {
+      opacity: 0.88;
+    }
+  }
+}
+.occasionName {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: clamp(24px, 2.2vw, 28px);
+  font-style: italic;
+  font-weight: $font-weight-bold;
+  line-height: 1.1;
+  color: $color-text;
+}
+
+.occasionText {
+  margin: 0;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: $color-text-light;
+}
+
+.occasionsAction {
+  display: flex;
+  justify-content: center;
+  margin-top: $spacing-6;
+}
+// ─── Booking: a dark band across the page ─────────────────────────────────────
+
+.bookingSection {
+  padding-block: $spacing-12 $spacing-16;
+  background-color: $color-text;
+  color: #fff;
+
+  @include respond-to('lg') {
+    padding-block: $spacing-20 $spacing-24;
+  }
+}
+
+.bookingCard {
+  display: grid;
+  gap: $spacing-10;
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: $spacing-12;
+  }
+}
+
+// Stays in view beside the long form
+.bookingCopy {
+  @include respond-to('lg') {
+    position: sticky;
+    top: calc(#{$header-height} + #{$spacing-8});
+  }
+}
+
+.bookingEyebrow {
+  @include eyebrow;
+  margin: 0 0 $spacing-3;
+  color: $color-primary-light;
+}
+
+.bookingTitle {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: $font-weight-medium;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+
+  .mark {
+    color: $color-primary-light;
+  }
+}
+
+.bookingLede {
+  margin: $spacing-5 0 0;
+  font-size: $font-size-lg;
+  line-height: $line-height-base;
+  color: rgba(#fff, 0.78);
+}
+
+// What happens after "Send": three numbered lines
+.nextSteps {
+  display: grid;
+  gap: $spacing-3;
+  margin: $spacing-8 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    line-height: $line-height-snug;
+    color: rgba(#fff, 0.88);
+  }
+}
+
+.nextStepNumber {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(#fff, 0.3);
+  border-radius: 50%;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+}
+
+.contacts {
+  display: grid;
+  gap: $spacing-3;
+  margin: $spacing-8 0 0;
+  padding: $spacing-6 0 0;
+  border-top: 1px solid rgba(#fff, 0.14);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    color: rgba(#fff, 0.85);
+
+    svg {
+      flex-shrink: 0;
+      color: $color-primary-light;
+    }
+  }
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color $transition-fast;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+// ─── The form (AtHomeBookingForm) ─────────────────────────────────────────────
+
+@include request-form;
+
+// The send button: "Send request" on phones, "Send booking request" from tablets up
+.submitLong {
+  display: none;
+
+  @include respond-to('md') {
+    display: inline;
+  }
+}
+
+.submitShort {
+  @include respond-to('md') {
+    display: none;
+  }
+}
+// Under the menu chips: the chosen menu's four courses
+.menuDishes {
+  margin: $spacing-3 0 0;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: $color-text-muted;
+}
+
+// A postcode is five digits: no need for the full row
+.postcodeField input {
+  max-width: 220px;
+}
+
+// Under the postcode, once it is complete: green inside the M-40, amber when the team confirms first
+.coverageNote {
+  margin: 0;
+  padding: $spacing-3 $spacing-4;
+  border-left: 3px solid transparent;
+  border-radius: 0 $radius-md $radius-md 0;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: $color-text-light;
+
+  // Kept in the page while empty (not display: none), so screen readers hear the note when it appears
+  &:empty {
+    padding: 0;
+    border: 0;
+  }
+
+  &[data-coverage='inside'] {
+    border-color: $color-success;
+    background-color: $color-success-light;
+    color: $color-success-dark;
+  }
+
+  &[data-coverage='confirm'] {
+    border-color: $color-availability-medium;
+    background-color: rgba($color-availability-medium, 0.1);
+  }
+}
+
+// ─── Kitchen photos ───────────────────────────────────────────────────────────
+
+.photos {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.photosHint {
+  margin: 0 0 $spacing-3;
+  font-size: 13px;
+  line-height: $line-height-base;
+  color: $color-text-muted;
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: $spacing-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photoThumb {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: $radius-md;
+  background-color: $color-background-alt;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.photoRemove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba($color-text, 0.72);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-primary;
+  }
+
+  @include focus-ring(#fff);
+}
+
+// The "add" tile: a dashed square that opens the file picker (or the camera on a phone)
+.photoAdd {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-1;
+  aspect-ratio: 1;
+  padding: $spacing-2;
+  border: 1.5px dashed $color-border;
+  border-radius: $radius-md;
+  color: $color-primary;
+  font-size: 13px;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-snug;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    border-color: $color-primary;
+    background-color: rgba($color-primary, 0.04);
+  }
+
+  &:has(.photoInput:focus-visible) {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+
+  &[aria-busy='true'] {
+    cursor: progress;
+    opacity: 0.6;
+  }
+}
+
+.photoAddError {
+  border-color: $color-error;
+}
+
+.photoInput {
+  @include visually-hidden;
+}
+
+// The live price: a receipt-like panel between the fields and the consent
+.estimate {
+  padding: $spacing-6;
+  border-radius: $radius-lg;
+  background-color: $color-background-alt;
+}
+
+.estimateLines {
+  display: grid;
+  gap: $spacing-2;
+  margin: 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: $spacing-4;
+  }
+
+  dt {
+    color: $color-text-light;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: $color-text;
+  }
+}
+
+.estimateTotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-4;
+  margin: $spacing-4 0 0;
+  padding-top: $spacing-4;
+  border-top: 1px dashed $color-border;
+  font-weight: $font-weight-semibold;
+
+  strong {
+    font-family: $font-heading;
+    font-size: $font-size-h4;
+    font-weight: $font-weight-medium;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: $color-text;
+  }
+}
+
+.estimateNote {
+  margin: $spacing-3 0 0;
+  font-size: 13px;
+  line-height: $line-height-base;
+  color: $color-text-muted;
+}
+
+// ─── Questions ────────────────────────────────────────────────────────────────
+
+// CourseFAQ reads its edges from these; match .container here
+.faqFrame {
+  --page-max-width: #{$max-width};
+  --section-px: #{$container-padding-mobile};
+
+  @include respond-to('md') {
+    --section-px: #{$container-padding};
+  }
+}
